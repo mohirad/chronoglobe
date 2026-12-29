@@ -44,6 +44,18 @@ Opening `index.html` directly with `file://` won't work, because browsers block 
 
 Historical borders are approximate, and each feature's `BORDERPRECISION` says how approximate. Check important claims against other sources.
 
+### One layer per place
+
+Some snapshots mix eras or stack shapes. The 1920 file already has the USSR (founded 1922) drawn over Ukraine and Georgia, the 1938 file has Israel (1948) over Mandatory Palestine, and many 1492 Indigenous territories overlap. `scripts/overlaps.py` picks one shape per place in each snapshot. When one named shape lies at least 60% inside another:
+
+1. **Full lifespan:** a shape whose start and end dates on Wikidata both exist and exclude the year is hidden, like the USSR in 1920.
+2. **Start or end date only:** a shape ruled out by just one date is hidden when the shape it overlaps did exist, like Israel in 1938. This is a weaker signal because the date often belongs to a modern state with the same name.
+3. **Otherwise:** the larger shape wins and the covered one is hidden.
+
+Unclaimed land under a visible territory is hidden too. The **Overlaps** toggle in the header shows the hidden shapes again, and Google Earth exports use the same rules.
+
+The dates are in `data/entity_dates.json`, written by `scripts/entity_dates.py` from Wikidata and committed so they can be reviewed. To fix a wrong match, edit the entry, set `"source": "manual"` so later runs keep your version, then re-run `python3 scripts/overlaps.py`. `fetch_basemaps.py` and `run.sh` run the overlap step automatically.
+
 ### Events
 
 Live Wikidata queries take 20–40 seconds per year, and the public endpoint sometimes throttles to one request per minute. So the app looks for events in this order:
@@ -94,6 +106,8 @@ js/timeline.js             Pure helpers: years (no year 0), snapshots, query bui
 queries/events_by_year.rq  SPARQL shared by the app and scripts/fetch_events.py
 scripts/fetch_basemaps.py  Download border snapshots
 scripts/fetch_events.py    Pre-fetch events per year
+scripts/overlaps.py        Pick one shape per place in each snapshot
+scripts/entity_dates.py    Look up existence dates for overlapping territories
 scripts/export_kml.py      KML/KMZ export for Google Earth
 scripts/backup.sh          Commit and push
 tests/                     node --test and unittest suites

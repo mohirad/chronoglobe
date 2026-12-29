@@ -18,6 +18,7 @@ from urllib.parse import quote_plus
 from xml.sax.saxutils import escape
 
 from common import BASEMAPS_DIR, EVENTS_DIR, EXPORTS_DIR, format_year, load_index
+from overlaps import load_overlaps
 
 PRECISION = {1: "approximate", 2: "moderately precise", 3: "set by international law"}
 
@@ -96,10 +97,11 @@ def event_placemark(ev):
             f"<Point><coordinates>{ev['lon']:.4f},{ev['lat']:.4f}</coordinates></Point></Placemark>")
 
 
-def snapshot_folder(snap, end_year, styles, with_time):
+def snapshot_folder(snap, end_year, styles, with_time, hidden=frozenset()):
     year = snap["year"]
     geojson = json.loads((BASEMAPS_DIR / snap["filename"]).read_text())
-    marks = [m for m in (feature_placemark(f, year, styles) for f in geojson["features"]) if m]
+    features = [f for i, f in enumerate(geojson["features"]) if i not in hidden]
+    marks = [m for m in (feature_placemark(f, year, styles) for f in features) if m]
     events_file = EVENTS_DIR / f"{year}.json"
     if events_file.exists():
         events = json.loads(events_file.read_text())
@@ -129,11 +131,13 @@ def main():
     args = parser.parse_args()
 
     snapshots = [s for s in load_index() if (BASEMAPS_DIR / s["filename"]).exists()]
+    overlaps = load_overlaps()  # one layer per place, same as the web globe
     EXPORTS_DIR.mkdir(exist_ok=True)
 
     if args.timeline:
         styles = {}
-        folders = [snapshot_folder(s, snapshots[i + 1]["year"] if i + 1 < len(snapshots) else None, styles, True)
+        folders = [snapshot_folder(s, snapshots[i + 1]["year"] if i + 1 < len(snapshots) else None, styles, True,
+                                   overlaps.get(s["filename"], frozenset()))
                    for i, s in enumerate(snapshots)]
         out = EXPORTS_DIR / "chronoglobe_timeline.kmz"
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as kmz:
@@ -147,7 +151,7 @@ def main():
         raise SystemExit(f"Pick snapshot years (or --all / --timeline). Available: {available}")
     for snap in wanted:
         styles = {}
-        body = snapshot_folder(snap, None, styles, False)
+        body = snapshot_folder(snap, None, styles, False, overlaps.get(snap["filename"], frozenset()))
         out = EXPORTS_DIR / f"chronoglobe_{snap['year']}.kml"
         out.write_text(document(f"ChronoGlobe {format_year(snap['year'])}", body, styles))
         print(f"Wrote {out}")

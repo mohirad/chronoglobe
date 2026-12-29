@@ -3,13 +3,13 @@ import {
   formatYear, snapshotFor, neighbourSnapshot, sortSnapshots, stepYear, hueFor, sliderFraction,
 } from './timeline.js';
 import {
-  loadSnapshotIndex, snapshotUrl, loadEvents, articleTitle, wikiForTitle, wikiForName, searchEntities, entityPlace,
+  loadSnapshotIndex, loadSnapshotGeoJson, loadEvents, articleTitle, wikiForTitle, wikiForName, searchEntities, entityPlace,
 } from './sources.js';
 
 const $ = (id) => document.getElementById(id);
 const ui = {
   year: $('year'), slider: $('slider'), label: $('year-label'), snapshot: $('snapshot-label'),
-  status: $('status'), live: $('live'), panel: $('panel'), panelBody: $('panel-body'),
+  status: $('status'), live: $('live'), panel: $('panel'), panelBody: $('panel-body'), overlaps: $('show-overlaps'),
   ticks: $('ticks'), play: $('play'), playStep: $('play-step'),
   search: $('search'), searchInput: $('search-input'), searchResults: $('search-results'),
 };
@@ -38,34 +38,62 @@ function setStatus(text) {
   ui.status.textContent = text;
 }
 
-async function loadLayer(snapshot) {
-  if (layerCache.has(snapshot.filename)) return layerCache.get(snapshot.filename);
-  const ds = await Cesium.GeoJsonDataSource.load(snapshotUrl(snapshot));
+// Shapes hidden because another shape in the same snapshot already covers
+// that place (scripts/overlaps.py); the header toggle shows them again.
+function applyOverlapVisibility(ds) {
+  for (const entity of ds.entities.values) {
+    if (entity.properties?._overlap?.getValue()) entity.show = ui.overlaps.checked;
+  }
+}
+
+// One promise per snapshot, so overlapping requests for the same year share a
+// single download and can never add two copies of a layer.
+function loadLayer(snapshot) {
+  if (!layerCache.has(snapshot.filename)) {
+    const promise = buildLayer(snapshot);
+    promise.catch(() => layerCache.delete(snapshot.filename)); // allow a retry
+    layerCache.set(snapshot.filename, promise);
+  }
+  return layerCache.get(snapshot.filename);
+}
+
+async function buildLayer(snapshot) {
+  const ds = await Cesium.GeoJsonDataSource.load(await loadSnapshotGeoJson(snapshot));
+  ds.name = snapshot.filename;
   for (const entity of ds.entities.values) {
     const p = entity.properties;
     const name = p.NAME?.getValue()?.trim();
-    const owner = p.SUBJECTO?.getValue()?.trim() || name || '?';
+    const owner = p.SUBJECTO?.getValue()?.trim() || name;
     if (!entity.polygon) continue;
-    entity.name = name || owner;
-    entity.polygon.material = Cesium.Color.fromHsl(hueFor(owner) / 360, 0.6, 0.5, 0.5);
+    entity.name = name || owner || 'Unclaimed';
+    // Unclaimed land gets a faint neutral wash instead of a colour of its own.
+    entity.polygon.material = owner
+      ? Cesium.Color.fromHsl(hueFor(owner) / 360, 0.6, 0.5, 0.5)
+      : Cesium.Color.WHITE.withAlpha(0.06);
     entity.polygon.outline = true;
-    entity.polygon.outlineColor = Cesium.Color.WHITE.withAlpha(0.5);
+    entity.polygon.outlineColor = Cesium.Color.WHITE.withAlpha(owner ? 0.5 : 0.15);
     entity.polygon.height = 0;
     // GeoJSON defaults to rhumb lines, which are infinitely long at the poles
     // (Antarctica) and crash Cesium's renderer.
     entity.polygon.arcType = Cesium.ArcType.GEODESIC;
   }
-  layerCache.set(snapshot.filename, ds);
+  applyOverlapVisibility(ds);
   return ds;
 }
 
+// Exactly one border layer is on the globe at a time: everything other than
+// the wanted snapshot is removed synchronously, with no await in between, so
+// out-of-order loads cannot leave an older year's layer behind.
 async function showSnapshot(snapshot) {
   if (state.shown === snapshot) return;
   setStatus(`Loading borders for ${formatYear(snapshot.year)}…`);
   const ds = await loadLayer(snapshot);
   if (snapshotFor(state.year, state.snapshots) !== snapshot) return; // year moved on meanwhile
-  if (state.shown) viewer.dataSources.remove(layerCache.get(state.shown.filename), false);
-  await viewer.dataSources.add(ds);
+  for (let i = viewer.dataSources.length - 1; i >= 0; i--) {
+    const other = viewer.dataSources.get(i);
+    if (other !== ds && other !== eventLayer) viewer.dataSources.remove(other, false);
+  }
+  if (!viewer.dataSources.contains(ds)) viewer.dataSources.add(ds);
   viewer.dataSources.raiseToTop(eventLayer);
   state.shown = snapshot;
 }
@@ -161,6 +189,9 @@ async function showCountry(entity) {
   const p = entity.properties;
   const get = (k) => p[k]?.getValue()?.toString().trim() || '';
   const name = get('NAME') || entity.name;
+  const overlapNote = get('_overlap')
+    ? '<p class="muted">This shape overlaps another one in the same snapshot and is normally hidden (see “Overlaps”).</p>'
+    : '';
   const precision = { 1: 'approximate', 2: 'moderately precise', 3: 'set by international law' }[get('BORDERPRECISION')] || 'unknown';
   const nearby = eventsInside(entity);
   openPanel(`
@@ -171,6 +202,7 @@ async function showCountry(entity) {
       ${get('PARTOF') && get('PARTOF') !== name ? `<dt>Cultural area</dt><dd>${escapeHtml(get('PARTOF'))}</dd>` : ''}
       <dt>Border precision</dt><dd>${precision}</dd>
     </dl>
+    ${overlapNote}
     <div id="wiki" class="muted">Loading Wikipedia…</div>
     <h3>Events in this area, ${escapeHtml(formatYear(state.year))}</h3>
     ${nearby.length ? `<ul class="events">${nearby.map((ev) => `<li><a href="#" data-event="${ev.id}">${escapeHtml(ev.label)}</a></li>`).join('')}</ul>`
@@ -216,6 +248,9 @@ $('close').addEventListener('click', () => { ui.panel.hidden = true; });
 ui.slider.addEventListener('input', () => { stopPlaying(); setYear(Number(ui.slider.value)); });
 ui.year.addEventListener('change', () => { stopPlaying(); setYear(Number(ui.year.value)); });
 ui.live.addEventListener('change', () => refreshEvents(state.year));
+ui.overlaps.addEventListener('change', async () => {
+  for (const promise of layerCache.values()) applyOverlapVisibility(await promise);
+});
 document.querySelectorAll('[data-step]').forEach((b) =>
   b.addEventListener('click', () => { stopPlaying(); setYear(stepYear(state.year, Number(b.dataset.step))); }));
 document.querySelectorAll('[data-snap]').forEach((b) =>

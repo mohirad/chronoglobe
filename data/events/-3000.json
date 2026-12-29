@@ -1,0 +1,47 @@
+[
+{
+"id": "Q42534",
+"label": "Indus Valley Civilization",
+"lat": 27.329167,
+"lon": 68.138889,
+"date": "-2999-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation",
+"sitelinks": 121
+},
+{
+"id": "Q937774",
+"label": "Helladic period",
+"lat": 37.4,
+"lon": 22.3,
+"date": "-2999-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Helladic_chronology",
+"sitelinks": 36
+},
+{
+"id": "Q1404282",
+"label": "Kondoa Rock Art Sites",
+"lat": -4.72444,
+"lon": 35.83389,
+"date": "-2999-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Kondoa_Rock-Art_Sites",
+"sitelinks": 34
+},
+{
+"id": "Q399951",
+"label": "Ahar-Banas culture",
+"lat": 26.572777777778,
+"lon": 73.838888888889,
+"date": "-2999-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Ahar%E2%80%93Banas_culture",
+"sitelinks": 10
+},
+{
+"id": "Q3007227",
+"label": "Véraza culture",
+"lat": 43.7075,
+"lon": 2.1375,
+"date": "-2999-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/V%C3%A9raza_culture",
+"sitelinks": 8
+}
+]

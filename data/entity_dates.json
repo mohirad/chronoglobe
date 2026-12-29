@@ -1,0 +1,5461 @@
+{
+ "'Amuwu": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Abenaki / Abénaquis": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Abipones": {
+  "qid": "Q480290",
+  "label": "Abipón",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Abitibiwinni Aki": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Acho Dene Koe": {
+  "qid": "Q4673866",
+  "label": "Acho Dene Koe First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Achuar": {
+  "qid": "Q2566194",
+  "label": "Achuar people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Achumawi": {
+  "qid": "Q341185",
+  "label": "Achomawi",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Aché": {
+  "qid": "Q341265",
+  "label": "Aché people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Acjachemen (Juaneño)": {
+  "qid": "Q28842834",
+  "label": "Acjachemen",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Adena": {
+  "qid": "Q355834",
+  "label": "Adena",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Afanasevo": {
+  "qid": "Q80974",
+  "label": "Afanasevo culture",
+  "start": -3500,
+  "end": -2500,
+  "source": "wikidata"
+ },
+ "Ahantchuyuk": {
+  "qid": "Q1269663",
+  "label": "Kalapuya people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ahtna Nenn’": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Aikanã": {
+  "qid": "Q104720668",
+  "label": "Aikana",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ais": {
+  "qid": "Q231888",
+  "label": "AIS",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Akaitcho": {
+  "qid": "Q415320",
+  "label": "Akaitcho",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Akawaio/Akawayo": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Akimel O'odham (Upper Pima)": {
+  "qid": "Q209148",
+  "label": "Akimel O'odham",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Akokisa": {
+  "qid": "Q1561062",
+  "label": "Akokisa",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Alazapas": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Amahuaca": {
+  "qid": "Q2528564",
+  "label": "Amahuaca",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ambaló": {
+  "qid": "Q794969",
+  "label": "Spondias mombin",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Amboca": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Amorúa": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Andoa": {
+  "qid": "Q4754519",
+  "label": "Andoa",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Andronovo": {
+  "qid": "Q459376",
+  "label": "Andronovo culture",
+  "start": -2300,
+  "end": -1000,
+  "source": "wikidata"
+ },
+ "Angaité": {
+  "qid": "Q15736037",
+  "label": "Angaité",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Anishinabewaki ᐊᓂᔑᓈᐯᐗᑭ": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Apalachees": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Apsaalooké (Crow)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Arabela": {
+  "qid": "Q18880996",
+  "label": "Arabela",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Araona": {
+  "qid": "Q958414",
+  "label": "Araona",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Arapaho": {
+  "qid": "Q626136",
+  "label": "Arapaho people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Arara of Volta Grande": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Arikapú": {
+  "qid": "Q3446640",
+  "label": "Arikapú",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Arosaguntacook": {
+  "qid": "Q465864",
+  "label": "Androscoggin people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Aruá": {
+  "qid": "Q4802335",
+  "label": "Aruá language",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Aseniwuche Winewak (Rocky Mountain)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Ashaninka": {
+  "qid": "Q726665",
+  "label": "Asháninka people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Asheninka": {
+  "qid": "Q3450481",
+  "label": "Ashéninka",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Assiniboine": {
+  "qid": "Q682808",
+  "label": "Assiniboine people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Atakapa Ishak Chawasha": {
+  "qid": "Q5884693",
+  "label": "Grand Bayou",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Atakapa-Ishak": {
+  "qid": "Q56962",
+  "label": "Atakapa people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Atfalati": {
+  "qid": "Q1256969",
+  "label": "Atfalati",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Atsugewi": {
+  "qid": "Q757788",
+  "label": "Atsugewi",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Attiwonderonk (Neutral)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Aucocisco": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Avars": {
+  "qid": "Q292014",
+  "label": "Avar",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Awaswas": {
+  "qid": "Q1257159",
+  "label": "Awaswas people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Awytyza": {
+  "qid": "Q791722",
+  "label": "Aweti people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Aymara": {
+  "qid": "Q346920",
+  "label": "Aymara",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ayoreo": {
+  "qid": "Q793196",
+  "label": "Ayoreo people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ayuukjä'äy (Mixe)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Azerbaijan": {
+  "qid": "Q227",
+  "label": "Azerbaijan",
+  "start": 1991,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Añuu": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Aónikenk (Tehuelche)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Barasano/Panenoá": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Batsil Winik' Otik (Tzotzil)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Beaver": {
+  "qid": "Q47542",
+  "label": "beaver",
+  "start": -24000000,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Beaver Lake Cree": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Ben 'Zaa/Binnizá/Mén Diiste/Bene Xhon (Zapoteco)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Bidai": {
+  "qid": "Q4903991",
+  "label": "Bidai",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Bidjara": {
+  "qid": "Q89523018",
+  "label": "Bidjara",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Big Stone Cree": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Biloxi": {
+  "qid": "Q490720",
+  "label": "Biloxi",
+  "start": 1720,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Bodéwadmiakiwen (Potawatomi)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Boe": {
+  "qid": "Q890136",
+  "label": "Boe",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Bohanes": {
+  "qid": "Q5731272",
+  "label": "Bohán people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Bora": {
+  "qid": "Q228275",
+  "label": "Bora",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Boriken Taino": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Bostos": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Brothertown": {
+  "qid": "Q372649",
+  "label": "Brothertown",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Brunka": {
+  "qid": "Q992518",
+  "label": "Brunca",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Bundjalung": {
+  "qid": "Q4997542",
+  "label": "Bundjalung",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Cabiyari/Kawiyarí": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Caddo": {
+  "qid": "Q35170",
+  "label": "Caddo",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Cahita": {
+  "qid": "Q358250",
+  "label": "Cáhita",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Caldwell": {
+  "qid": "Q228824",
+  "label": "Caldwell",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Calusa": {
+  "qid": "Q51782",
+  "label": "Calusa",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Calvas": {
+  "qid": "Q1989880",
+  "label": "Calvas Canton",
+  "start": 1824,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Canichana": {
+  "qid": "Q2936374",
+  "label": "Canichana",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Cape Fear": {
+  "qid": "Q238259",
+  "label": "Cape Fear",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Carcross/Tagish First Nation (BC)": {
+  "qid": "Q930650",
+  "label": "Carcross/Tagish First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Carcross/Tagish First Nation (Yukon)": {
+  "qid": "Q930650",
+  "label": "Carcross/Tagish First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Cascades": {
+  "qid": "Q398082",
+  "label": "Cascades",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Catawba": {
+  "qid": "Q402075",
+  "label": "Catawba",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Cayubaba": {
+  "qid": "Q3183382",
+  "label": "Cayuvava",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chafan": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Chahta Yakni (Choctaw)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "ChalAt’i’lo t’sikAti (Chalat’)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Chalon": {
+  "qid": "Q2455951",
+  "label": "Chalon",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chamicuro": {
+  "qid": "Q2155119",
+  "label": "Chamicuro",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Champagne & Aishihik": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Chankas": {
+  "qid": "Q1062232",
+  "label": "Chanka people",
+  "start": 1200,
+  "end": 1533,
+  "source": "wikidata"
+ },
+ "Chaná": {
+  "qid": "Q13221618",
+  "label": "Chana",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chané": {
+  "qid": "Q1552707",
+  "label": "Chanés",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chaparra": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Chapra": {
+  "qid": "Q885658",
+  "label": "Chapra",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Charka": {
+  "qid": "Q16768627",
+  "label": "Charka",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Charrúa": {
+  "qid": "Q527478",
+  "label": "Charrúa people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chavin": {
+  "qid": "Q395710",
+  "label": "Chavin",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chehalis": {
+  "qid": "Q453976",
+  "label": "Chehalis",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chelamela": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Chelan": {
+  "qid": "Q409311",
+  "label": "Chelan",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chemapho": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Chepenefa": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Cheraw": {
+  "qid": "Q846124",
+  "label": "Cheraw people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Cheroenhaka (Nottoway)": {
+  "qid": "Q111942986",
+  "label": "Cheroenhaka (Nottoway) Indian Tribe",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Cherokee (Oklahoma)": {
+  "qid": "Q105405",
+  "label": "Cherokee",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chesapeake": {
+  "qid": "Q240859",
+  "label": "Chesapeake",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Cheyenne": {
+  "qid": "Q322951",
+  "label": "Cheyennes",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Cheyenne-Arapaho (Oklahoma)": {
+  "qid": "Q5094611",
+  "label": "Cheyenne and Arapaho Tribes",
+  "start": 1936,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chibuleo": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Chichas": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Chickasaw (Oklahoma)": {
+  "qid": "Q622728",
+  "label": "Chickasaw",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chicora": {
+  "qid": "Q5096494",
+  "label": "Chicora tribe",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chikashsha Yaki (Chickasaw)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Chimacum": {
+  "qid": "Q3474386",
+  "label": "Chimacum",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chimariko (territory)": {
+  "qid": "Q13463210",
+  "label": "Chimariko",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chimú": {
+  "qid": "Q581741",
+  "label": "Chimor",
+  "start": 850,
+  "end": 1470,
+  "source": "wikidata"
+ },
+ "Chinook": {
+  "qid": "Q226228",
+  "label": "Chinook",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chiquitano": {
+  "qid": "Q3312501",
+  "label": "Chiquitano people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chiricahua Apache": {
+  "qid": "Q1074730",
+  "label": "Chiricahua",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chiso": {
+  "qid": "Q11405838",
+  "label": "Chisō",
+  "start": 1937,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chit-dee-ni (Chetco)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Chitimacha": {
+  "qid": "Q56188",
+  "label": "Chitimacha",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chitonahua/Murunahua": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Chochenyo": {
+  "qid": "Q2964255",
+  "label": "Chochenyo people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Choctaw (Oklahoma)": {
+  "qid": "Q324516",
+  "label": "Choctaw",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Cholulteca": {
+  "qid": "Q1773148",
+  "label": "Choluteca",
+  "start": 1535,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chontal de Guerrero – Tuxteco": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Chopcca": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Chorotega": {
+  "qid": "Q8345546",
+  "label": "Chorotega",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chowanoke": {
+  "qid": "Q1076799",
+  "label": "Chowanoke",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chukchansi": {
+  "qid": "Q2585783",
+  "label": "Yokuts people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Chumash": {
+  "qid": "Q127795",
+  "label": "Chumash",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ciguayo": {
+  "qid": "Q5119242",
+  "label": "Ciguayos",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Clackamas": {
+  "qid": "Q1210141",
+  "label": "Clackamas",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Clatskanie": {
+  "qid": "Q332856",
+  "label": "Clatskanie",
+  "start": 1891,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Clatsop": {
+  "qid": "Q576523",
+  "label": "Clatsop people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Coahuiltecan": {
+  "qid": "Q1104182",
+  "label": "Coahuiltecan people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Coast Salish": {
+  "qid": "Q1755154",
+  "label": "Coast Salish peoples",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Coca": {
+  "qid": "Q66793593",
+  "label": "coca plant",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Coharie": {
+  "qid": "Q842874",
+  "label": "Coharie",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Colville": {
+  "qid": "Q413219",
+  "label": "Colville",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Confederated Tribes of Grand Ronde": {
+  "qid": "Q5159769",
+  "label": "Confederated Tribes of the Grand Ronde Community of Oregon",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Confederated Tribes of Siletz Indians": {
+  "qid": "Q2551413",
+  "label": "Confederated Tribes of Siletz Indians",
+  "start": 1977,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Confederated Tribes of Warm Springs": {
+  "qid": "Q3538941",
+  "label": "Confederated Tribes of Warm Springs",
+  "start": 1938,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Confederated Villages of Lisjan": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Congaree": {
+  "qid": "Q5160383",
+  "label": "Congaree",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Coos, Lower Umpqua, Siuslaw": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Coquille": {
+  "qid": "Q407168",
+  "label": "coquille",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Coree": {
+  "qid": "Q426724",
+  "label": "Coree",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Cow Creek Umpqua": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Cowlitz": {
+  "qid": "Q1138223",
+  "label": "Cowlitz",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Cree": {
+  "qid": "Q117191",
+  "label": "Cree",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Croatan": {
+  "qid": "Q16209536",
+  "label": "Croatan",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Cuicuilco": {
+  "qid": "Q1143307",
+  "label": "Cuicuilco",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Dakeł Keyoh (ᑕᗸᒡ ᗲᘏᑋ)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Dau Nom Wintu": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Dau Pom Wintu": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Dehcho Dene": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Dena'ina Ełnena": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Dene Tha'": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Denendeh (Dënësųłinë́ Nëné)": {
+  "qid": "Q2007",
+  "label": "Northwest Territories",
+  "start": 1870,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Deni": {
+  "qid": "Q1187166",
+  "label": "Deni",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Diaguita": {
+  "qid": "Q278944",
+  "label": "Diaguitas",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Diné Bikéyah": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Ditidaht": {
+  "qid": "Q1230294",
+  "label": "Ditidaht First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Djeoromitxí": {
+  "qid": "Q2060023",
+  "label": "Jabutí",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Dodecanese Islands": {
+  "qid": "Q131555",
+  "label": "Dodecanese",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Dokapuara (Tuyuca)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Duwamish": {
+  "qid": "Q5317642",
+  "label": "Duwamish",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Dyo'xaiya-o-Ivo'tsa (Okaina)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Dënéndeh": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Eastern Mono/Monache": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Eastern Nehântick": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Eastern Shawnee (Oklahoma)": {
+  "qid": "Q5330441",
+  "label": "Eastern Shawnee Tribe of Oklahoma",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Eastern Shoshone": {
+  "qid": "Q307014",
+  "label": "Eastern Shoshone",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Eduria (Taiwano)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "El Paraiso": {
+  "qid": "Q363477",
+  "label": "El Paraíso",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "El Pom Wintu": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Emberá": {
+  "qid": "Q3052033",
+  "label": "Emberá",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Emberá Chamí": {
+  "qid": "Q3052042",
+  "label": "Chami",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Emberá Dobidá": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Emberá Katío/Eyabida": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Emberá/Eperara/Épera": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Emirate of Bin Shal'an": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Enenlhet-Toba": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Enlhet": {
+  "qid": "Q15462671",
+  "label": "Enlhet",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Enlhet-Enenlhet": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Eno": {
+  "qid": "Q295813",
+  "label": "Eno",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Entiat": {
+  "qid": "Q3055082",
+  "label": "Entiat",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Envuga (Kawahib)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Enxet": {
+  "qid": "Q3435610",
+  "label": "Enxet people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Eperara Siapidara": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Esketemculeucw (Esk'etemc)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Esse ejja": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Eyak": {
+  "qid": "Q1385649",
+  "label": "Eyak people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Far Eastern SSR": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Gananggalinda": {
+  "qid": "Q48815322",
+  "label": "Yangkaal people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ganggalida": {
+  "qid": "Q48815345",
+  "label": "Yokula",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Garingbal": {
+  "qid": "Q138662681",
+  "label": "Biri language",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Garrochambas": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Georgia": {
+  "qid": "Q4962",
+  "label": null,
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Gitanyow Lax’yip": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Gitga’at": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Gitga’at Lax Yuup": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Gitxaała": {
+  "qid": "Q6418242",
+  "label": "Gitxaała",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Graton Rancheria": {
+  "qid": "Q14682063",
+  "label": "Graton Rancheria",
+  "start": 1920,
+  "end": 1958,
+  "source": "wikidata"
+ },
+ "Greece": {
+  "qid": "Q41",
+  "label": "Greece",
+  "start": 1821,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Guacata": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Guahibo/Hiwi": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Guajajara": {
+  "qid": "Q2592663",
+  "label": "Guajajara",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Guanaca": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Guanahatabey": {
+  "qid": "Q3118725",
+  "label": "Guanajatabey",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Guaná": {
+  "qid": "Q3778167",
+  "label": "Guana",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Guarasugwe": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Guarayo": {
+  "qid": "Q1124221",
+  "label": "Guarayos",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Guasaves/Tamazulas": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Guató": {
+  "qid": "Q104903104",
+  "label": "Guató",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Guenoa-Muinanes": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Gugu-Badhun": {
+  "qid": "Q24190276",
+  "label": "Gugu-Badhun",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Gunadule (Kuna-Tule)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Gunggari": {
+  "qid": "Q24894001",
+  "label": "Gunggari",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Gwa’Sala-‘Nakwaxda’xw": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Gwich'in Nành": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Gwitch'in Settlement Region": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Günün a atük (Günün a küna)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Ha Shuta Enima (Mazateco)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Hach Winik (Lacandon)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Hail": {
+  "qid": "Q37602",
+  "label": "hail",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Halalt": {
+  "qid": "Q1570220",
+  "label": "Halalt First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hammonassets": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Hanis Coos": {
+  "qid": "Q2750650",
+  "label": "Coos people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hatteras": {
+  "qid": "Q3128341",
+  "label": "Hatteras",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Havasu Baaja (Havasupai)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Heiltsuk": {
+  "qid": "Q815763",
+  "label": "Heiltsuk people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hejaz": {
+  "qid": "Q169977",
+  "label": "Hejaz",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hesquiaht": {
+  "qid": "Q16210821",
+  "label": "Hesquiaht",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hia-Ced O'odham": {
+  "qid": "Q5750473",
+  "label": "Hia C-eḍ O'odham",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hixkaryana": {
+  "qid": "Q56522",
+  "label": "Hixkaryana",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ho-de-no-sau-nee-ga (Haudenosaunee)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Hohokam": {
+  "qid": "Q1255768",
+  "label": "Hohokam",
+  "start": 300,
+  "end": 1500,
+  "source": "wikidata"
+ },
+ "Homalco": {
+  "qid": "Q1625839",
+  "label": "Homalco First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hoocąk (Ho-Chunk)": {
+  "qid": "Q1957108",
+  "label": "Winnebago",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hoopa": {
+  "qid": "Q1210279",
+  "label": "Hupa",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hoopa (Reservation)": {
+  "qid": "Q1210279",
+  "label": "Hupa",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hopewell": {
+  "qid": "Q240070",
+  "label": "Hopewell",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hopitutskwa": {
+  "qid": "Q2414272",
+  "label": "Hopi Reservation",
+  "start": 1936,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hoti": {
+  "qid": "Q5912376",
+  "label": "Hoti",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Houma": {
+  "qid": "Q357471",
+  "label": "Houma",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hualapai": {
+  "qid": "Q1936651",
+  "label": "Hualapai",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Huancas": {
+  "qid": "Q175405",
+  "label": "Wanka",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Huasteco/Teenek": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Huaylas": {
+  "qid": "Q1210440",
+  "label": "Huaylas",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hul Kuhk’u": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Hul'qumi'num Treaty Group": {
+  "qid": "Q5935449",
+  "label": "Hul'qumi'num Treaty Group",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Huni Kuin": {
+  "qid": "Q1737369",
+  "label": "Kaxinawá people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hunkpapa": {
+  "qid": "Q1520094",
+  "label": "Hunkpapa",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hupacasath": {
+  "qid": "Q1638330",
+  "label": "Hupacasath First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hupd'äh": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Hän": {
+  "qid": "Q26862",
+  "label": "Hän people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Hñähñu (Otomí)": {
+  "qid": "Q1132647",
+  "label": "Otomi",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ikitu": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Ikoots/Kunajts/Ikoojts (Huave)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Ikpeng": {
+  "qid": "Q4001119",
+  "label": "Ikpeng people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "In-SHUCK-ch": {
+  "qid": "Q1660556",
+  "label": "Samahquam and Skatin First Nations",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "India": {
+  "qid": "Q668",
+  "label": "India",
+  "start": 1947,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ineseño": {
+  "qid": "Q7419975",
+  "label": "Santa Ynez Band of Chumash Mission Indians",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Inga": {
+  "qid": "Q290354",
+  "label": "Inga",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Inikana/Kukama Kukamiria/Kokama": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Inkal Awá": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Inuit": {
+  "qid": "Q189975",
+  "label": "Inuit",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Inupiat": {
+  "qid": "Q1417088",
+  "label": "Iñupiaq people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Iogys": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Iowa": {
+  "qid": "Q1546",
+  "label": "Iowa",
+  "start": 1846,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Iowa (Oklahoma)": {
+  "qid": "Q1546",
+  "label": "Iowa",
+  "start": 1846,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ishir Tomárãho": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Ishir Ybytoso": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Isle de Jean Charles Biloxi-Chitimacha-Choctaw": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Israel": {
+  "qid": "Q801",
+  "label": "Israel",
+  "start": 1948,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Italy": {
+  "qid": "Q38",
+  "label": "Italy",
+  "start": 1946,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Itazipco": {
+  "qid": "Q1670848",
+  "label": "Sans Arc",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Iñapari": {
+  "qid": "Q1899785",
+  "label": "Iñapari",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Jaburrara": {
+  "qid": "Q28219742",
+  "label": "Jaburara",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Jamamadi": {
+  "qid": "Q1091090",
+  "label": "Jamamadi",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Janos": {
+  "qid": "Q1215289",
+  "label": "Janos",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Jaqaru": {
+  "qid": "Q33443",
+  "label": "Jaqaru",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Jarawara": {
+  "qid": "Q3053275",
+  "label": "Jamamadí",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Jeaga": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Jicarilla Apache": {
+  "qid": "Q659307",
+  "label": "Jicarilla Apache",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Jiwere": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Jococobas": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Juhup-Yuju/Yuhupdëh": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Julimes": {
+  "qid": "Q3316709",
+  "label": "Julimes",
+  "start": 1691,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Jumanos": {
+  "qid": "Q2359237",
+  "label": "Jumano people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Jupaú (Kawahib)": {
+  "qid": "Q2261479",
+  "label": "Uru-Eu-Wau-Wau",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Jurruru": {
+  "qid": "Q6315419",
+  "label": "Jurruru",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "K'iche'": {
+  "qid": "Q1137419",
+  "label": "Kʼicheʼ",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kadiwéu": {
+  "qid": "Q2932811",
+  "label": "Kadiwéu",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kaiabi": {
+  "qid": "Q1115972",
+  "label": "Kaiabi people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kaingang": {
+  "qid": "Q35533",
+  "label": "Kaingang",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kakinte": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kalapuya": {
+  "qid": "Q1269663",
+  "label": "Kalapuya people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kalinago (Island Carib)": {
+  "qid": "Q27106",
+  "label": "Kalinago",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kalispel": {
+  "qid": "Q492901",
+  "label": "Kalispel",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kallawaya": {
+  "qid": "Q1366148",
+  "label": "Kallawaya",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kamaiurá": {
+  "qid": "Q1722872",
+  "label": "Kamayurá people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kamejeya (Yukuna)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kamëntsá": {
+  "qid": "Q3654784",
+  "label": "Kamëntsá",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kanas": {
+  "qid": "Q1723644",
+  "label": "Kanas Lake",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kandozi": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kanienʼkehá꞉ka (Mohawk)": {
+  "qid": "Q116971",
+  "label": "Mohawk",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kankuamo": {
+  "qid": "Q93799577",
+  "label": "Kankuamo",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Karanka": {
+  "qid": "Q56538876",
+  "label": "Karanka",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Karankawa": {
+  "qid": "Q1728967",
+  "label": "Karankawa people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Karanki": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Karapana/Muteamasa": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Karkin": {
+  "qid": "Q1729678",
+  "label": "Karkın",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kashaya": {
+  "qid": "Q6374218",
+  "label": "Kashaya",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kashtik": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kaska Dena Kayeh": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kaskaskia": {
+  "qid": "Q1085692",
+  "label": "Kaskaskia",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kathlamet": {
+  "qid": "Q2398834",
+  "label": "Kathlamet people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Katukina": {
+  "qid": "Q3438373",
+  "label": "Kanamarí",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kauwets'a:ka": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kaw (Oklahoma)": {
+  "qid": "Q418741",
+  "label": "Kaw",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kawaiisu": {
+  "qid": "Q4206785",
+  "label": "Kawaiisu",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kawashkar": {
+  "qid": "Q1426818",
+  "label": "Kawésqar",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kayambi": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kañari": {
+  "qid": "Q1122582",
+  "label": "Cañari",
+  "start": null,
+  "end": 1533,
+  "source": "wikidata"
+ },
+ "Kelly Lake Metis Settlement Society": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Ket Chonhab’ Kob’a (Chuj)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Keyauwee": {
+  "qid": "Q20310190",
+  "label": "Keyauwee Indians",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "KiKiallus": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kichwa": {
+  "qid": "Q1740805",
+  "label": "Northern Quichua",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kichwa Santarrosino": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kichwa del Río Napo": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kichwa del Río Pastaza": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kichwa del Río Tigre": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kickapoo (Oklahoma)": {
+  "qid": "Q1429504",
+  "label": "Kickapoo",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kiikaapoi (Kickapoo)": {
+  "qid": "Q1429504",
+  "label": "Kickapoo",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Killaka Asanajaqi": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kiowa-Comanche-Apache (Oklahoma)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kisapincha": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kitasoo/Xai'xais": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kitselas": {
+  "qid": "Q6418335",
+  "label": "Kitselas",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kitsumkalum": {
+  "qid": "Q3500854",
+  "label": "Kitsumkalum",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kitu Kara": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kizh": {
+  "qid": "Q104843091",
+  "label": "Kizh",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kl'bal Pom Wintu": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Klahoose": {
+  "qid": "Q16212189",
+  "label": "Klahoose First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kluane": {
+  "qid": "Q1509032",
+  "label": "Kluane",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Koasati (Coushatta)": {
+  "qid": "Q494699",
+  "label": "Coushatta",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kojomk'awi (Konkow)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kolla": {
+  "qid": "Q1779230",
+  "label": "Kolla",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kolla-Atacameño": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Konnaack": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Konomihu": {
+  "qid": "Q3198734",
+  "label": "Konomihu",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Koyukon": {
+  "qid": "Q1389123",
+  "label": "Koyukon people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Krenak": {
+  "qid": "Q894756",
+  "label": "Botocudo people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Krenyê": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kriol": {
+  "qid": "Q6437090",
+  "label": "Kriol",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ktunaxa ɁamakɁis": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kubéwa/Cubeo": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kunjen": {
+  "qid": "Q3200468",
+  "label": "Kunjen",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kuuvuan KaNianiq": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kuyam": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kwakwaka’wakw": {
+  "qid": "Q1137355",
+  "label": "Kwakwaka'wakw",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kwanlin Dün": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Kwantlen": {
+  "qid": "Q6450194",
+  "label": "Kwantlen",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kwazá": {
+  "qid": "Q6450278",
+  "label": "Kwaza",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kwikwetlem": {
+  "qid": "Q1432860",
+  "label": "Kwikwetlem First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Kō Hawaiʻi Paeʻāina (Hawaiian Kingdom)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "K’asho Got’ine": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "K’áálǫ Got’ine": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "K’ómoks": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Laklanõ": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Leco": {
+  "qid": "Q137883270",
+  "label": "Leco",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Lemhi-Shoshone": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Lhaq’temish (Lummi)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Lheidli T'enneh": {
+  "qid": "Q17008032",
+  "label": "Lheidli T'enneh Band",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Lickanantay": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Lil'wat": {
+  "qid": "Q6547392",
+  "label": "Lil'wat First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Lingít Aaní (Tlingit)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Lipi": {
+  "qid": "Q109806403",
+  "label": "Lipi",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Lower Chinook": {
+  "qid": "Q6693380",
+  "label": "Lower Chinook",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Luckiamute": {
+  "qid": "Q121432353",
+  "label": "Luckiamute",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Lumbee": {
+  "qid": "Q1886046",
+  "label": "Lumbee",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Lumnanas": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Macorix": {
+  "qid": "Q107531636",
+  "label": "Macorix",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Madija": {
+  "qid": "Q2475442",
+  "label": "Culina",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Magüta/Ticuna": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Maijuna": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Makurap": {
+  "qid": "Q3281037",
+  "label": "Makurap",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Malécu": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Mandan, Hidatsa, and Arikara": {
+  "qid": "Q3285430",
+  "label": "Mandan, Hidatsa, and Arikara Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mandatory Palestine (GB)": {
+  "qid": "Q193714",
+  "label": "Mandatory Palestine",
+  "start": 1920,
+  "end": 1948,
+  "source": "wikidata"
+ },
+ "Marinahua": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Martuthunira": {
+  "qid": "Q975399",
+  "label": "Martuthunira",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mashco Piro": {
+  "qid": "Q3850712",
+  "label": "Mashco-Piro people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Massa-adchu-es-et (Massachusett)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Matagalpa/Cacaopera": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Matecumbe": {
+  "qid": "Q6786362",
+  "label": "Matecumbe",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Matlatzinco/Tlahuica/Ocuiltec": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Matlatzinco/matlatzinteca": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Matsigenka": {
+  "qid": "Q1511518",
+  "label": "Machiguenga people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mattamuskeet": {
+  "qid": "Q5969534",
+  "label": "Lake Mattamuskeet",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mayaimi": {
+  "qid": "Q3513818",
+  "label": "Mayaimi",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mayangna": {
+  "qid": "Q677044",
+  "label": "Sumo people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mazahua": {
+  "qid": "Q2868493",
+  "label": "Mazahua",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mbya": {
+  "qid": "Q104641010",
+  "label": "Mbya",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mdewakanton": {
+  "qid": "Q444397",
+  "label": "Mdewakanton",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Me-Wuk (Bay Miwok)": {
+  "qid": "Q1940863",
+  "label": "Miwok",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Me-Wuk (Coast Miwok)": {
+  "qid": "Q1940863",
+  "label": "Miwok",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Me-Wuk (Southern Sierra Miwok)": {
+  "qid": "Q1940863",
+  "label": "Miwok",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mechoopda": {
+  "qid": "Q6804734",
+  "label": "Mechoopda Indian Tribe",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Meherrin": {
+  "qid": "Q844328",
+  "label": "Meherrin",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mehinako": {
+  "qid": "Q2530880",
+  "label": "Mehinako people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Menominee": {
+  "qid": "Q2447438",
+  "label": "Menominee",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mescalero Apache": {
+  "qid": "Q56585",
+  "label": "Mescalero",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Methow": {
+  "qid": "Q6823887",
+  "label": "Methow",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mexicanero (Nahuas)": {
+  "qid": "Q6012171",
+  "label": "Mexicanero people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mexihcah (Triple Alliance)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Meškwahki·aša·hina (Fox)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Me̱'pha̱a̱ (Tlapaneco)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Mi'kma'ki": {
+  "qid": "Q27943532",
+  "label": "Mi'kma'ki",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Miami (Oklahoma)": {
+  "qid": "Q8652",
+  "label": "Miami",
+  "start": 1825,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Miccosukee": {
+  "qid": "Q1778387",
+  "label": "Miccosukee",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Michif Piyii (Métis)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Micqanaqa’n": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Miluk Coos": {
+  "qid": "Q2750650",
+  "label": "Coos people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Miranha": {
+  "qid": "Q104775019",
+  "label": "Miranha",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Misak": {
+  "qid": "Q24035101",
+  "label": "Misak",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Miskito": {
+  "qid": "Q1938828",
+  "label": "Miskito",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mississauga": {
+  "qid": "Q50816",
+  "label": "Mississauga",
+  "start": 1968,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mississaugas of the Credit First Nation": {
+  "qid": "Q6878995",
+  "label": "Mississaugas of the Credit First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Miwkoʔ Waaliʔ": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Mnicoujou": {
+  "qid": "Q1737293",
+  "label": "Miniconjou",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mochó": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Modoc": {
+  "qid": "Q442504",
+  "label": "Modoc",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Modoc (Oklahoma)": {
+  "qid": "Q442504",
+  "label": "Modoc",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mohawk (Kalapuya)": {
+  "qid": "Q364250",
+  "label": "Mohawk",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mohegan": {
+  "qid": "Q201024",
+  "label": "Mohegan",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mojeño": {
+  "qid": "Q3049373",
+  "label": "Moxo people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Molalla": {
+  "qid": "Q6895658",
+  "label": "Molalla",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Moneton": {
+  "qid": "Q6899035",
+  "label": "Moneton people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Moose Cree": {
+  "qid": "Q17052088",
+  "label": "Moose Cree",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mopan": {
+  "qid": "Q356092",
+  "label": "Mopan",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Moqoit": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Moratok": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Moses/Columbia": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Mosetén": {
+  "qid": "Q2963649",
+  "label": "Tsimané people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mount Tabor Indian Community": {
+  "qid": "Q48817352",
+  "label": "Mount Tabor Indian Community",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mountain Métis": {
+  "qid": "Q6950150",
+  "label": "Métis in Alberta",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Movima": {
+  "qid": "Q1659701",
+  "label": "Movima",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Muckleshoot": {
+  "qid": "Q105035102",
+  "label": "Muckleshoot Indian Tribe",
+  "start": 1936,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Muina Murui / Murui-Muinanɨ": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Multnomah": {
+  "qid": "Q6935167",
+  "label": "Multnomah",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Muniche": {
+  "qid": "Q3915654",
+  "label": "Munichi",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Muscat and Oman": {
+  "qid": "Q157734",
+  "label": "Muscat and Oman",
+  "start": 1820,
+  "end": 1970,
+  "source": "wikidata"
+ },
+ "Muscogee (Oklahoma)": {
+  "qid": "Q51705",
+  "label": "Muscogee",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Musgamagw Dzawada'enuxw": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Muteamasa (Karapanã)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Muwekma": {
+  "qid": "Q108275693",
+  "label": "Muwekma Ohlone Tribe",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mvskoke (Muscogee / Creek)": {
+  "qid": "Q51705",
+  "label": "Muscogee",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Myaamia": {
+  "qid": "Q56523",
+  "label": "Miami-Illinois",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Mánekenk/Haush": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "NWT Métis Nation": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Na-cho Nyak Dun": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Nacotchtank (Anacostan)": {
+  "qid": "Q12637960",
+  "label": "Nacotchtank",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nadleh Whut'en": {
+  "qid": "Q6957911",
+  "label": "Nadleh Whut'en First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nahua": {
+  "qid": "Q826591",
+  "label": "Nahua",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nahua ( Morelos, Puebla, Tlaxcala, Veracruz, Hidalgo, San Luis Potosi)": {
+  "qid": "Q826591",
+  "label": "Nahua",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nahua (Guerrero)": {
+  "qid": "Q826591",
+  "label": "Nahua",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nahua (Mexico)": {
+  "qid": "Q826591",
+  "label": "Nahua",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nahua (Michoacan)": {
+  "qid": "Q826591",
+  "label": "Nahua",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nambikwara": {
+  "qid": "Q1476741",
+  "label": "Nambikwara people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nanrantsouak": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Nansemond": {
+  "qid": "Q3502382",
+  "label": "Nansemond",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nanti": {
+  "qid": "Q15342275",
+  "label": "Nanti",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Narragansett": {
+  "qid": "Q442015",
+  "label": "Narragansett",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nasa": {
+  "qid": "Q23548",
+  "label": "National Aeronautics and Space Administration",
+  "start": 1958,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Natabuela": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Natchitoches": {
+  "qid": "Q1966377",
+  "label": "Natchitoches",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nauset": {
+  "qid": "Q1813500",
+  "label": "Nauset",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nawa": {
+  "qid": "Q237978",
+  "label": "Nawa",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ndee/Nnēē: (Western Apache)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Ndé Kónitsąąíí Gokíyaa (Lipan Apache)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Nehalem": {
+  "qid": "Q438370",
+  "label": "Nehalem",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nespelem": {
+  "qid": "Q6997586",
+  "label": "Nespelem",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nestucca": {
+  "qid": "Q486643",
+  "label": "Tillamook",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Neusiok": {
+  "qid": "Q1981627",
+  "label": "Neusiok people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "New River Shasta": {
+  "qid": "Q7011254",
+  "label": "New River Shasta",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Newe (Western Shoshone)": {
+  "qid": "Q7017667",
+  "label": "Newe",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ngambri": {
+  "qid": "Q7021935",
+  "label": "Ngambri",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ngarigo": {
+  "qid": "Q3339282",
+  "label": "Ngarigo people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ngi-iva (Popoloca)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Nguri": {
+  "qid": "Q3369568",
+  "label": "Nguri",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nicarao/Nahoa": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Niitsítpiis-stahkoii ᖹᐟᒧᐧᐨᑯᐧ ᓴᐦᖾᐟ (Blackfoot / Niitsítapi ᖹᐟᒧᐧᒣᑯ)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Nipmuc": {
+  "qid": "Q541788",
+  "label": "Nipmuc",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nisg̱a'a": {
+  "qid": "Q1993509",
+  "label": "Nisga’a people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nisqually": {
+  "qid": "Q1177972",
+  "label": "Nisqually",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nitassinan (Innu)": {
+  "qid": "Q16947339",
+  "label": "Nitassinan",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nivaclé": {
+  "qid": "Q3443961",
+  "label": "Nivaclé people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Niúachi": {
+  "qid": "Q1939219",
+  "label": "Missouria",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "No'iria": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Nom Sus Wintu": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Nom Ti Pom Wintu": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Nomatsigenga": {
+  "qid": "Q1995859",
+  "label": "Nomatsiguenga",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nomlaki": {
+  "qid": "Q56813",
+  "label": "Nomlaki people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nonuya": {
+  "qid": "Q5372139",
+  "label": "Nonuya",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nor Rel Muk Wintu": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Numu (Northern Paiute)": {
+  "qid": "Q7069707",
+  "label": "Numu",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nunatsiavut": {
+  "qid": "Q636967",
+  "label": "Nunatsiavut",
+  "start": 2005,
+  "end": null,
+  "source": "wikidata"
+ },
+ "NunatuKavut": {
+  "qid": "Q7069744",
+  "label": "NunatuKavut",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nunavik": {
+  "qid": "Q1074865",
+  "label": "Nunavik",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nuwhaha": {
+  "qid": "Q130240070",
+  "label": "Nuwhaha",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nuwuvi (Southern Paiute)": {
+  "qid": "Q6886439",
+  "label": "Moapa Band of Paiute Indians",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nuxwsa'7aq (Nooksack)": {
+  "qid": "Q7049717",
+  "label": "Nooksack",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Nyawaygi": {
+  "qid": "Q28225067",
+  "label": "Nyawagyi",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Náayerite (Cora)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Núu-agha-tʉvʉ-pʉ̱ (Ute)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Nüwüwü (Chemehuevi)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Nʉmʉnʉʉ (Comanche)": {
+  "qid": "Q117133",
+  "label": "Comanche",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "O'odham Jeweḍ": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "O-ga-xpa Ma-zhoⁿ (O-ga-xpa)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Obispeño": {
+  "qid": "Q1288385",
+  "label": "Obispeño",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Occaneechi": {
+  "qid": "Q3514801",
+  "label": "Occaneechi",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ocloya": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Odawa": {
+  "qid": "Q536116",
+  "label": "Odawa",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Odǫhwęja:deˀ (Cayuga)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Ofaié": {
+  "qid": "Q2258646",
+  "label": "Ofayé people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Oglala": {
+  "qid": "Q543386",
+  "label": "Oglala Lakota",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ohlone": {
+  "qid": "Q598406",
+  "label": "Ohlone people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Okanagan": {
+  "qid": "Q1812222",
+  "label": "Okanagan",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Okwanuchu": {
+  "qid": "Q7082791",
+  "label": "Okwanuchu people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Omaguaca": {
+  "qid": "Q1779257",
+  "label": "Colla People",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Oman (British Raj)": {
+  "qid": "Q842",
+  "label": "Oman",
+  "start": 1970,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Omàmìwininìwag (Algonquin)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Onundagaonoga (Onondaga)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Onöndowa'ga:' (Seneca)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Onʌyote'a•ka (Oneida)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Oohenumpa": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Oro Win/Oro Towati’": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Osage (Oklahoma)": {
+  "qid": "Q155431",
+  "label": "Osage",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Otavalo": {
+  "qid": "Q16805713",
+  "label": "Otavalo",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Otoe-Missouri (Oklahoma)": {
+  "qid": "Q7108926",
+  "label": "Otoe-Missouria Tribe of Indians",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Otoe-Missouria (Oklahoma)": {
+  "qid": "Q7108926",
+  "label": "Otoe-Missouria Tribe of Indians",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ottawa (Oklahoma)": {
+  "qid": "Q1930",
+  "label": "Ottawa",
+  "start": 1855,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Očhéthi Šakówiŋ": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Pacahuara": {
+  "qid": "Q3360017",
+  "label": "Pacahuara",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pakajaqi": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Paltas": {
+  "qid": "Q1990006",
+  "label": "Paltas Canton",
+  "start": 1824,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pamlico (Pomouik)": {
+  "qid": "Q1536013",
+  "label": "Pamlico",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pamoari": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Panzaleo": {
+  "qid": "Q16917949",
+  "label": "Panzaleo people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pascua Yaqui": {
+  "qid": "Q7141853",
+  "label": "Pascua Yaqui Tribe",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Passamaquoddy": {
+  "qid": "Q1649265",
+  "label": "Passamaquoddy Tribe",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pasto": {
+  "qid": "Q320015",
+  "label": "Pasto",
+  "start": 1539,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Patamona/Ingarikó": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Paugussett": {
+  "qid": "Q120264743",
+  "label": "Paugussett",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pawnee (Oklahoma)": {
+  "qid": "Q408474",
+  "label": "Pawnee",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pawtucket": {
+  "qid": "Q49200",
+  "label": "Pawtucket",
+  "start": 1671,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pee Dee": {
+  "qid": "Q1687905",
+  "label": "Pee Dee",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pemón": {
+  "qid": "Q36978",
+  "label": "Pemon",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pennacook": {
+  "qid": "Q1761546",
+  "label": "Pennacook",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Penobscot": {
+  "qid": "Q774932",
+  "label": "Penobscot Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pentucket": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Peoria": {
+  "qid": "Q233129",
+  "label": "Peoria",
+  "start": 1680,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Peoria (Oklahoma)": {
+  "qid": "Q3448427",
+  "label": "Peoria",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pequawket": {
+  "qid": "Q3375052",
+  "label": "Pequawket",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pequonnock": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Pequot": {
+  "qid": "Q929025",
+  "label": "Pequot",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Perquimans": {
+  "qid": "Q201014",
+  "label": "Perquimans County",
+  "start": 1672,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Petun": {
+  "qid": "Q151804",
+  "label": "Petun",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Piipaash (Maricopa)": {
+  "qid": "Q1750007",
+  "label": "Maricopa people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pisamira": {
+  "qid": "Q24190219",
+  "label": "Pisamira",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Piscataway": {
+  "qid": "Q667195",
+  "label": "Piscataway",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pit River": {
+  "qid": "Q1760800",
+  "label": "Pit River",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Plains Miwok": {
+  "qid": "Q12159128",
+  "label": "Plains and Sierra Miwok",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pocumtuc": {
+  "qid": "Q1789087",
+  "label": "Pocomtuc",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Podunks": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Pokanoket": {
+  "qid": "Q151227",
+  "label": "Pokanoket",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Polynesians": {
+  "qid": "Q1042001",
+  "label": "Polynesians",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ponca": {
+  "qid": "Q1754891",
+  "label": "Ponca",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ponca (Oklahoma)": {
+  "qid": "Q1754891",
+  "label": "Ponca",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Popeloutchom (Amah Mutsun)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Popoluca (mixe-zoque)": {
+  "qid": "Q1582227",
+  "label": "Popoluca",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Popti'": {
+  "qid": "Q33393",
+  "label": "Jakaltek",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Popũkare": {
+  "qid": "Q963221",
+  "label": "Apurinã people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Poquonook": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Potawatomi-Shawnee (Oklahoma)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Poteskeet": {
+  "qid": "Q1477889",
+  "label": "Weapemeoc Indians",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pratiharas": {
+  "qid": "Q5324",
+  "label": "Gurjara-Pratihara",
+  "start": 800,
+  "end": 1036,
+  "source": "wikidata"
+ },
+ "Pueblos": {
+  "qid": "Q251749",
+  "label": "pueblo",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Puinave": {
+  "qid": "Q3027918",
+  "label": "Puinave",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Puri": {
+  "qid": "Q425168",
+  "label": "Puri",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Puruwá": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Puyallup": {
+  "qid": "Q344794",
+  "label": "Puyallup",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Pykopcatejê": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Pâri (Pawnee)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "P’urhépecha": {
+  "qid": "Q45009",
+  "label": "Purepecha",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Q'anjob'al": {
+  "qid": "Q397643",
+  "label": "Q'anjob'al",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Q'eqchi'": {
+  "qid": "Q1534429",
+  "label": "Q'eqchi' people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Q'ero": {
+  "qid": "Q113947627",
+  "label": "Q'ero",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Qayqayt": {
+  "qid": "Q113456490",
+  "label": "Qayqayt",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Qhara Qhara": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Quatsino": {
+  "qid": "Q7269589",
+  "label": "Quatsino",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Quechan (Kwatsáan)": {
+  "qid": "Q1754503",
+  "label": "Fort Yuma Quechan Indian Tribe",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Quechua": {
+  "qid": "Q295992",
+  "label": "Quechua",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Queets": {
+  "qid": "Q3474843",
+  "label": "Queets",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Quileute": {
+  "qid": "Q56535",
+  "label": "Quileute people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Quillacinga": {
+  "qid": "Q6644203",
+  "label": "list of unclassified languages of South America",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Quinault": {
+  "qid": "Q1688714",
+  "label": "Quinault",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Quinnipiac": {
+  "qid": "Q1778363",
+  "label": "Quinnipiac",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Quuiich (Lower Umpqua)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Quw'utsun": {
+  "qid": "Q1138201",
+  "label": "Cowichan",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Qwû'lh-hwai-pûm (Klickitat)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Rajput kingdoms": {
+  "qid": "Q6595461",
+  "label": "list of Rajput dynasties and states",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Rama": {
+  "qid": "Q160213",
+  "label": "Rama",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ramaytush": {
+  "qid": "Q3418386",
+  "label": "Ramaytush people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Rankülche": {
+  "qid": "Q3419023",
+  "label": "Ranquel people",
+  "start": 1800,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Rayados (Borrados)": {
+  "qid": "Q768253",
+  "label": "Club de Fútbol Monterrey",
+  "start": 1945,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Resighini Rancheria (Yurok)": {
+  "qid": "Q7315532",
+  "label": "Pulikla Tribe of Yurok People",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Resígaro": {
+  "qid": "Q3450504",
+  "label": "Resígaro",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Roanoke": {
+  "qid": "Q232030",
+  "label": "Roanoke",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Rumsen": {
+  "qid": "Q106421830",
+  "label": "Rumsen",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Runixa Ngiigua (Chocho)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "S'Klallam": {
+  "qid": "Q958274",
+  "label": "Klallam",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sac and Fox (Oklahoma)": {
+  "qid": "Q3474201",
+  "label": "Sac and Fox Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sacapultec": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Sahtu Dene and Metis": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Sahtú Got’ine": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Sakurabiat": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Salasaka": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Salish & Kootenai Tribes": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Salmon River": {
+  "qid": "Q1772902",
+  "label": "Salmon River",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Saluda": {
+  "qid": "Q418254",
+  "label": "Saluda",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Samish": {
+  "qid": "Q16797897",
+  "label": "Samish",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "San Carlos Apache": {
+  "qid": "Q3821997",
+  "label": "San Carlos Apache Indian Reservation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "San Poil": {
+  "qid": "Q589322",
+  "label": "Sanpoil tribe",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sana": {
+  "qid": "Q989958",
+  "label": "Sana",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sanapaná": {
+  "qid": "Q3436520",
+  "label": "Sanapaná people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Santiam": {
+  "qid": "Q2311372",
+  "label": "Santiam",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sapara": {
+  "qid": "Q7420913",
+  "label": "Sapara",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sappony": {
+  "qid": "Q111169411",
+  "label": "Sappony",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Saraguro": {
+  "qid": "Q2224289",
+  "label": null,
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Saudi Arabia": {
+  "qid": "Q851",
+  "label": "Saudi Arabia",
+  "start": 1727,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sauk Suiattle": {
+  "qid": "Q1718707",
+  "label": "Sauk-Suiattle Indian Tribe",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sauk and Meskwaki": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Saura": {
+  "qid": "Q451415",
+  "label": "Saura",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Schitsu’umsh (Coeur d’Alene)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Secotan": {
+  "qid": "Q2263920",
+  "label": "Secotan",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Secwepemcúl'ecw (Secwépemc)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Selk'nam": {
+  "qid": "Q1349118",
+  "label": "Selk'nam people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Selkirk": {
+  "qid": "Q353939",
+  "label": "Selkirk",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Semiahmoo": {
+  "qid": "Q16882948",
+  "label": "Semiahmoo",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Seminole": {
+  "qid": "Q474202",
+  "label": "Seminole",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Seminole (Oklahoma)": {
+  "qid": "Q474202",
+  "label": "Seminole",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Seminole Tribe of Florida (Big Cypress Reservation)": {
+  "qid": "Q7449545",
+  "label": "Seminole Tribe of Florida",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Seminole Tribe of Florida (Brighton Reservation)": {
+  "qid": "Q7449545",
+  "label": "Seminole Tribe of Florida",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Seminole Tribe of Florida (Hollywood Reservation)": {
+  "qid": "Q7449545",
+  "label": "Seminole Tribe of Florida",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Seminole Tribe of Florida (Immokalee Reservation)": {
+  "qid": "Q7449545",
+  "label": "Seminole Tribe of Florida",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Seminole Tribe of Florida (Tampa Reservation)": {
+  "qid": "Q7449545",
+  "label": "Seminole Tribe of Florida",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Seneca-Cayuga (Oklahoma)": {
+  "qid": "Q7450261",
+  "label": "Seneca-Cayuga Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Shakori": {
+  "qid": "Q2276596",
+  "label": "Shakori",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Shanenawa": {
+  "qid": "Q61974839",
+  "label": "Shanenawa",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sharanahua": {
+  "qid": "Q12953881",
+  "label": "Sharanahua",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Shasta": {
+  "qid": "Q394212",
+  "label": "Shasta",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Shawandasse Tula (Shawanwaki/Shawnee)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Shawi": {
+  "qid": "Q60853831",
+  "label": "Shawi",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Shita Got’ine": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Shiwiar": {
+  "qid": "Q143185723",
+  "label": "Shiwiar people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Shiwilu": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Shiwinna (Zuni)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Shmuwich (Barbareño)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Shoalwater Bay": {
+  "qid": "Q7499753",
+  "label": "Shoalwater Bay",
+  "start": 1965,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Shoshone-Bannock": {
+  "qid": "Q30288560",
+  "label": "Shoshone-Bannock Tribes of the Fort Hall Reservation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Shíshálh": {
+  "qid": "Q119509456",
+  "label": "Shíshálh Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sicangu": {
+  "qid": "Q992401",
+  "label": "Sicangu",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sicaog (Saukiog)": {
+  "qid": "Q7427258",
+  "label": "Saukiog",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sihapsa": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Siletz": {
+  "qid": "Q1677919",
+  "label": "Siletz people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Siria-masã (Siriano)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Sirionó": {
+  "qid": "Q3485276",
+  "label": "Sirionó people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sisseton": {
+  "qid": "Q1026188",
+  "label": "Sisseton",
+  "start": 1907,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sissipahaw": {
+  "qid": "Q7530960",
+  "label": "Sissipahaw",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Siuslaw": {
+  "qid": "Q7532249",
+  "label": "Siuslaw",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Skagit": {
+  "qid": "Q3486110",
+  "label": "Skagit",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Skaruhreh/Tuscarora (North Carolina)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Skilloot": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Skwxwú7mesh-ulh Temíx̱w (Squamish)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Skykomish": {
+  "qid": "Q1508141",
+  "label": "Skykomish",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Slavonic tribes": {
+  "qid": "Q40477",
+  "label": "Slavs",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Slijuala Xanuc (Chontal)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Snohomish": {
+  "qid": "Q1170809",
+  "label": "Snohomish",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Snuneymuxw": {
+  "qid": "Q55624",
+  "label": "Snuneymuxw First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "So'to (Yekuana)": {
+  "qid": "Q1287619",
+  "label": "Ye'kuana people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sobaipuri": {
+  "qid": "Q675243",
+  "label": "Sobaipuri",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Somi Se'k (Esto’k Gna)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "South Russia": {
+  "qid": "Q27790809",
+  "label": "South Russia",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Southern Pomo": {
+  "qid": "Q3396023",
+  "label": "Southern Pomo",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Squaxin": {
+  "qid": "Q780825",
+  "label": "Squaxin Island Tribe",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Steilacoom": {
+  "qid": "Q7606735",
+  "label": "Steilacoom",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Stellat'en": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Stillaguamish": {
+  "qid": "Q7617228",
+  "label": "Stillaguamish",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Stoney": {
+  "qid": "Q212367",
+  "label": "Stoney",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sturgeon Lake Cree": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Stz'uminus": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "St̓át̓imc Tmicw (St'at'imc)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Sugaree": {
+  "qid": "Q7634978",
+  "label": "Sugaree",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sumas": {
+  "qid": "Q1510124",
+  "label": "Sumas",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Suquamish": {
+  "qid": "Q16878538",
+  "label": "Suquamish",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Sura": {
+  "qid": "Q234262",
+  "label": "surah",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Swinomish": {
+  "qid": "Q826869",
+  "label": "Swinomish",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Switzerland": {
+  "qid": "Q39",
+  "label": "Switzerland",
+  "start": 1848,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Syilx tmixʷ (Okanagan)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "S’atsoyaha (Yuchi)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "S’ólh Téméxw (Stó:lō)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Ta'an Kwäch'än": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tagish": {
+  "qid": "Q495767",
+  "label": "Tagish people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tagé Cho Hudän (Little Salmon/Carmacks)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Taino": {
+  "qid": "Q210623",
+  "label": "Taíno people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Takelma": {
+  "qid": "Q2508529",
+  "label": "Takelma people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Takla": {
+  "qid": "Q7678437",
+  "label": "Takla",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Taku River Tlingit": {
+  "qid": "Q7678537",
+  "label": "Taku River Tlingit First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tama Dujo": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tamien Nation": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tampachoa (Mansos)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tanacross": {
+  "qid": "Q28268",
+  "label": "Tanacross",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tanana": {
+  "qid": "Q445969",
+  "label": "Tanana",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tanimuka": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Taos Pueblo": {
+  "qid": "Q252814",
+  "label": "Taos Pueblo",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tapieté/Guaraní-Ñandeva": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tariana": {
+  "qid": "Q93981702",
+  "label": "Tariana",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tastil": {
+  "qid": "Q2034184",
+  "label": "Tastil",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tawahka": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tawakoni": {
+  "qid": "Q7689203",
+  "label": "Tawakoni",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tekohá (Guarani)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tekohá (Paĩ Tavytera/Kaiowá)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tekohá (Ñandeva - Avá Guaraní)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tenino": {
+  "qid": "Q7699858",
+  "label": "Tenino",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tepehua": {
+  "qid": "Q1213971",
+  "label": "Tepehua",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tepehuán": {
+  "qid": "Q2025212",
+  "label": "Tepehucho people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tequesta": {
+  "qid": "Q2501199",
+  "label": "Tequesta",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Terena": {
+  "qid": "Q2826574",
+  "label": "Terena",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Teslin Tlingit Council (BC)": {
+  "qid": "Q7705534",
+  "label": "Teslin Tlingit Council",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Teslin Tlingit Council (Yukon)": {
+  "qid": "Q7705534",
+  "label": "Teslin Tlingit Council",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tetlit Gwich’in": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Te’mexw Treaty Association": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tigua": {
+  "qid": "Q1639219",
+  "label": "Tiwa people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tilian": {
+  "qid": "Q20685105",
+  "label": "Tilian Pearson",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tillamook": {
+  "qid": "Q409274",
+  "label": "Tillamook",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tjer-di/Teribe Broram": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Toara": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Toba-Lengua": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tocobaga": {
+  "qid": "Q3513333",
+  "label": "Tocobaga",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tohono O'odham": {
+  "qid": "Q1937531",
+  "label": "Tohono O'odham",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tojolwinik’otik (Tojolabal)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tolowa Dee-ni’": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tomabela": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tongva": {
+  "qid": "Q1479279",
+  "label": "Tongva people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tonkawa": {
+  "qid": "Q1493185",
+  "label": "Tonkawa",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tonkawa (Oklahoma)": {
+  "qid": "Q1493185",
+  "label": "Tonkawa",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tontotuna (Totoró)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Toquaht": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Totonac": {
+  "qid": "Q898658",
+  "label": "tutunaku people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Totonaco": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Totorames": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Trumai": {
+  "qid": "Q106976113",
+  "label": "Trumai",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tr’ondëk Hwëch’in": {
+  "qid": "Q1468698",
+  "label": "Tr’ondëk Hwëch’in First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ts'msyen La̱xyuup (Tsimshian)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tsankupi": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tsase/Piapoco": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tseshaht": {
+  "qid": "Q1610581",
+  "label": "Tseshaht First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tse’khene": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tsnungwe": {
+  "qid": "Q7849811",
+  "label": "Tsnungwe",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tsuu T'ina": {
+  "qid": "Q123033",
+  "label": "Tsuut'ina Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tŝilhqot’in Nen": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Ts’uubaa-asatx": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tulalip": {
+  "qid": "Q1516298",
+  "label": "Tulalip Tribes of Washington",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tunica": {
+  "qid": "Q346538",
+  "label": "Tunica",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tunxis": {
+  "qid": "Q1453913",
+  "label": "Tunxis",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tuscarora": {
+  "qid": "Q414332",
+  "label": "Tuscarora",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tutelo": {
+  "qid": "Q1757507",
+  "label": "Tutelo people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Tututni": {
+  "qid": "Q3205414",
+  "label": "Tututni people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Twana/Skokomish": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tzjon Non/ Tzo'tyio (Amuzgo)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tāłtān Konelīne (Tahltan)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Tłı̨chǫ Ndè": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "USSR": {
+  "qid": "Q15180",
+  "label": "Soviet Union",
+  "start": 1922,
+  "end": 1991,
+  "source": "wikidata"
+ },
+ "Uchucklesaht": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Ucluelet": {
+  "qid": "Q994047",
+  "label": "Ucluelet",
+  "start": 1952,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ukraine": {
+  "qid": "Q212",
+  "label": "Ukraine",
+  "start": 1991,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ulwas": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Umoⁿhoⁿ (Omaha)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Umukomasã/Desana": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Umurecoómajá (Tatuyo)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Upper Kuskokwim": {
+  "qid": "Q12635022",
+  "label": "Upper Kuskokwim people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Upper Tanana": {
+  "qid": "Q28281",
+  "label": "Upper Tanana",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Uru": {
+  "qid": "Q360582",
+  "label": "Uru",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Uspantec": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Utapinõmakãphõná": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Vacacocha": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Vanyumé": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Vuntut Gwitchin": {
+  "qid": "Q16869306",
+  "label": "Vuntut Gwitchin",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wabanaki (Dawnland Confederacy)": {
+  "qid": "Q7958607",
+  "label": "Wabanaki",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Waccamaw (Woccon)": {
+  "qid": "Q17110101",
+  "label": "Waccamaw",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Waco": {
+  "qid": "Q128244",
+  "label": "Waco",
+  "start": 1849,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wahkiakum": {
+  "qid": "Q484015",
+  "label": "Wahkiakum County",
+  "start": 1854,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wahpekute": {
+  "qid": "Q16148367",
+  "label": "Dakota people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wahpeton": {
+  "qid": "Q398322",
+  "label": "Wahpeton",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Waiwai": {
+  "qid": "Q7959876",
+  "label": "Wai-Wai",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wakuenai/Walimanai (Kuripako)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Walimanai (Baniwa)": {
+  "qid": "Q614455",
+  "label": "Baniwa people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wallmapu (Mapuche)": {
+  "qid": "Q11705228",
+  "label": "Wallmapu",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wanano/Kotiria": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Wanapum": {
+  "qid": "Q3512367",
+  "label": "Wanapum",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wangunks": {
+  "qid": "Q24060836",
+  "label": "Wangunk",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wappinger": {
+  "qid": "Q1811930",
+  "label": "Wappinger",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Waranka": {
+  "qid": "Q107221168",
+  "label": "Waranka",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Warekena": {
+  "qid": "Q15283512",
+  "label": null,
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wari": {
+  "qid": "Q454060",
+  "label": "Wari",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wasco and Wishram": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Washtáge Moⁿzháⁿ (Kaw / Kansa)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Waujá": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Waxhaw": {
+  "qid": "Q27037086",
+  "label": "Waxhaw",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Waymaq": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Wayúu": {
+  "qid": "Q891077",
+  "label": "Wayuu people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Waíkhana": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Waípinõmakã (Bará)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "We Wai Kai": {
+  "qid": "Q7977815",
+  "label": "We Wai Kai Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "We Wai Kum": {
+  "qid": "Q5028135",
+  "label": "Wei Wai Kum First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Weenhayek": {
+  "qid": "Q104650108",
+  "label": "Weenhayek",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Weenhayek/Wichí": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Wendake-Nionwentsïo": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Wenrohronon": {
+  "qid": "Q1356197",
+  "label": "Wenrohronon",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Western Mono/Monache": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Wet'suwet'en Yintikh": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "White Mountain Apache": {
+  "qid": "Q5470741",
+  "label": "Fort Apache Indian Reservation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "White River-Kluane": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "White Russia": {
+  "qid": "Q42173178",
+  "label": "White Russia",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "WiYaPeMiAk (Weapemeoc-Yeopim)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Wichita": {
+  "qid": "Q249598",
+  "label": "Wichita",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wichita-Caddo-Delaware (Oklahoma)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Willapa": {
+  "qid": "Q8003340",
+  "label": "Willapa",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Winaq Qo’ (Mam)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Winefelly": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Winik Atel (Tzeltal)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Winikon bä lojon/Xk’ukwits/Ajlumob/Otulob (Ch'ol)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Winnimem Wintu": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Wintʰu• Po•m (Northern Wintu)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Wisijsa": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Wiwa": {
+  "qid": "Q27796526",
+  "label": "Wiwa",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wixárika (Huichol)": {
+  "qid": "Q1162132",
+  "label": "Wixarika",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wolastoqiyik Wahsipekuk (Maliseet)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Woodland Cree": {
+  "qid": "Q8032824",
+  "label": "Woodland Cree",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wounaan": {
+  "qid": "Q3058858",
+  "label": "Embera-Wounaan",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wulgurukaba": {
+  "qid": "Q8039197",
+  "label": "Wulgurukaba",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wyandot (Anderdon)": {
+  "qid": "Q2595557",
+  "label": "Wyandot",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wyandotte (Oklahoma)": {
+  "qid": "Q438698",
+  "label": "Wyandotte",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Wôpanâak (Wampanoag)": {
+  "qid": "Q1047264",
+  "label": "Wampanoag people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Xawiƚƚ kwñchawaay (Cocopah)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Xetá": {
+  "qid": "Q2980404",
+  "label": "Xeta",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yagán": {
+  "qid": "Q92770860",
+  "label": "Yaghan",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yahooskin": {
+  "qid": "Q498844",
+  "label": "Klamath people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yakama": {
+  "qid": "Q1540453",
+  "label": "Yakama",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yakina": {
+  "qid": "Q19655430",
+  "label": "Yakina",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yamayeka (Yamaye)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Yamhill": {
+  "qid": "Q4022469",
+  "label": "Yamhill",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yaminawá": {
+  "qid": "Q572484",
+  "label": "Yaminawá people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yankton": {
+  "qid": "Q1220215",
+  "label": "Yankton",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yanktonai": {
+  "qid": "Q16148367",
+  "label": "Dakota people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yaros": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Yavapaiv Apache": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Yawanawá": {
+  "qid": "Q572484",
+  "label": "Yaminawá people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Ye\"pâ-masa": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Yeba-masã": {
+  "qid": "Q1088038",
+  "label": "Macuna people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yekooche": {
+  "qid": "Q8051409",
+  "label": "Yekooche First Nation",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yemen": {
+  "qid": "Q805",
+  "label": "Yemen",
+  "start": 1990,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yemen (UK)": {
+  "qid": "Q805",
+  "label": "Yemen",
+  "start": 1990,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yeopim": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Yihamwo (Yagua)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Yine": {
+  "qid": "Q93981707",
+  "label": "Yine",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yinhawangka": {
+  "qid": "Q48803613",
+  "label": "Inawongga",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yir Yoront": {
+  "qid": "Q8053813",
+  "label": "Yir-Yoront",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yokuts": {
+  "qid": "Q2585783",
+  "label": "Yokuts people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yoli (Concho)": {
+  "qid": "Q8054788",
+  "label": "Yoli",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yoncalla": {
+  "qid": "Q2314977",
+  "label": "Yoncalla",
+  "start": 1901,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yoreme (Mayo)": {
+  "qid": "Q45162",
+  "label": "Mayo people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yudjá": {
+  "qid": "Q3512896",
+  "label": "Yudjá",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yugambeh": {
+  "qid": "Q8060328",
+  "label": "Yugambeh",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yuhaviatam/Maarenga’yam (Serrano)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Yuracaré": {
+  "qid": "Q9097290",
+  "label": "Yuracaré",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yurok": {
+  "qid": "Q34344",
+  "label": "Yurok people",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Yurutí": {
+  "qid": "Q3573266",
+  "label": "Wajiara",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "Zenú": {
+  "qid": "Q191322",
+  "label": "Zenúes",
+  "start": null,
+  "end": null,
+  "source": "wikidata"
+ },
+ "ZioBain (Siona)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "[Gáuigú (Kiowa)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "ditidaqiic̓aq disib̓aʔk (Ditidaht)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "np̓əšqʷáw̓səxʷ (Wenatchi)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "nuučaan̓uuɫɁatḥ nism̓a (Nuu-chah-nulth)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "oθaakiiwaki‧hina‧ki (Sauk)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "pʌʌsíʌhʌ (Andoque/Paasiaja)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "sc̓əwaθenaɁɬ təməxʷ (Tsawwassen)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "sdukʷalbixʷ (Snoqualmie)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "snʕickstx tmxʷúlaʔxʷ (Sinixt)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "sq̓əc̓iy̓aɁɬ təməxʷ (Katzie)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "səl̓ilwətaɁɬ təməxʷ (Tsleil-Waututh)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Á,LEṈENEȻ ȽTE (W̱SÁNEĆ)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Älsé (Alsea)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Épera": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "Ñuu Savi (Mixtecapan)": {
+  "qid": "Q108382060",
+  "label": "Ñuu Savi Municipality",
+  "start": 2021,
+  "end": null,
+  "source": "wikidata"
+ },
+ "šxʷməθkʷəy̓əmaɁɬ təməxʷ (Musqueam)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "ƛaʔuukʷiʔatḥ (Tla-o-qui-aht)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "ɬaʔamɩn gɩǰɛ (Tla'amin/Sliammon)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "ᏣᎳᎫᏪᏘᏱ Tsalaguwetiyi (Cherokee, East)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "ᒋᑦ ᐊᔅᒋᓄᐤ St'aschinuw (Naskapi)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "ᓀᐦᐃᔭᐤ ᐊᐢᑭᕀ Nêhiyaw-Askiy (Plains Cree)": {
+  "qid": null,
+  "source": "wikidata"
+ },
+ "𐓏𐒰𐓓𐒰𐓓𐒷  𐒼𐓂𐓊𐒻  𐓆𐒻𐒿𐒷  𐓀𐒰^𐓓𐒰^(Osage)": {
+  "qid": null,
+  "source": "wikidata"
+ }
+}

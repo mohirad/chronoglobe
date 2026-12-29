@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import export_kml  # noqa: E402
+import overlaps  # noqa: E402
 import fetch_events  # noqa: E402
 from common import step_year, wikidata_year_start  # noqa: E402
 
@@ -75,6 +76,59 @@ class KmlExport(unittest.TestCase):
         xml.dom.minidom.parseString(doc.encode())  # raises if malformed
         self.assertIn("Castile &amp; León", doc)
         self.assertIn("moderately precise", doc)
+
+
+def box(name, x0, y0, x1, y1):
+    ring = [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]
+    return {"properties": {"NAME": name}, "geometry": {"type": "Polygon", "coordinates": [ring]}}
+
+
+class Overlaps(unittest.TestCase):
+    """One layer per place: see scripts/overlaps.py for the rules."""
+
+    def features(self):
+        return [
+            box("Empire", 0, 0, 10, 10),      # 0: big
+            box("Province", 2, 2, 4, 4),      # 1: inside Empire
+            box("Neighbour", 10, 0, 20, 10),  # 2: shares a border only
+            box("", 6, 6, 8, 8),              # 3: unclaimed land under Empire
+        ]
+
+    def resolve(self, dates, year=1900):
+        f = self.features()
+        return overlaps.resolve(f, year, overlaps.find_conflicts({"features": f}), dates)
+
+    def test_conflicts_ignore_shared_borders(self):
+        c = overlaps.find_conflicts({"features": self.features()})
+        self.assertEqual(c["pairs"], [[1, 0]])
+        self.assertEqual(c["blanks"], [[3, [0]]])
+
+    def test_larger_shape_wins_without_dates(self):
+        self.assertEqual(self.resolve({}), [1, 3])
+
+    def test_full_lifespan_hides_an_anachronism(self):
+        # like the USSR (1922-1991) drawn in the 1920 snapshot
+        hidden = self.resolve({"Empire": {"start": 1922, "end": 1991}}, year=1920)
+        self.assertIn(0, hidden)
+        self.assertNotIn(1, hidden)  # the province now shows
+        self.assertNotIn(3, hidden)  # nothing visible covers the unclaimed land
+
+    def test_start_date_only_decides_against_an_existing_shape(self):
+        # like Israel (1948-) over Mandatory Palestine (1920-1948) in 1938
+        hidden = self.resolve({"Empire": {"start": 1948}, "Province": {"start": 1920, "end": 1948}}, year=1938)
+        self.assertIn(0, hidden)
+        self.assertNotIn(1, hidden)
+
+    def test_both_ruled_out_by_start_dates_falls_back_to_size(self):
+        # like "Yemen" and "Yemen (UK)" in 1938, both matched to today's Yemen (1990-)
+        dates = {"Empire": {"start": 1990}, "Province": {"start": 1990}}
+        self.assertEqual(self.resolve(dates, year=1938), [1, 3])
+
+    def test_ruled_out(self):
+        self.assertEqual(overlaps.ruled_out({"start": 1922, "end": 1991}, 1920), "strong")
+        self.assertEqual(overlaps.ruled_out({"start": 1991}, 1920), "weak")
+        self.assertIsNone(overlaps.ruled_out({"start": 1900, "end": None}, 1920))
+        self.assertIsNone(overlaps.ruled_out(None, 1920))
 
 
 if __name__ == "__main__":

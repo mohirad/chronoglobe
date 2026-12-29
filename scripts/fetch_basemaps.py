@@ -12,6 +12,7 @@ import argparse
 import json
 import sys
 
+import overlaps
 from common import BASEMAPS_DIR, http_get
 
 RAW = "https://raw.githubusercontent.com/aourednik/historical-basemaps/master/"
@@ -37,6 +38,8 @@ def main():
         except Exception as err:  # keep going; a re-run picks up what failed
             print(f"  failed: {err}", file=sys.stderr)
     print(f"Border data ready in {BASEMAPS_DIR}")
+    print("Finding overlapping shapes (about a minute)…")
+    overlaps.main()
 
 
 if __name__ == "__main__":

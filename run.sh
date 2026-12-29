@@ -9,6 +9,11 @@ if [ ! -f data/basemaps/index.json ]; then
   python3 scripts/fetch_basemaps.py
 fi
 
+if [ ! -f data/basemaps/overlaps.json ]; then
+  echo "==> finding overlapping shapes (one-time, about a minute)"
+  python3 scripts/overlaps.py > /dev/null
+fi
+
 PORT="${PORT:-8090}"
 echo "==> ChronoGlobe at http://localhost:$PORT  (Ctrl+C to stop)"
 (sleep 1 && open "http://localhost:$PORT") &

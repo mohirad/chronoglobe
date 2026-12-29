@@ -30,6 +30,35 @@ export async function loadSnapshotIndex() {
   throw new Error('Could not load the historical-basemaps index (offline?)');
 }
 
+// Feature indexes to hide per snapshot (scripts/overlaps.py). Missing when
+// borders come from GitHub or overlaps.py has not run: nothing is hidden then.
+let overlaps = null;
+export async function loadOverlaps() {
+  if (overlaps) return overlaps;
+  overlaps = {};
+  if (basemapRoot !== LOCAL_BASEMAPS) return overlaps;
+  try {
+    const res = await fetch(`${LOCAL_BASEMAPS}overlaps.json`);
+    if (res.ok) overlaps = await res.json();
+  } catch {
+    // optional file
+  }
+  return overlaps;
+}
+
+// GeoJSON for one snapshot, with features that overlap a better shape
+// marked `_overlap: true` (see scripts/overlaps.py).
+export async function loadSnapshotGeoJson(snapshot) {
+  const [res, hide] = await Promise.all([fetch(snapshotUrl(snapshot)), loadOverlaps()]);
+  if (!res.ok) throw new Error(`${snapshot.filename}: HTTP ${res.status}`);
+  const geojson = await res.json();
+  for (const i of hide[snapshot.filename] ?? []) {
+    const f = geojson.features[i];
+    if (f) f.properties = { ...f.properties, _overlap: true };
+  }
+  return geojson;
+}
+
 export function snapshotUrl(snapshot) {
   const dir = basemapRoot === REMOTE_BASEMAPS ? 'geojson/' : '';
   return `${basemapRoot}${dir}${snapshot.filename}`;
