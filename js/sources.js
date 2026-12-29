@@ -1,11 +1,14 @@
 // Network access: border snapshots, Wikidata events, Wikipedia summaries.
 
-import { eventsQuery, dedupeEvents, historicalScore } from './timeline.js';
+import {
+  eventsQuery, dedupeEvents, historicalScore, parseWikidataYear, firstClaim,
+} from './timeline.js';
 
 const LOCAL_BASEMAPS = 'data/basemaps/';
 const REMOTE_BASEMAPS = 'https://raw.githubusercontent.com/aourednik/historical-basemaps/master/';
 const WDQS = 'https://query.wikidata.org/sparql';
-const WIKI_REST = 'https://en.wikipedia.org/w/rest.php/v1';
+const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
+const WIKI_REST ='https://en.wikipedia.org/w/rest.php/v1';
 const WIKI_SUMMARY = 'https://en.wikipedia.org/api/rest_v1/page/summary/';
 
 let basemapRoot = LOCAL_BASEMAPS;
@@ -109,4 +112,42 @@ export async function wikiForName(name) {
     .map((page, rank) => ({ page, score: historicalScore(page.description) - rank * 0.1 }))
     .sort((a, b) => b.score - a.score)[0].page;
   return summary(best.key);
+}
+
+// ---- search ----------------------------------------------------------------
+
+async function wikidata(params) {
+  const qs = new URLSearchParams({ format: 'json', origin: '*', ...params });
+  const res = await fetch(`${WIKIDATA_API}?${qs}`);
+  if (!res.ok) throw new Error(`Wikidata returned ${res.status}`);
+  return res.json();
+}
+
+export async function searchEntities(query) {
+  const data = await wikidata({ action: 'wbsearchentities', search: query, language: 'en', uselang: 'en', limit: '7' });
+  return (data.search ?? [])
+    .filter((r) => !/disambiguation/i.test(r.description ?? ''))
+    .map((r) => ({ id: r.id, label: r.label, description: r.description ?? '' }));
+}
+
+const TIME_PROPS = ['P585', 'P580', 'P571', 'P1619', 'P569']; // point in time, start, inception, opening, birth
+const PLACE_PROPS = ['P276', 'P36', 'P159', 'P131', 'P17']; // location, capital, HQ, admin area, country
+
+const coordOf = (claims) => firstClaim(claims, ['P625'], (v) => (v?.latitude != null ? { lat: v.latitude, lon: v.longitude } : null));
+
+// Where and when to show a search result: its own coordinates, or those of
+// its location/capital; its point in time, start date or founding date.
+export async function entityPlace(id) {
+  const entity = (await wikidata({ action: 'wbgetentities', ids: id, props: 'claims|sitelinks' })).entities[id];
+  const claims = entity?.claims ?? {};
+  const year = firstClaim(claims, TIME_PROPS, (v) => parseWikidataYear(v?.time));
+  let coord = coordOf(claims);
+  if (!coord) {
+    const placeId = firstClaim(claims, PLACE_PROPS, (v) => v?.id ?? null);
+    if (placeId) {
+      const place = (await wikidata({ action: 'wbgetentities', ids: placeId, props: 'claims' })).entities[placeId];
+      coord = coordOf(place?.claims);
+    }
+  }
+  return { year, coord, wikiTitle: entity?.sitelinks?.enwiki?.title ?? null };
 }

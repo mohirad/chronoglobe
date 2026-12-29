@@ -24,7 +24,9 @@ Opening `index.html` directly with `file://` won't work, because browsers block 
 
 ## Using it
 
-- **Year controls:** use the slider, the ±1 / ±10 buttons, or type a year (negative means BC). ⏮ and ⏭ jump to the previous or next border snapshot.
+- **Search:** type a place, empire, person or event, for example "Battle of Hastings" or "Ottoman Empire". The globe flies to it, jumps to its year (point in time, start date or founding date from Wikidata) and shows its Wikipedia summary. Without its own coordinates, a result uses its location or capital.
+- **Year controls:** use the slider, the ±1 / ±10 buttons, or type a year (negative means BC). The ticks under the slider mark border snapshots, and you can click one to jump to it. ⏮ and ⏭ also jump to the previous or next snapshot.
+- **Play:** ▶ animates through time at 1, 10, 25 or 100 years per step. While playing, only saved events are shown; live Wikidata lookups resume when you pause.
 - **Borders:** the data has about 50 border snapshots (1492, 1815, 1914, …), not one per year. For in-between years the globe shows the latest earlier snapshot, and the header says which one.
 - **Territories:** click one to see its ruler or overlord, the precision of its border, and the best-matching Wikipedia article. Matching favours historical polities and peoples over modern towns with the same name. The panel also lists that year's events inside the territory's bounding area.
 - **Events:** gold dots are Wikidata items with a date in that year, a location, an English Wikipedia article and at least 5 language editions. Click one for its summary.

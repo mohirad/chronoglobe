@@ -27,7 +27,33 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color:
   border-radius: 6px; padding: 4px 8px; cursor: pointer;
 }
 .controls button:hover { border-color: var(--accent); }
-#slider { flex: 1; min-width: 160px; accent-color: var(--accent); }
+#slider { width: 100%; margin: 0; accent-color: var(--accent); }
+.slider-wrap { position: relative; flex: 1; min-width: 160px; padding-bottom: 8px; }
+#ticks { position: absolute; left: 8px; right: 8px; bottom: 0; height: 7px; }
+#ticks button {
+  position: absolute; top: 0; width: 3px; height: 7px; padding: 0; margin-left: -1px;
+  border: 0; border-radius: 1px; background: var(--muted); opacity: 0.7; cursor: pointer;
+}
+#ticks button:hover, #ticks button.current { background: var(--accent); opacity: 1; }
+#play { min-width: 34px; }
+#play.playing { border-color: var(--accent); color: var(--accent); }
+#play-step { background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 3px; }
+
+.search { position: relative; }
+#search-input {
+  width: 230px; background: rgba(255, 255, 255, 0.06); color: var(--fg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
+}
+#search-input:focus { outline: none; border-color: var(--accent); }
+#search-results {
+  position: absolute; top: calc(100% + 6px); left: 0; width: 340px; max-width: 80vw; z-index: 5;
+  margin: 0; padding: 4px; list-style: none; background: rgba(14, 18, 28, 0.97);
+  border: 1px solid var(--line); border-radius: 10px;
+}
+#search-results li { padding: 7px 9px; border-radius: 6px; cursor: pointer; }
+#search-results li:hover, #search-results li.active { background: rgba(242, 193, 78, 0.15); }
+#search-results li small { display: block; color: var(--muted); font-size: 12px; }
+#search-results li.note { color: var(--muted); cursor: default; background: none; }
 #year { width: 80px; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 4px; }
 .toggle { color: var(--muted); font-size: 13px; white-space: nowrap; }
 

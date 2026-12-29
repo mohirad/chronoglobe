@@ -14,15 +14,29 @@
 
   <header class="bar">
     <div class="brand">Chrono<b>Globe</b></div>
+    <form id="search" class="search" autocomplete="off" role="search">
+      <input id="search-input" type="search" placeholder="Search a place, empire or event…" aria-label="Search">
+      <ul id="search-results" hidden></ul>
+    </form>
     <div class="year">
       <span id="year-label">AD 1492</span>
       <small id="snapshot-label"></small>
     </div>
     <div class="controls">
+      <button id="play" title="Play through time" aria-label="Play">▶</button>
+      <select id="play-step" title="Years per step" aria-label="Years per step">
+        <option value="1">1 yr</option>
+        <option value="10" selected>10 yrs</option>
+        <option value="25">25 yrs</option>
+        <option value="100">100 yrs</option>
+      </select>
       <button data-snap="-1" title="Previous border snapshot">⏮</button>
       <button data-step="-10" title="10 years back">−10</button>
       <button data-step="-1" title="1 year back">−1</button>
-      <input id="slider" type="range" min="-3000" max="2025" step="1" value="1492" aria-label="Year">
+      <div class="slider-wrap">
+        <input id="slider" type="range" min="-3000" max="2025" step="1" value="1492" aria-label="Year">
+        <div id="ticks" aria-hidden="true"></div>
+      </div>
       <button data-step="1" title="1 year forward">+1</button>
       <button data-step="10" title="10 years forward">+10</button>
       <button data-snap="1" title="Next border snapshot">⏭</button>

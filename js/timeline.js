@@ -72,7 +72,35 @@ export function dedupeEvents(bindings) {
   return [...seen.values()];
 }
 
-const HISTORICAL = /\b(empire|kingdom|dynasty|people|peoples|tribe|tribes|tribal|ethnic|indigenous|sultanate|caliphate|khanate|culture|tradition|civili[sz]ation|confederacy|confederation|republic|duchy|principality|polity|realm|chiefdom|emirate|shogunate|historical|ancient|medieval|former|precolonial)\b/i;
+// Wikidata's JSON API (unlike its query service) uses historical numbering:
+// "-0044-03-15T00:00:00Z" is 44 BC. Returns null for unparseable values.
+export function parseWikidataYear(time) {
+  const m = /^([+-])(\d+)-/.exec(time ?? '');
+  if (!m) return null;
+  const year = Number(m[2]) * (m[1] === '-' ? -1 : 1);
+  return year === 0 ? -1 : year;
+}
+
+// First usable value of the first property that has one, skipping
+// deprecated statements and preferring "preferred" rank.
+export function firstClaim(claims, props, pick) {
+  for (const prop of props) {
+    const statements = (claims?.[prop] ?? []).filter((s) => s.rank !== 'deprecated');
+    statements.sort((a, b) => (b.rank === 'preferred') - (a.rank === 'preferred'));
+    for (const s of statements) {
+      const value = pick(s.mainsnak?.datavalue?.value);
+      if (value != null) return value;
+    }
+  }
+  return null;
+}
+
+// Position of a year along the slider, 0..1.
+export function sliderFraction(year, min, max) {
+  return Math.min(1, Math.max(0, (year - min) / (max - min)));
+}
+
+const HISTORICAL =/\b(empire|kingdom|dynasty|people|peoples|tribe|tribes|tribal|ethnic|indigenous|sultanate|caliphate|khanate|culture|tradition|civili[sz]ation|confederacy|confederation|republic|duchy|principality|polity|realm|chiefdom|emirate|shogunate|historical|ancient|medieval|former|precolonial)\b/i;
 const MODERN = /\b(city|town|village|county|township|municipality|census|borough|province|prefecture|autonomous community|school|university|park|footballer|album|film|song|band|novel|ship|surname|given name|disambiguation|same term)\b/i;
 
 // Score a Wikipedia short description for "is this the historical polity?"

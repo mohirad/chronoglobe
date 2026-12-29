@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  formatYear, historicalScore, snapshotFor, neighbourSnapshot, stepYear, wikidataYearStart, eventsQuery, dedupeEvents, hueFor,
+  formatYear, historicalScore, parseWikidataYear, firstClaim, sliderFraction, snapshotFor, neighbourSnapshot, stepYear, wikidataYearStart, eventsQuery, dedupeEvents, hueFor,
 } from '../js/timeline.js';
 
 const snaps = [{ year: -500 }, { year: 1 }, { year: 1492 }, { year: 1500 }];
@@ -68,4 +68,29 @@ test('historicalScore prefers polities over modern places', () => {
   assert.ok(historicalScore('Dakota people of the Great Plains') > historicalScore('City in South Dakota, United States'));
   assert.ok(historicalScore('Medieval kingdom on the Iberian Peninsula') > 0);
   assert.equal(historicalScore(undefined), 0);
+});
+
+test('parseWikidataYear reads historical numbering from the JSON API', () => {
+  assert.equal(parseWikidataYear('+1066-10-14T00:00:00Z'), 1066);
+  assert.equal(parseWikidataYear('-0044-03-15T00:00:00Z'), -44);
+  assert.equal(parseWikidataYear('+0000-00-00T00:00:00Z'), -1);
+  assert.equal(parseWikidataYear(undefined), null);
+});
+
+test('firstClaim prefers preferred rank, skips deprecated, falls through properties', () => {
+  const st = (time, rank = 'normal') => ({ rank, mainsnak: { datavalue: { value: { time } } } });
+  const pick = (v) => parseWikidataYear(v?.time);
+  const claims = {
+    P585: [st('+1500-01-01T00:00:00Z', 'deprecated')],
+    P571: [st('+1299-01-01T00:00:00Z'), st('+1300-01-01T00:00:00Z', 'preferred')],
+  };
+  assert.equal(firstClaim(claims, ['P585', 'P571'], pick), 1300);
+  assert.equal(firstClaim(claims, ['P999'], pick), null);
+  assert.equal(firstClaim(undefined, ['P585'], pick), null);
+});
+
+test('sliderFraction clamps to 0..1', () => {
+  assert.equal(sliderFraction(-3000, -3000, 2025), 0);
+  assert.equal(sliderFraction(2025, -3000, 2025), 1);
+  assert.equal(sliderFraction(-123000, -3000, 2025), 0);
 });

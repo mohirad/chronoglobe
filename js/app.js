@@ -1,16 +1,19 @@
 /* global Cesium */
 import {
-  formatYear, snapshotFor, neighbourSnapshot, sortSnapshots, stepYear, hueFor,
+  formatYear, snapshotFor, neighbourSnapshot, sortSnapshots, stepYear, hueFor, sliderFraction,
 } from './timeline.js';
 import {
-  loadSnapshotIndex, snapshotUrl, loadEvents, articleTitle, wikiForTitle, wikiForName,
+  loadSnapshotIndex, snapshotUrl, loadEvents, articleTitle, wikiForTitle, wikiForName, searchEntities, entityPlace,
 } from './sources.js';
 
 const $ = (id) => document.getElementById(id);
 const ui = {
   year: $('year'), slider: $('slider'), label: $('year-label'), snapshot: $('snapshot-label'),
   status: $('status'), live: $('live'), panel: $('panel'), panelBody: $('panel-body'),
+  ticks: $('ticks'), play: $('play'), playStep: $('play-step'),
+  search: $('search'), searchInput: $('search-input'), searchResults: $('search-results'),
 };
+const MAX_YEAR = 2025;
 
 const viewer = new Cesium.Viewer('globe', {
   // Bundled Natural Earth imagery: no Cesium ion token or Google key needed.
@@ -24,7 +27,9 @@ const viewer = new Cesium.Viewer('globe', {
 viewer.scene.globe.enableLighting = false;
 window.chronoglobe = { viewer }; // handy for debugging in the browser console
 
-const state = { year: 1492, snapshots: [], shown: null, events: [], eventsAbort: null };
+const state = {
+  year: 1492, snapshots: [], shown: null, events: [], eventsAbort: null, playing: false,
+};
 const layerCache = new Map();
 const eventLayer = new Cesium.CustomDataSource('events');
 viewer.dataSources.add(eventLayer);
@@ -86,15 +91,18 @@ async function refreshEvents(year) {
   state.eventsAbort = abort;
   drawEvents([]);
   state.events = [];
-  if (ui.live.checked) setStatus(`Looking up events for ${formatYear(year)}… (live Wikidata queries can take ~30 s)`);
+  // While playing, only use saved events: a 30 s live query per frame would
+  // never finish and would hammer Wikidata.
+  const live = ui.live.checked && !state.playing;
+  if (live) setStatus(`Looking up events for ${formatYear(year)}… (live Wikidata queries can take ~30 s)`);
   try {
-    const { events, source } = await loadEvents(year, { live: ui.live.checked, signal: abort.signal });
+    const { events, source } = await loadEvents(year, { live, signal: abort.signal });
     if (abort.signal.aborted) return;
     state.events = events;
     drawEvents(events);
     const where = { bundled: 'bundled data', cache: 'browser cache', live: 'Wikidata (live)', none: '' }[source];
     setStatus(source === 'none'
-      ? `No cached events for ${formatYear(year)} — turn on live lookup to query Wikidata.`
+      ? `No saved events for ${formatYear(year)}${state.playing ? ' (live lookups pause while playing)' : ' — turn on live lookup to query Wikidata.'}`
       : `${events.length} located events in ${formatYear(year)} from ${where}.`);
   } catch (err) {
     if (err.name !== 'AbortError') setStatus(`Event lookup failed: ${err.message}`);
@@ -103,12 +111,13 @@ async function refreshEvents(year) {
 
 let eventsTimer = null;
 async function setYear(year) {
-  const clamped = Math.max(state.snapshots[0].year, Math.min(year, 2025));
+  const clamped = Math.max(state.snapshots[0].year, Math.min(year, MAX_YEAR));
   state.year = clamped === 0 ? 1 : clamped;
   ui.year.value = state.year;
   ui.slider.value = Math.max(Number(ui.slider.min), state.year);
   ui.label.textContent = formatYear(state.year);
   const snap = snapshotFor(state.year, state.snapshots);
+  for (const tick of ui.ticks.children) tick.classList.toggle('current', Number(tick.dataset.year) === snap.year);
   ui.snapshot.textContent = snap.year === state.year
     ? 'exact border snapshot'
     : `borders as of ${formatYear(snap.year)} (nearest earlier snapshot)`;
@@ -204,21 +213,164 @@ ui.panelBody.addEventListener('click', (e) => {
 // ---- controls ------------------------------------------------------------
 
 $('close').addEventListener('click', () => { ui.panel.hidden = true; });
-ui.slider.addEventListener('input', () => setYear(Number(ui.slider.value)));
-ui.year.addEventListener('change', () => setYear(Number(ui.year.value)));
+ui.slider.addEventListener('input', () => { stopPlaying(); setYear(Number(ui.slider.value)); });
+ui.year.addEventListener('change', () => { stopPlaying(); setYear(Number(ui.year.value)); });
 ui.live.addEventListener('change', () => refreshEvents(state.year));
 document.querySelectorAll('[data-step]').forEach((b) =>
-  b.addEventListener('click', () => setYear(stepYear(state.year, Number(b.dataset.step)))));
+  b.addEventListener('click', () => { stopPlaying(); setYear(stepYear(state.year, Number(b.dataset.step))); }));
 document.querySelectorAll('[data-snap]').forEach((b) =>
   b.addEventListener('click', () => {
+    stopPlaying();
     const s = neighbourSnapshot(state.year, state.snapshots, Number(b.dataset.snap));
     if (s) setYear(s.year);
   }));
+
+// ---- snapshot ticks under the slider --------------------------------------
+
+function drawTicks() {
+  const min = Number(ui.slider.min);
+  ui.ticks.replaceChildren(...state.snapshots.filter((s) => s.year >= min).map((s) => {
+    const tick = document.createElement('button');
+    tick.type = 'button';
+    tick.dataset.year = s.year;
+    tick.title = `Border snapshot: ${formatYear(s.year)}`;
+    tick.style.left = `${sliderFraction(s.year, min, MAX_YEAR) * 100}%`;
+    tick.addEventListener('click', () => { stopPlaying(); setYear(s.year); });
+    return tick;
+  }));
+}
+
+// ---- play through time ----------------------------------------------------
+
+const FRAME_MS = 700;
+let playTimer = null;
+
+function stopPlaying() {
+  if (!state.playing) return;
+  state.playing = false;
+  clearTimeout(playTimer);
+  ui.play.textContent = '▶';
+  ui.play.classList.remove('playing');
+  ui.play.setAttribute('aria-label', 'Play');
+  refreshEvents(state.year); // live lookup for where we stopped
+}
+
+// Each frame waits for the previous one's borders to load, so a slow
+// snapshot download never piles up frames.
+async function playFrame() {
+  if (!state.playing) return;
+  if (state.year >= MAX_YEAR) { stopPlaying(); return; }
+  await setYear(stepYear(state.year, Number(ui.playStep.value)));
+  if (state.playing) playTimer = setTimeout(playFrame, FRAME_MS);
+}
+
+ui.play.addEventListener('click', () => {
+  if (state.playing) { stopPlaying(); return; }
+  if (state.year >= MAX_YEAR) setYear(Number(ui.slider.min));
+  state.playing = true;
+  ui.play.textContent = '⏸';
+  ui.play.classList.add('playing');
+  ui.play.setAttribute('aria-label', 'Pause');
+  playFrame();
+});
+
+// ---- search ---------------------------------------------------------------
+
+let searchTimer = null;
+let searchSeq = 0;
+let results = [];
+let activeResult = -1;
+
+function renderResults(items, note) {
+  results = items;
+  activeResult = items.length ? 0 : -1;
+  ui.searchResults.innerHTML = note
+    ? `<li class="note">${escapeHtml(note)}</li>`
+    : items.map((r, i) => `<li data-i="${i}" class="${i === 0 ? 'active' : ''}">${escapeHtml(r.label)}<small>${escapeHtml(r.description)}</small></li>`).join('');
+  ui.searchResults.hidden = false;
+}
+
+function hideResults() {
+  ui.searchResults.hidden = true;
+}
+
+async function runSearch(query) {
+  const seq = ++searchSeq;
+  try {
+    const items = await searchEntities(query);
+    if (seq !== searchSeq) return; // a newer search started meanwhile
+    renderResults(items, items.length ? null : 'No matches');
+  } catch (err) {
+    if (seq === searchSeq) renderResults([], `Search failed: ${err.message}`);
+  }
+}
+
+async function chooseResult(r) {
+  hideResults();
+  ui.searchInput.value = r.label;
+  stopPlaying();
+  setStatus(`Finding ${r.label}…`);
+  let place;
+  try {
+    place = await entityPlace(r.id);
+  } catch (err) {
+    setStatus(`Could not look up ${r.label}: ${err.message}`);
+    return;
+  }
+  if (place.coord) {
+    viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(place.coord.lon, place.coord.lat, 2_500_000) });
+  }
+  if (place.year != null) await setYear(place.year);
+  openPanel(`
+    <small>${place.year != null ? `${escapeHtml(formatYear(place.year))} · ` : ''}search result</small>
+    <h2>${escapeHtml(r.label)}</h2>
+    <p class="muted">${escapeHtml(r.description)}</p>
+    <div id="wiki" class="muted">Loading Wikipedia…</div>
+    <p class="muted"><a target="_blank" rel="noopener" href="https://www.wikidata.org/wiki/${r.id}">Wikidata ${r.id} ↗</a></p>
+    ${!place.coord ? '<p class="muted">Wikidata has no location for this, so the globe did not move.</p>' : ''}
+    ${place.year == null ? '<p class="muted">Wikidata has no date for this, so the year did not change.</p>' : ''}`);
+  const w = place.wikiTitle ? await wikiForTitle(place.wikiTitle).catch(() => null) : null;
+  const box = $('wiki');
+  if (box) { box.classList.remove('muted'); box.innerHTML = wikiHtml(w, r.label); }
+}
+
+ui.searchInput.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  const q = ui.searchInput.value.trim();
+  if (q.length < 2) { searchSeq++; hideResults(); return; }
+  searchTimer = setTimeout(() => runSearch(q), 250);
+});
+
+ui.searchInput.addEventListener('keydown', (e) => {
+  if (ui.searchResults.hidden || !results.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    activeResult = (activeResult + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length;
+    [...ui.searchResults.children].forEach((li, i) => li.classList.toggle('active', i === activeResult));
+  } else if (e.key === 'Escape') {
+    hideResults();
+  }
+});
+
+ui.search.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (results[activeResult] && !ui.searchResults.hidden) chooseResult(results[activeResult]);
+});
+
+ui.searchResults.addEventListener('mousedown', (e) => {
+  const i = e.target.closest('[data-i]')?.dataset.i;
+  if (i == null) return;
+  e.preventDefault(); // keep focus so blur doesn't hide the list first
+  chooseResult(results[Number(i)]);
+});
+
+ui.searchInput.addEventListener('blur', () => setTimeout(hideResults, 150));
 
 async function start() {
   try {
     const { years, local } = await loadSnapshotIndex();
     state.snapshots = sortSnapshots(years);
+    drawTicks();
     if (!local) setStatus('Using borders from GitHub — run `npm run fetch-data` for an offline copy.');
     await setYear(state.year);
   } catch (err) {
