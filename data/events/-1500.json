@@ -1,0 +1,47 @@
+[
+{
+"id": "Q133423",
+"label": "Valley of the Kings",
+"lat": 25.74025,
+"lon": 32.602358,
+"date": "-1499-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Valley_of_the_Kings",
+"sitelinks": 89
+},
+{
+"id": "Q1021436",
+"label": "Lapita",
+"lat": -21.10277778,
+"lon": 164.79888889,
+"date": "-1499-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Lapita_culture",
+"sitelinks": 36
+},
+{
+"id": "Q1056845",
+"label": "Iron Age India",
+"lat": 22.20775,
+"lon": 76.97021,
+"date": "-1499-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Iron_Age_in_India",
+"sitelinks": 21
+},
+{
+"id": "Q3063552",
+"label": "Mesoamerican Preclassic period",
+"lat": 16.0,
+"lon": -93.0,
+"date": "-1499-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Mesoamerican_Preclassic_period",
+"sitelinks": 10
+},
+{
+"id": "Q16481729",
+"label": "Mixtec culture",
+"lat": 19.0,
+"lon": -98.0,
+"date": "-1499-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Mixtec_culture",
+"sitelinks": 6
+}
+]
