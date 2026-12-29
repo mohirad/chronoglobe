@@ -1,10 +1,13 @@
 // Network access: border snapshots, Wikidata events, Wikipedia summaries.
 
 import {
-  eventsQuery, dedupeEvents, historicalScore, parseWikidataYear, firstClaim,
+  eventsQuery, dedupeEvents, historicalScore, parseWikidataYear, firstClaim, simplifyGeoJson,
 } from './timeline.js';
 
 const LOCAL_BASEMAPS = 'data/basemaps/';
+// ~1 km: invisible at globe scale, but halves the vertices Cesium has to
+// turn into 3D geometry, which is most of the time a year change takes.
+const SIMPLIFY_DEGREES = 0.01;
 const REMOTE_BASEMAPS = 'https://raw.githubusercontent.com/aourednik/historical-basemaps/master/';
 const WDQS = 'https://query.wikidata.org/sparql';
 const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
@@ -51,7 +54,7 @@ export async function loadOverlaps() {
 export async function loadSnapshotGeoJson(snapshot) {
   const [res, hide] = await Promise.all([fetch(snapshotUrl(snapshot)), loadOverlaps()]);
   if (!res.ok) throw new Error(`${snapshot.filename}: HTTP ${res.status}`);
-  const geojson = await res.json();
+  const geojson = simplifyGeoJson(await res.json(), SIMPLIFY_DEGREES);
   for (const i of hide[snapshot.filename] ?? []) {
     const f = geojson.features[i];
     if (f) f.properties = { ...f.properties, _overlap: true };

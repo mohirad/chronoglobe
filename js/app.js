@@ -16,15 +16,47 @@ const ui = {
 const MAX_YEAR = 2025;
 
 const viewer = new Cesium.Viewer('globe', {
-  // Bundled Natural Earth imagery: no Cesium ion token or Google key needed.
+  // Bundled Natural Earth imagery: no Cesium ion token or Google key needed,
+  // and it still works offline if the NASA layer below can't load.
   baseLayer: Cesium.ImageryLayer.fromProviderAsync(
     Cesium.TileMapServiceImageryProvider.fromUrl(Cesium.buildModuleUrl('Assets/Textures/NaturalEarthII')),
   ),
   baseLayerPicker: false, geocoder: false, timeline: false, animation: false,
   infoBox: false, selectionIndicator: false, navigationHelpButton: false,
   fullscreenButton: false, sceneModePicker: true,
+  msaaSamples: 4, // smoother border lines
 });
-viewer.scene.globe.enableLighting = false;
+
+// NASA Blue Marble: true-colour relief with ocean-floor shading, public
+// domain, keyless, and free of modern roads and cities.
+const blueMarble = new Cesium.UrlTemplateImageryProvider({
+  url: 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg',
+  tilingScheme: new Cesium.WebMercatorTilingScheme(),
+  maximumLevel: 8,
+  credit: 'NASA Blue Marble (GIBS)',
+});
+viewer.imageryLayers.addImageryProvider(blueMarble);
+// The NASA tiles stop at ±85° latitude, where the pale Natural Earth layer
+// would show as a light disc over the Arctic Ocean; dim it to match the deep
+// ocean. If the NASA tiles fail (offline), Natural Earth is all there is, so
+// restore its normal brightness.
+const naturalEarth = viewer.imageryLayers.get(0);
+naturalEarth.brightness = 0.35;
+blueMarble.errorEvent.addEventListener(() => { naturalEarth.brightness = 1; });
+
+const { scene } = viewer;
+viewer.useBrowserRecommendedResolution = false; // render at full Retina resolution
+scene.highDynamicRange = false;
+scene.globe.showGroundAtmosphere = true;
+scene.skyAtmosphere.show = true;
+// A "headlight" that follows the camera: shades the globe towards its edges
+// for depth, without the night side that real sun lighting would add.
+scene.light = new Cesium.DirectionalLight({ direction: scene.camera.directionWC, intensity: 2.2 });
+scene.globe.enableLighting = true;
+scene.globe.dynamicAtmosphereLighting = false;
+scene.preRender.addEventListener(() => {
+  Cesium.Cartesian3.clone(scene.camera.directionWC, scene.light.direction);
+});
 window.chronoglobe = { viewer }; // handy for debugging in the browser console
 
 const state = {
@@ -46,15 +78,147 @@ function applyOverlapVisibility(ds) {
   }
 }
 
-// One promise per snapshot, so overlapping requests for the same year share a
-// single download and can never add two copies of a layer.
-function loadLayer(snapshot) {
-  if (!layerCache.has(snapshot.filename)) {
-    const promise = buildLayer(snapshot);
-    promise.catch(() => layerCache.delete(snapshot.filename)); // allow a retry
-    layerCache.set(snapshot.filename, promise);
+// ---- border layers: built hidden ahead of time, swapped in instantly ------
+//
+// Turning GeoJSON into 3D geometry is the slow part of a year change (one to
+// a few seconds for a big snapshot). Cesium builds the geometry for a hidden
+// data source too, so layers are prepared in the background while the
+// current year stays on screen; showing a prepared layer takes one frame.
+// The neighbouring snapshots are prepared right after each change, so
+// stepping through time normally never waits.
+
+const MAX_PREPARED = 8; // ~15–35 MB each; older ones are dropped first
+const buildQueue = []; // background (prefetch) builds waiting their turn
+let backgroundBuilds = 0;
+let urgentEntry = null; // the year most recently asked for, while it builds
+let lastUsed = 0;
+
+// Cesium's own dataSourceDisplay.ready turns true before a hidden layer's
+// geometry exists, so check the layer's own primitives instead: built once
+// there is at least one and all of them are ready. `_primitives` is internal
+// to Cesium; if a future version renames it, fall back to the global flag.
+function geometryBuilt(ds) {
+  const root = ds._primitives;
+  if (!root) return viewer.dataSourceDisplay.ready;
+  let ready = 0; let pending = 0;
+  const walk = (collection) => {
+    for (let i = 0; i < collection.length; i++) {
+      const p = collection.get(i);
+      if (p instanceof Cesium.PrimitiveCollection) walk(p);
+      else if (p instanceof Cesium.Primitive) (p.ready ? ready++ : pending++);
+    }
+  };
+  walk(root);
+  return ready > 0 && pending === 0;
+}
+
+function whenGeometryReady(ds, isCancelled, timeoutMs = 20000) {
+  const start = performance.now();
+  return new Promise((resolve) => {
+    const check = () => (isCancelled() || geometryBuilt(ds) || performance.now() - start > timeoutMs
+      ? resolve() : setTimeout(check, 30));
+    setTimeout(check, 30);
+  });
+}
+
+// One entry per snapshot, so overlapping requests share a single build and
+// can never add two copies of a layer.
+function loadLayer(snapshot, { urgent = false } = {}) {
+  let entry = layerCache.get(snapshot.filename);
+  if (!entry) {
+    let resolve; let reject;
+    const ready = new Promise((res, rej) => { resolve = res; reject = rej; });
+    entry = { snapshot, ready, resolve, reject, ds: null, used: 0 };
+    ready.catch(() => layerCache.delete(snapshot.filename)); // allow a retry
+    layerCache.set(snapshot.filename, entry);
+    if (!urgent) buildQueue.push(entry);
   }
-  return layerCache.get(snapshot.filename);
+  entry.used = ++lastUsed;
+  if (urgent) {
+    // The user wants this one now: drop everything else still waiting (e.g.
+    // years a fast slider drag passed over); prefetchAround re-queues the
+    // useful neighbours once this year is on screen.
+    for (const other of buildQueue.splice(0)) {
+      if (other === entry) continue;
+      layerCache.delete(other.snapshot.filename);
+      other.reject(new DOMException('Superseded by a newer year', 'AbortError'));
+    }
+    // A previous urgent request that is still building is no longer wanted
+    // either: stop it before it adds (or while it builds) its geometry.
+    if (urgentEntry && urgentEntry !== entry && !urgentEntry.ds) cancelBuild(urgentEntry);
+    urgentEntry = entry.ds ? null : entry;
+    // Start at once rather than wait behind a background build.
+    if (!entry.ds && !entry.building) runBuild(entry);
+  }
+  pumpBuilds();
+  return entry.ready;
+}
+
+// Background builds run one at a time so they never compete much with
+// rotating the globe; an urgent build (the year the user asked for) starts
+// immediately alongside whatever is in progress.
+function pumpBuilds() {
+  while (backgroundBuilds < 1 && buildQueue.length) {
+    backgroundBuilds++;
+    runBuild(buildQueue.shift()).finally(() => { backgroundBuilds--; pumpBuilds(); });
+  }
+}
+
+function cancelBuild(entry) {
+  entry.cancelled = true;
+  layerCache.delete(entry.snapshot.filename);
+  if (entry.pendingDs) viewer.dataSources.remove(entry.pendingDs, true);
+  entry.reject(new DOMException('Superseded by a newer year', 'AbortError'));
+}
+
+async function runBuild(entry) {
+  entry.building = true;
+  try {
+    const ds = await buildLayer(entry.snapshot);
+    if (entry.cancelled) return;
+    ds.show = false;
+    entry.pendingDs = ds;
+    await viewer.dataSources.add(ds);
+    await whenGeometryReady(ds, () => entry.cancelled);
+    if (entry.cancelled) return;
+    entry.pendingDs = null;
+    entry.ds = ds;
+    if (urgentEntry === entry) urgentEntry = null;
+    entry.resolve(ds);
+    evictOldLayers();
+  } catch (err) {
+    entry.reject(err);
+  } finally {
+    entry.building = false;
+  }
+}
+
+function evictOldLayers() {
+  const prepared = [...layerCache.values()].filter((e) => e.ds && e.snapshot !== state.shown);
+  prepared.sort((a, b) => a.used - b.used);
+  while (prepared.length > MAX_PREPARED - 1) {
+    const old = prepared.shift();
+    viewer.dataSources.remove(old.ds, true);
+    layerCache.delete(old.snapshot.filename);
+  }
+}
+
+// Queue the snapshots the user is most likely to want next: the ones either
+// side, and further ahead in the direction of play.
+function prefetchAround(snapshot) {
+  const i = state.snapshots.indexOf(snapshot);
+  const offsets = state.playing ? [1, 2, 3] : [1, -1, 2, -2];
+  // The globe redraws every frame, so a pure idle callback may never run;
+  // the timeout makes sure prefetching starts within half a second.
+  const idle = window.requestIdleCallback
+    ? (fn) => window.requestIdleCallback(fn, { timeout: 500 })
+    : (fn) => setTimeout(fn, 200);
+  idle(() => {
+    for (const o of offsets) {
+      const s = state.snapshots[i + o];
+      if (s) loadLayer(s);
+    }
+  });
 }
 
 async function buildLayer(snapshot) {
@@ -68,10 +232,10 @@ async function buildLayer(snapshot) {
     entity.name = name || owner || 'Unclaimed';
     // Unclaimed land gets a faint neutral wash instead of a colour of its own.
     entity.polygon.material = owner
-      ? Cesium.Color.fromHsl(hueFor(owner) / 360, 0.6, 0.5, 0.5)
+      ? Cesium.Color.fromHsl(hueFor(owner) / 360, 0.65, 0.5, 0.42)
       : Cesium.Color.WHITE.withAlpha(0.06);
     entity.polygon.outline = true;
-    entity.polygon.outlineColor = Cesium.Color.WHITE.withAlpha(owner ? 0.5 : 0.15);
+    entity.polygon.outlineColor = Cesium.Color.WHITE.withAlpha(owner ? 0.7 : 0.15);
     entity.polygon.height = 0;
     // GeoJSON defaults to rhumb lines, which are infinitely long at the poles
     // (Antarctica) and crash Cesium's renderer.
@@ -81,21 +245,22 @@ async function buildLayer(snapshot) {
   return ds;
 }
 
-// Exactly one border layer is on the globe at a time: everything other than
-// the wanted snapshot is removed synchronously, with no await in between, so
-// out-of-order loads cannot leave an older year's layer behind.
+// Exactly one border layer is visible at a time. The previous year stays on
+// screen until the new one's geometry is ready, then the two swap in the same
+// synchronous step, so the globe is never blank and out-of-order loads cannot
+// leave an older year showing.
 async function showSnapshot(snapshot) {
   if (state.shown === snapshot) return;
-  setStatus(`Loading borders for ${formatYear(snapshot.year)}…`);
-  const ds = await loadLayer(snapshot);
+  const prepared = layerCache.get(snapshot.filename)?.ds;
+  if (!prepared) setStatus(`Loading borders for ${formatYear(snapshot.year)}…`);
+  const ds = await loadLayer(snapshot, { urgent: true });
   if (snapshotFor(state.year, state.snapshots) !== snapshot) return; // year moved on meanwhile
-  for (let i = viewer.dataSources.length - 1; i >= 0; i--) {
-    const other = viewer.dataSources.get(i);
-    if (other !== ds && other !== eventLayer) viewer.dataSources.remove(other, false);
+  for (const entry of layerCache.values()) {
+    if (entry.ds) entry.ds.show = entry.ds === ds;
   }
-  if (!viewer.dataSources.contains(ds)) viewer.dataSources.add(ds);
   viewer.dataSources.raiseToTop(eventLayer);
   state.shown = snapshot;
+  prefetchAround(snapshot);
 }
 
 function drawEvents(events) {
@@ -152,6 +317,7 @@ async function setYear(year) {
   try {
     await showSnapshot(snap);
   } catch (err) {
+    if (err.name === 'AbortError') return; // a newer year took over
     setStatus(`Could not load borders: ${err.message}`);
   }
   clearTimeout(eventsTimer);
@@ -249,7 +415,8 @@ ui.slider.addEventListener('input', () => { stopPlaying(); setYear(Number(ui.sli
 ui.year.addEventListener('change', () => { stopPlaying(); setYear(Number(ui.year.value)); });
 ui.live.addEventListener('change', () => refreshEvents(state.year));
 ui.overlaps.addEventListener('change', async () => {
-  for (const promise of layerCache.values()) applyOverlapVisibility(await promise);
+  // Built layers update now; ones still queued pick the setting up when built.
+  for (const entry of layerCache.values()) if (entry.ds) applyOverlapVisibility(entry.ds);
 });
 document.querySelectorAll('[data-step]').forEach((b) =>
   b.addEventListener('click', () => { stopPlaying(); setYear(stepYear(state.year, Number(b.dataset.step))); }));

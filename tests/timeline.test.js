@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  formatYear, historicalScore, parseWikidataYear, firstClaim, sliderFraction, snapshotFor, neighbourSnapshot, stepYear, wikidataYearStart, eventsQuery, dedupeEvents, hueFor,
+  formatYear, historicalScore, parseWikidataYear, firstClaim, sliderFraction, snapshotFor, neighbourSnapshot, stepYear, wikidataYearStart, eventsQuery, dedupeEvents, hueFor, simplifyRing, simplifyGeoJson,
 } from '../js/timeline.js';
 
 const snaps = [{ year: -500 }, { year: 1 }, { year: 1492 }, { year: 1500 }];
@@ -93,4 +93,29 @@ test('sliderFraction clamps to 0..1', () => {
   assert.equal(sliderFraction(-3000, -3000, 2025), 0);
   assert.equal(sliderFraction(2025, -3000, 2025), 1);
   assert.equal(sliderFraction(-123000, -3000, 2025), 0);
+});
+
+test('simplifyRing drops near-collinear points but keeps corners and closure', () => {
+  const ring = [[0, 0], [1, 0.001], [2, 0], [2, 2], [1, 2.002], [0, 2], [0, 0]];
+  const out = simplifyRing(ring, 0.01);
+  assert.deepEqual(out, [[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]]);
+  assert.deepEqual(simplifyRing(ring, 0.0001), ring); // nothing within tolerance
+});
+
+test('simplifyRing never collapses a ring below a triangle', () => {
+  const sliver = [[0, 0], [1, 0.001], [2, 0], [1, -0.001], [0, 0]];
+  assert.deepEqual(simplifyRing(sliver, 0.01), sliver);
+});
+
+test('simplifyGeoJson keeps every feature so overlap indexes stay valid', () => {
+  const sq = [[0, 0], [1, 0.0001], [2, 0], [2, 2], [0, 2], [0, 0]];
+  const gj = { features: [
+    { geometry: { type: 'Polygon', coordinates: [sq] } },
+    { geometry: null },
+    { geometry: { type: 'MultiPolygon', coordinates: [[sq], [sq]] } },
+  ] };
+  simplifyGeoJson(gj, 0.01);
+  assert.equal(gj.features.length, 3);
+  assert.equal(gj.features[0].geometry.coordinates[0].length, 5);
+  assert.equal(gj.features[2].geometry.coordinates[1][0].length, 5);
 });

@@ -38,7 +38,8 @@ Opening `index.html` directly with `file://` won't work, because browsers block 
 | Historical borders | [aourednik/historical-basemaps](https://github.com/aourednik/historical-basemaps) | GPL-3.0 |
 | Events by year and place | [Wikidata](https://www.wikidata.org) query service | CC0 |
 | Country and event summaries | [Wikipedia REST API](https://en.wikipedia.org/api/rest_v1/) | CC BY-SA |
-| Base imagery | Natural Earth II (bundled with Cesium) | public domain |
+| Base imagery | [NASA Blue Marble shaded relief and bathymetry](https://nasa-gibs.github.io/gibs-api-docs/) via GIBS, no modern roads or cities | public domain |
+| Offline fallback imagery | Natural Earth II (bundled with Cesium) | public domain |
 
 **GeaCron:** [GeaCron](https://geacron.com/home-en/) was the original inspiration. Its maps are "All Rights Reserved", it has no public API, and it sells its vector database commercially, so this project doesn't scrape it. If you license that database, it can be added as another snapshot source in `js/sources.js` and `scripts/`.
 
@@ -55,6 +56,15 @@ Some snapshots mix eras or stack shapes. The 1920 file already has the USSR (fou
 Unclaimed land under a visible territory is hidden too. The **Overlaps** toggle in the header shows the hidden shapes again, and Google Earth exports use the same rules.
 
 The dates are in `data/entity_dates.json`, written by `scripts/entity_dates.py` from Wikidata and committed so they can be reviewed. To fix a wrong match, edit the entry, set `"source": "manual"` so later runs keep your version, then re-run `python3 scripts/overlaps.py`. `fetch_basemaps.py` and `run.sh` run the overlap step automatically.
+
+### Fast year changes
+
+Turning a snapshot into 3D geometry takes about 0.5–1 s, longer for a big snapshot. To hide that:
+
+- **Built ahead:** the snapshots either side of the current one (and further ahead while playing) are built hidden in the background. Stepping to one of them takes one frame, about 20 ms.
+- **No blank globe:** when you jump to a year that isn't ready yet, the previous year stays on screen until the new one is built, then they swap.
+- **Lighter shapes:** shapes are simplified to about 1 km when loaded, roughly halving the vertices without any visible change at globe scale.
+- **Memory cap:** up to 8 built snapshots are kept, at about 15–35 MB each; the least recently used are dropped first.
 
 ### Events
 

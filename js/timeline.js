@@ -114,3 +114,42 @@ export function hueFor(key) {
   for (const ch of key) h = (h * 31 + ch.codePointAt(0)) >>> 0;
   return h % 360;
 }
+
+// Douglas–Peucker simplification of one closed ring of [lon, lat] points.
+// Points closer than `tolerance` degrees to the simplified line are dropped.
+// Rings that would collapse below a triangle are returned unchanged.
+export function simplifyRing(ring, tolerance) {
+  if (ring.length < 5) return ring;
+  const keep = new Uint8Array(ring.length);
+  keep[0] = 1; keep[ring.length - 1] = 1;
+  const tol2 = tolerance * tolerance;
+  const stack = [[0, ring.length - 1]];
+  while (stack.length) {
+    const [a, b] = stack.pop();
+    const [ax, ay] = ring[a]; const [bx, by] = ring[b];
+    const dx = bx - ax; const dy = by - ay; const len2 = dx * dx + dy * dy;
+    let best = -1; let bestI = -1;
+    for (let i = a + 1; i < b; i++) {
+      const [px, py] = ring[i];
+      const t = len2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len2)) : 0;
+      const ex = px - ax - t * dx; const ey = py - ay - t * dy;
+      const d2 = ex * ex + ey * ey;
+      if (d2 > best) { best = d2; bestI = i; }
+    }
+    if (best > tol2) { keep[bestI] = 1; stack.push([a, bestI], [bestI, b]); }
+  }
+  const out = ring.filter((_, i) => keep[i]);
+  return out.length >= 4 ? out : ring;
+}
+
+// Simplify every polygon ring in a GeoJSON FeatureCollection in place.
+// Features are never dropped, so feature indexes (used by overlaps.json) stay valid.
+export function simplifyGeoJson(geojson, tolerance) {
+  for (const f of geojson.features) {
+    const g = f.geometry;
+    if (!g) continue;
+    if (g.type === 'Polygon') g.coordinates = g.coordinates.map((r) => simplifyRing(r, tolerance));
+    else if (g.type === 'MultiPolygon') g.coordinates = g.coordinates.map((p) => p.map((r) => simplifyRing(r, tolerance)));
+  }
+  return geojson;
+}
