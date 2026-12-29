@@ -1,0 +1,71 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+  formatYear, historicalScore, snapshotFor, neighbourSnapshot, stepYear, wikidataYearStart, eventsQuery, dedupeEvents, hueFor,
+} from '../js/timeline.js';
+
+const snaps = [{ year: -500 }, { year: 1 }, { year: 1492 }, { year: 1500 }];
+
+test('formatYear uses BC/AD', () => {
+  assert.equal(formatYear(-44), '44 BC');
+  assert.equal(formatYear(1492), 'AD 1492');
+});
+
+test('snapshotFor picks latest snapshot at or before the year', () => {
+  assert.equal(snapshotFor(1492, snaps).year, 1492);
+  assert.equal(snapshotFor(1499, snaps).year, 1492);
+  assert.equal(snapshotFor(-600, snaps).year, -500);
+  assert.equal(snapshotFor(2000, snaps).year, 1500);
+});
+
+test('neighbourSnapshot moves strictly past the current year', () => {
+  assert.equal(neighbourSnapshot(1492, snaps, 1).year, 1500);
+  assert.equal(neighbourSnapshot(1492, snaps, -1).year, 1);
+  assert.equal(neighbourSnapshot(1500, snaps, 1), null);
+});
+
+test('stepYear skips year 0', () => {
+  assert.equal(stepYear(-1, 1), 1);
+  assert.equal(stepYear(1, -1), -1);
+  assert.equal(stepYear(-5, 10), 6); // 5 BC + 10 years = AD 6
+  assert.equal(stepYear(6, -10), -5);
+  assert.equal(stepYear(1490, 2), 1492);
+});
+
+test('wikidataYearStart uses astronomical numbering', () => {
+  assert.equal(wikidataYearStart(1492), '1492-01-01T00:00:00Z');
+  assert.equal(wikidataYearStart(-1), '0000-01-01T00:00:00Z');
+  assert.equal(wikidataYearStart(-44), '-0043-01-01T00:00:00Z');
+});
+
+test('eventsQuery fills the shared template', () => {
+  const template = readFileSync(new URL('../queries/events_by_year.rq', import.meta.url), 'utf8');
+  const q = eventsQuery(template, -1, 7);
+  assert.match(q, /"0000-01-01T00:00:00Z"/);
+  assert.match(q, /"0001-01-01T00:00:00Z"/);
+  assert.match(q, />= 7/);
+  assert.doesNotMatch(q, /\{\{/);
+});
+
+test('dedupeEvents keeps one row per Wikidata item', () => {
+  const row = (id, lat) => ({
+    e: { value: `http://www.wikidata.org/entity/${id}` }, eLabel: { value: id },
+    lat: { value: String(lat) }, lon: { value: '1' }, date: { value: '1492-10-12T00:00:00Z' }, links: { value: '9' },
+  });
+  const out = dedupeEvents([row('Q1', 10), row('Q1', 20), row('Q2', 30)]);
+  assert.equal(out.length, 2);
+  assert.equal(out[0].lat, 10);
+  assert.equal(out[0].sitelinks, 9);
+});
+
+test('hueFor is stable and in range', () => {
+  assert.equal(hueFor('Ottoman Empire'), hueFor('Ottoman Empire'));
+  assert.ok(hueFor('Ming Chinese Empire') >= 0 && hueFor('Ming Chinese Empire') < 360);
+});
+
+test('historicalScore prefers polities over modern places', () => {
+  assert.ok(historicalScore('Dakota people of the Great Plains') > historicalScore('City in South Dakota, United States'));
+  assert.ok(historicalScore('Medieval kingdom on the Iberian Peninsula') > 0);
+  assert.equal(historicalScore(undefined), 0);
+});

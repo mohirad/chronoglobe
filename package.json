@@ -1,0 +1,16 @@
+{
+  "name": "chronoglobe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "3D globe of historical borders by year, with Wikipedia details and Wikidata events, exportable to Google Earth as KML.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8090",
+    "test": "node --test tests/*.test.js && python3 -m unittest discover -s tests",
+    "fetch-data": "python3 scripts/fetch_basemaps.py",
+    "fetch-events": "python3 scripts/fetch_events.py --snapshots",
+    "export-kml": "python3 scripts/export_kml.py --all",
+    "export-timeline": "python3 scripts/export_kml.py --timeline",
+    "backup": "./scripts/backup.sh"
+  }
+}

@@ -1,0 +1,15 @@
+# Notable located events for one calendar year.
+# The START / END / MIN_SITELINKS placeholders are filled in by js/timeline.js
+# (eventsQuery) and scripts/fetch_events.py, so both use exactly the same query.
+# "Notable" = has an English Wikipedia article and a minimum number of language editions.
+SELECT ?e ?eLabel ?lat ?lon ?date ?article ?links WHERE {
+  { ?e wdt:P585 ?date } UNION { ?e wdt:P580 ?date }
+  FILTER(?date >= "{{START}}"^^xsd:dateTime && ?date < "{{END}}"^^xsd:dateTime)
+  ?e wikibase:sitelinks ?links . FILTER(?links >= {{MIN_SITELINKS}})
+  { ?e p:P625/psv:P625 ?cv } UNION { ?e wdt:P276 ?loc . ?loc p:P625/psv:P625 ?cv }
+  ?cv wikibase:geoLatitude ?lat ; wikibase:geoLongitude ?lon .
+  ?article schema:about ?e ; schema:isPartOf <https://en.wikipedia.org/> .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+ORDER BY DESC(?links)
+LIMIT 400

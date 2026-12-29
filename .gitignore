@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+# re-downloadable with `npm run fetch-data` (~80 MB)
+data/basemaps/
+# generated with `npm run export-kml` / `npm run export-timeline`
+exports/

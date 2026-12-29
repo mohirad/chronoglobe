@@ -1,0 +1,65 @@
+[
+{
+"id": "Q221474",
+"label": "first arrival of Christopher Columbus to America",
+"lat": 23.733333333333,
+"lon": -75.366666666667,
+"date": "1492-10-21T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Discovery_of_the_Americas",
+"sitelinks": 48
+},
+{
+"id": "Q18578423",
+"label": "voyages by Christopher Columbus",
+"lat": 15.0,
+"lon": -75.0,
+"date": "1492-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus",
+"sitelinks": 23
+},
+{
+"id": "Q2467248",
+"label": "Treaty of Granada",
+"lat": 37.1775,
+"lon": -3.59,
+"date": "1492-01-11T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Treaty_of_Granada_(1491)",
+"sitelinks": 20
+},
+{
+"id": "Q1344365",
+"label": "Ensisheim",
+"lat": 47.86667,
+"lon": 7.35,
+"date": "1492-11-16T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Ensisheim_meteorite",
+"sitelinks": 16
+},
+{
+"id": "Q177258",
+"label": "1492 papal conclave",
+"lat": 41.90305556,
+"lon": 12.45444444,
+"date": "1492-08-15T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1492_conclave",
+"sitelinks": 16
+},
+{
+"id": "Q3891454",
+"label": "Palazzo della Loggia",
+"lat": 45.53983,
+"lon": 10.2195,
+"date": "1492-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Palazzo_della_Loggia_(Brescia)",
+"sitelinks": 11
+},
+{
+"id": "Q2508091",
+"label": "Peace of Etaples",
+"lat": 50.517777777778,
+"lon": 1.6405555555556,
+"date": "1492-11-12T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Peace_of_%C3%89taples",
+"sitelinks": 7
+}
+]

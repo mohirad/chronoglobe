@@ -1,0 +1,98 @@
+# ChronoGlobe
+
+A 3D globe of historical borders by year. Pick any year from 3000 BC to today to see who ruled where, click a territory for its Wikipedia summary, and see that year's notable events pinned where they happened. Any snapshot can be exported as a KML layer for Google Earth.
+
+It's a static web app with no build step. The globe is [CesiumJS](https://cesium.com/platform/cesiumjs/), loaded from a CDN, and it needs no API keys. A few stdlib-only Python scripts download data and build the Google Earth exports.
+
+## Run locally
+
+Requires Python 3.9+. Node 18+ is only needed for `npm` shortcuts and the JS tests.
+
+```bash
+./run.sh          # first run downloads the border data (~70 MB), then opens http://localhost:8090
+```
+
+Or step by step:
+
+```bash
+npm run fetch-data     # download border snapshots into data/basemaps/ (git-ignored)
+npm start              # serve on http://localhost:8090
+npm test               # JS + Python unit tests
+```
+
+Opening `index.html` directly with `file://` won't work, because browsers block ES modules there.
+
+## Using it
+
+- **Year controls:** use the slider, the ±1 / ±10 buttons, or type a year (negative means BC). ⏮ and ⏭ jump to the previous or next border snapshot.
+- **Borders:** the data has about 50 border snapshots (1492, 1815, 1914, …), not one per year. For in-between years the globe shows the latest earlier snapshot, and the header says which one.
+- **Territories:** click one to see its ruler or overlord, the precision of its border, and the best-matching Wikipedia article. Matching favours historical polities and peoples over modern towns with the same name. The panel also lists that year's events inside the territory's bounding area.
+- **Events:** gold dots are Wikidata items with a date in that year, a location, an English Wikipedia article and at least 5 language editions. Click one for its summary.
+
+## Data sources
+
+| What | Source | License |
+| --- | --- | --- |
+| Historical borders | [aourednik/historical-basemaps](https://github.com/aourednik/historical-basemaps) | GPL-3.0 |
+| Events by year and place | [Wikidata](https://www.wikidata.org) query service | CC0 |
+| Country and event summaries | [Wikipedia REST API](https://en.wikipedia.org/api/rest_v1/) | CC BY-SA |
+| Base imagery | Natural Earth II (bundled with Cesium) | public domain |
+
+**GeaCron:** [GeaCron](https://geacron.com/home-en/) was the original inspiration. Its maps are "All Rights Reserved", it has no public API, and it sells its vector database commercially, so this project doesn't scrape it. If you license that database, it can be added as another snapshot source in `js/sources.js` and `scripts/`.
+
+Historical borders are approximate, and each feature's `BORDERPRECISION` says how approximate. Check important claims against other sources.
+
+### Events
+
+Live Wikidata queries take 20–40 seconds per year, and the public endpoint sometimes throttles to one request per minute. So the app looks for events in this order:
+
+1. `data/events/<year>.json`, pre-fetched and committed to the repo
+2. the browser's cache of earlier live lookups
+3. a live Wikidata query, if **Live Wikidata events** is ticked
+
+To pre-fetch more years:
+
+```bash
+python3 scripts/fetch_events.py --snapshots            # every border-snapshot year
+python3 scripts/fetch_events.py 1400 1500 --delay 5    # a range
+python3 scripts/fetch_events.py -- -44                 # BC years: put -- before the year
+```
+
+Fetching is resumable, because years already fetched are skipped. When rate-limited, the script waits and retries.
+
+## Google Earth
+
+Google retired the Google Earth browser plugin and its API in 2015, so this project can't run inside Google Earth. Instead it exports KML layers that Google Earth imports.
+
+```bash
+python3 scripts/export_kml.py 1492 1914   # exports/chronoglobe_1492.kml, …
+npm run export-kml                        # one KML per snapshot
+npm run export-timeline                   # exports/chronoglobe_timeline.kmz, every snapshot with a time span
+```
+
+- **Google Earth on the web:** go to Projects → New project → Import KML file, then pick a per-year `.kml`. Each file has a few hundred to about 2,000 territories, well under the 10,000-feature import limit. Pre-fetched events for that year are included as star placemarks.
+- **Google Earth Pro (desktop):** go to File → Open, then pick `chronoglobe_timeline.kmz` and use the time slider to step through snapshots. Google Earth Pro's handling of BC dates in time spans is untested.
+
+Colours match the web globe: each ruling power keeps the same colour in every year.
+
+## Backup and GitHub
+
+- `npm run backup` (or `./scripts/backup.sh "message"`) commits everything and pushes to `origin`.
+- GitHub Actions runs `npm test` on every push, as set up in `.github/workflows/ci.yml`.
+- Border data and exports are git-ignored, because they can be regenerated. Pre-fetched events in `data/events/` are committed.
+
+## Project layout
+
+```
+index.html                 App shell (Cesium from jsDelivr)
+css/styles.css
+js/app.js                  Globe, controls, side panel
+js/sources.js              Border snapshots, Wikidata events, Wikipedia lookups
+js/timeline.js             Pure helpers: years (no year 0), snapshots, query building, colours
+queries/events_by_year.rq  SPARQL shared by the app and scripts/fetch_events.py
+scripts/fetch_basemaps.py  Download border snapshots
+scripts/fetch_events.py    Pre-fetch events per year
+scripts/export_kml.py      KML/KMZ export for Google Earth
+scripts/backup.sh          Commit and push
+tests/                     node --test and unittest suites
+```

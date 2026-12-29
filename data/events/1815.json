@@ -1,0 +1,389 @@
+[
+{
+"id": "Q46362",
+"label": "Congress of Vienna",
+"lat": 48.2085,
+"lon": 16.363805555556,
+"date": "1815-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Congress_of_Vienna",
+"sitelinks": 101
+},
+{
+"id": "Q48314",
+"label": "Battle of Waterloo",
+"lat": 50.675912671979,
+"lon": 4.4063158010935,
+"date": "1815-06-18T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+"sitelinks": 95
+},
+{
+"id": "Q51122",
+"label": "Unification of Italy",
+"lat": 42.5,
+"lon": 12.5,
+"date": "1815-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Unification_of_Italy",
+"sitelinks": 85
+},
+{
+"id": "Q154640",
+"label": "Holy Alliance",
+"lat": 48.856666666667,
+"lon": 2.3522222222222,
+"date": "1815-09-26T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Holy_Alliance",
+"sitelinks": 63
+},
+{
+"id": "Q41894",
+"label": "Battle of New Orleans",
+"lat": 29.9425,
+"lon": -89.9942,
+"date": "1815-01-08T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_New_Orleans",
+"sitelinks": 35
+},
+{
+"id": "Q233688",
+"label": "Treaty of Paris",
+"lat": 48.856666666667,
+"lon": 2.3522222222222,
+"date": "1815-11-20T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Treaty_of_Paris_(1815)",
+"sitelinks": 32
+},
+{
+"id": "Q855429",
+"label": "Battle of Ligny",
+"lat": 50.511944444444,
+"lon": 4.5763888888889,
+"date": "1815-06-16T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Ligny",
+"sitelinks": 27
+},
+{
+"id": "Q700923",
+"label": "Vormärz",
+"lat": 53.85,
+"lon": 20.816666666667,
+"date": "1815-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Vorm%C3%A4rz",
+"sitelinks": 26
+},
+{
+"id": "Q3591483",
+"label": "1815 eruption of Mount Tambora",
+"lat": -8.245277777,
+"lon": 117.992777777,
+"date": "1815-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1815_eruption_of_Mount_Tambora",
+"sitelinks": 26
+},
+{
+"id": "Q233505",
+"label": "Second Barbary War",
+"lat": 38.0,
+"lon": 17.0,
+"date": "1815-06-17T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Second_Barbary_War",
+"sitelinks": 24
+},
+{
+"id": "Q705936",
+"label": "Battle of Quatre Bras",
+"lat": 50.571388888889,
+"lon": 4.4533333333333,
+"date": "1815-06-16T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Quatre_Bras",
+"sitelinks": 24
+},
+{
+"id": "Q298864",
+"label": "Neapolitan War",
+"lat": 42.5,
+"lon": 12.5,
+"date": "1815-03-15T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Neapolitan_War",
+"sitelinks": 21
+},
+{
+"id": "Q1359641",
+"label": "Battle of Tolentino",
+"lat": 43.208611111111,
+"lon": 13.2841,
+"date": "1815-05-03T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Tolentino",
+"sitelinks": 20
+},
+{
+"id": "Q920107",
+"label": "Battle of Wavre",
+"lat": 50.71666667,
+"lon": 4.6,
+"date": "1815-06-18T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Wavre",
+"sitelinks": 18
+},
+{
+"id": "Q5384794",
+"label": "Era of Good Feelings",
+"lat": 39.828175,
+"lon": -98.5795,
+"date": "1815-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Era_of_Good_Feelings",
+"sitelinks": 11
+},
+{
+"id": "Q1798856",
+"label": "La Haye Sainte",
+"lat": 50.678,
+"lon": 4.41198,
+"date": "1815-06-18T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/La_Haye_Sainte",
+"sitelinks": 9
+},
+{
+"id": "Q18643473",
+"label": "Waterloo Campaign",
+"lat": 50.6411,
+"lon": 4.6681,
+"date": "1815-06-15T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Waterloo_campaign",
+"sitelinks": 8
+},
+{
+"id": "Q1583955",
+"label": "Battle of Rocquencourt",
+"lat": 48.8211,
+"lon": 2.1311,
+"date": "1815-07-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Rocquencourt",
+"sitelinks": 8
+},
+{
+"id": "Q656056",
+"label": "Duchess of Richmond's ball",
+"lat": 50.853359,
+"lon": 4.358901,
+"date": "1815-06-15T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Duchess_of_Richmond%27s_ball",
+"sitelinks": 8
+},
+{
+"id": "Q2890016",
+"label": "Battle of Sipe-Sipe",
+"lat": -17.333333333333,
+"lon": -65.5,
+"date": "1815-11-28T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Viluma",
+"sitelinks": 8
+},
+{
+"id": "Q3538392",
+"label": "Kandyan Convention",
+"lat": 7.2936111111111,
+"lon": 80.641388888889,
+"date": "1815-03-10T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Kandyan_Convention",
+"sitelinks": 8
+},
+{
+"id": "Q1404251",
+"label": "Battle of Occhiobello",
+"lat": 44.91522222,
+"lon": 11.57958889,
+"date": "1815-04-08T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Occhiobello",
+"sitelinks": 7
+},
+{
+"id": "Q1779409",
+"label": "Battle of Rocheserviere",
+"lat": 46.93972222,
+"lon": -1.50805556,
+"date": "1815-06-19T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Rocheserviere",
+"sitelinks": 7
+},
+{
+"id": "Q5010928",
+"label": "Slachter's Nek Rebellion",
+"lat": -33.0,
+"lon": 18.0,
+"date": "1815-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Slachter%27s_Nek_Rebellion",
+"sitelinks": 7
+},
+{
+"id": "Q3061949",
+"label": "Napoleon I's exile to St. Helena",
+"lat": -15.965,
+"lon": -5.715,
+"date": "1815-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Napoleon%27s_exile_to_Saint_Helena",
+"sitelinks": 7
+},
+{
+"id": "Q1404199",
+"label": "Battle of the Panaro",
+"lat": 44.622975,
+"lon": 10.99731389,
+"date": "1815-04-03T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_the_Panaro",
+"sitelinks": 7
+},
+{
+"id": "Q2888250",
+"label": "Battle of Carpi",
+"lat": 44.784361,
+"lon": 10.879572,
+"date": "1815-04-10T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Carpi_(1815)",
+"sitelinks": 7
+},
+{
+"id": "Q1634602",
+"label": "Battle of Scapezzano",
+"lat": 43.7204,
+"lon": 13.170006,
+"date": "1815-05-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Scapezzano",
+"sitelinks": 6
+},
+{
+"id": "Q643054",
+"label": "Battle of La Suffel",
+"lat": 48.6356,
+"lon": 7.74167,
+"date": "1815-06-28T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_La_Suffel",
+"sitelinks": 6
+},
+{
+"id": "Q679447",
+"label": "Jurassic separatism",
+"lat": 47.366666666667,
+"lon": 7.15,
+"date": "1815-03-20T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Jura_separatism",
+"sitelinks": 6
+},
+{
+"id": "Q2176745",
+"label": "Russian Rurik Expedition",
+"lat": 26.998055555556,
+"lon": 142.21805555556,
+"date": "1815-07-03T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Rurik_expedition",
+"sitelinks": 6
+},
+{
+"id": "Q2889812",
+"label": "Battle of Ronco",
+"lat": 44.203494444444,
+"lon": 12.086722222222,
+"date": "1815-04-21T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Ronco",
+"sitelinks": 6
+},
+{
+"id": "Q14833923",
+"label": "Takovo Meeting",
+"lat": 44.043434,
+"lon": 20.373278,
+"date": "1815-04-24T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Takovo_Meeting",
+"sitelinks": 6
+},
+{
+"id": "Q1647177",
+"label": "Battle of Casaglia",
+"lat": 44.901580555556,
+"lon": 11.540358333333,
+"date": "1815-04-12T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Casaglia",
+"sitelinks": 6
+},
+{
+"id": "Q4871288",
+"label": "Battle of Issy",
+"lat": 48.8239,
+"lon": 2.27,
+"date": "1815-07-03T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Issy",
+"sitelinks": 6
+},
+{
+"id": "Q2838431",
+"label": "Battle off Cape Gata",
+"lat": 36.72189,
+"lon": -2.19297,
+"date": "1815-06-17T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_off_Cape_Gata",
+"sitelinks": 6
+},
+{
+"id": "Q3485899",
+"label": "Siege of Gaeta",
+"lat": 41.2167,
+"lon": 13.5667,
+"date": "1815-05-28T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Siege_of_Gaeta_(1815)",
+"sitelinks": 5
+},
+{
+"id": "Q666434",
+"label": "Battle of San Germano",
+"lat": 41.5,
+"lon": 13.83333333,
+"date": "1815-05-15T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_San_Germano",
+"sitelinks": 5
+},
+{
+"id": "Q2888256",
+"label": "Battle of Castel di Sangro",
+"lat": 41.783525,
+"lon": 14.107263888889,
+"date": "1815-04-28T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Castel_di_Sangro",
+"sitelinks": 5
+},
+{
+"id": "Q2888284",
+"label": "Battle of Cesenatico",
+"lat": 44.199011111111,
+"lon": 12.401561111111,
+"date": "1815-04-23T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Cesenatico",
+"sitelinks": 5
+},
+{
+"id": "Q2889600",
+"label": "Battle of Pesaro",
+"lat": 43.911591666667,
+"lon": 12.909769444444,
+"date": "1815-04-28T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Pesaro",
+"sitelinks": 5
+},
+{
+"id": "Q12747919",
+"label": "Battle of Ljubić",
+"lat": 43.902778,
+"lon": 20.355556,
+"date": "1815-05-08T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Ljubi%C4%87",
+"sitelinks": 5
+},
+{
+"id": "Q2948563",
+"label": "Champ de Mai",
+"lat": 48.85613,
+"lon": 2.29803,
+"date": "1815-06-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Champ_de_Mai",
+"sitelinks": 5
+}
+]

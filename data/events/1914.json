@@ -1,0 +1,1532 @@
+[
+{
+"id": "Q361",
+"label": "World War I",
+"lat": 0.0,
+"lon": -160.0,
+"date": "1914-07-28T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/World_War_I",
+"sitelinks": 270
+},
+{
+"id": "Q152283",
+"label": "Central Powers",
+"lat": 52.516666666667,
+"lon": 13.383333333333,
+"date": "1914-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Central_Powers",
+"sitelinks": 81
+},
+{
+"id": "Q192050",
+"label": "assassination of Archduke Franz Ferdinand",
+"lat": 43.8576525,
+"lon": 18.42901,
+"date": "1914-06-28T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+"sitelinks": 66
+},
+{
+"id": "Q190712",
+"label": "First Battle of the Marne",
+"lat": 49.016666666667,
+"lon": 3.3833333333333,
+"date": "1914-09-08T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/First_Battle_of_the_Marne",
+"sitelinks": 59
+},
+{
+"id": "Q152989",
+"label": "Western Front",
+"lat": 47.0,
+"lon": 2.0,
+"date": "1914-08-03T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Western_Front_(World_War_I)",
+"sitelinks": 55
+},
+{
+"id": "Q163730",
+"label": "Christmas truce",
+"lat": 50.850833333333,
+"lon": 2.885,
+"date": "1914-12-25T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Christmas_truce",
+"sitelinks": 54
+},
+{
+"id": "Q852236",
+"label": "Sayfo",
+"lat": 29.166667,
+"lon": 47.6,
+"date": "1914-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Sayfo",
+"sitelinks": 53
+},
+{
+"id": "Q154573",
+"label": "WWI Eastern Front",
+"lat": 51.0,
+"lon": 10.0,
+"date": "1914-08-17T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Eastern_Front_(World_War_I)",
+"sitelinks": 52
+},
+{
+"id": "Q153858",
+"label": "Battle of Tannenberg",
+"lat": 53.75,
+"lon": 20.5,
+"date": "1914-08-23T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Tannenberg",
+"sitelinks": 51
+},
+{
+"id": "Q523154",
+"label": "Caucasus campaign",
+"lat": 39.7,
+"lon": 44.3,
+"date": "1914-10-24T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Caucasus_campaign",
+"sitelinks": 42
+},
+{
+"id": "Q917435",
+"label": "July Crisis",
+"lat": 48.690959,
+"lon": 9.14062,
+"date": "1914-07-23T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/July_Crisis",
+"sitelinks": 42
+},
+{
+"id": "Q671594",
+"label": "Battle of Liège",
+"lat": 50.473888888889,
+"lon": 5.5722222222222,
+"date": "1914-08-04T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Li%C3%A8ge",
+"sitelinks": 41
+},
+{
+"id": "Q160011",
+"label": "Battle of the Falkland Islands",
+"lat": -51.73,
+"lon": -59.22,
+"date": "1914-12-08T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_the_Falkland_Islands",
+"sitelinks": 39
+},
+{
+"id": "Q250652",
+"label": "Battle of Sarikamish",
+"lat": 40.3381,
+"lon": 42.573,
+"date": "1914-12-22T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Sarikamish",
+"sitelinks": 38
+},
+{
+"id": "Q853976",
+"label": "First Battle of Ypres",
+"lat": 50.851944444444,
+"lon": 2.8911111111111,
+"date": "1914-10-19T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/First_Battle_of_Ypres",
+"sitelinks": 37
+},
+{
+"id": "Q659246",
+"label": "Battle of Galicia",
+"lat": 49.85,
+"lon": 24.016667,
+"date": "1914-08-23T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Galicia",
+"sitelinks": 37
+},
+{
+"id": "Q1765465",
+"label": "Middle Eastern theater of World War I",
+"lat": 45.3,
+"lon": 63.9,
+"date": "1914-10-29T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Middle_Eastern_theatre_of_World_War_I",
+"sitelinks": 37
+},
+{
+"id": "Q789406",
+"label": "Balkans Theater",
+"lat": 43.95,
+"lon": 20.933333333333,
+"date": "1914-08-03T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Balkan_Front_(World_War_I)",
+"sitelinks": 37
+},
+{
+"id": "Q841559",
+"label": "Serbian campaign",
+"lat": 44.810833333333,
+"lon": 20.4625,
+"date": "1914-07-28T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Serbian_campaign",
+"sitelinks": 36
+},
+{
+"id": "Q660655",
+"label": "First Battle of the Masurian Lakes",
+"lat": 54.0,
+"lon": 22.0,
+"date": "1914-09-07T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/First_Battle_of_the_Masurian_Lakes",
+"sitelinks": 35
+},
+{
+"id": "Q18937",
+"label": "Mesopotamian campaign",
+"lat": 33.7,
+"lon": 43.5,
+"date": "1914-11-06T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Mesopotamian_campaign",
+"sitelinks": 34
+},
+{
+"id": "Q1162294",
+"label": "Expedition Endurance",
+"lat": -90.0,
+"lon": 0.0,
+"date": "1914-08-08T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Imperial_Trans-Antarctic_Expedition",
+"sitelinks": 34
+},
+{
+"id": "Q40144",
+"label": "Battle of Coronel",
+"lat": -36.983611111111,
+"lon": -73.813611111111,
+"date": "1914-11-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Coronel",
+"sitelinks": 34
+},
+{
+"id": "Q687572",
+"label": "Battle of the Frontiers",
+"lat": 49.0,
+"lon": 6.0,
+"date": "1914-08-07T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_the_Frontiers",
+"sitelinks": 31
+},
+{
+"id": "Q698828",
+"label": "Siege of Przemyśl",
+"lat": 49.78498,
+"lon": 22.76728,
+"date": "1914-11-09T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Siege_of_Przemy%C5%9Bl",
+"sitelinks": 30
+},
+{
+"id": "Q706563",
+"label": "Siege of Tsingtao",
+"lat": 36.06666667,
+"lon": 120.38333333,
+"date": "1914-08-27T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Siege_of_Tsingtao",
+"sitelinks": 30
+},
+{
+"id": "Q372822",
+"label": "Persian Campaign",
+"lat": 35.7,
+"lon": 51.4166669,
+"date": "1914-12-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Persian_campaign_(World_War_I)",
+"sitelinks": 29
+},
+{
+"id": "Q697748",
+"label": "Battle of Cer",
+"lat": 44.554444444444,
+"lon": 19.528055555556,
+"date": "1914-08-15T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Cer",
+"sitelinks": 29
+},
+{
+"id": "Q149560",
+"label": "Battle of Stallupönen",
+"lat": 54.630555555556,
+"lon": 22.573333333333,
+"date": "1914-08-17T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Stallup%C3%B6nen",
+"sitelinks": 29
+},
+{
+"id": "Q250747",
+"label": "Race to the Sea",
+"lat": 49.5,
+"lon": 2.83333,
+"date": "1914-09-13T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Race_to_the_Sea",
+"sitelinks": 28
+},
+{
+"id": "Q426099",
+"label": "Siege of Antwerp",
+"lat": 51.22,
+"lon": 4.41,
+"date": "1914-09-28T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Siege_of_Antwerp_(1914)",
+"sitelinks": 28
+},
+{
+"id": "Q682699",
+"label": "Battle of Kolubara",
+"lat": 44.382222222222,
+"lon": 20.262777777778,
+"date": "1914-11-16T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Kolubara",
+"sitelinks": 28
+},
+{
+"id": "Q145588",
+"label": "Battle of Gumbinnen",
+"lat": 54.6,
+"lon": 22.2,
+"date": "1914-08-20T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Gumbinnen",
+"sitelinks": 27
+},
+{
+"id": "Q704921",
+"label": "Battle of Tanga",
+"lat": -5.06666667,
+"lon": 39.1,
+"date": "1914-11-03T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Tanga",
+"sitelinks": 26
+},
+{
+"id": "Q659991",
+"label": "African theater of World War I",
+"lat": 12.0,
+"lon": 26.0,
+"date": "1914-08-03T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/African_theatre_of_World_War_I",
+"sitelinks": 26
+},
+{
+"id": "Q860150",
+"label": "Battle of Charleroi",
+"lat": 50.410861111111,
+"lon": 4.4442444444444,
+"date": "1914-08-21T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Charleroi",
+"sitelinks": 26
+},
+{
+"id": "Q1417205",
+"label": "Battle of Mons",
+"lat": 50.478892,
+"lon": 3.950111,
+"date": "1914-08-23T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Mons",
+"sitelinks": 25
+},
+{
+"id": "Q1018743",
+"label": "Ludlow Massacre",
+"lat": 37.339166666667,
+"lon": -104.58388888889,
+"date": "1914-04-20T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Ludlow_Massacre",
+"sitelinks": 25
+},
+{
+"id": "Q1047682",
+"label": "Asian and Pacific theater of World War I",
+"lat": 35.844722222222,
+"lon": 103.45194444444,
+"date": "1914-08-03T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Asian_and_Pacific_theatre_of_World_War_I",
+"sitelinks": 23
+},
+{
+"id": "Q704886",
+"label": "South-West Africa campaign",
+"lat": -28.02833333,
+"lon": 19.74083333,
+"date": "1914-09-15T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/South_West_Africa_campaign",
+"sitelinks": 22
+},
+{
+"id": "Q767368",
+"label": "Maritz Rebellion",
+"lat": -25.7166666667,
+"lon": 28.2333333333,
+"date": "1914-09-15T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Maritz_rebellion",
+"sitelinks": 22
+},
+{
+"id": "Q1653331",
+"label": "Battle of the Yser",
+"lat": 51.1528,
+"lon": 2.72306,
+"date": "1914-10-16T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_the_Yser",
+"sitelinks": 22
+},
+{
+"id": "Q221703",
+"label": "Battle of the Ardennes",
+"lat": 50.25,
+"lon": 5.6666666666667,
+"date": "1914-08-21T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_the_Ardennes",
+"sitelinks": 22
+},
+{
+"id": "Q2316150",
+"label": "U-boat campaign",
+"lat": 55.0,
+"lon": 3.0,
+"date": "1914-07-28T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/U-boat_campaign",
+"sitelinks": 22
+},
+{
+"id": "Q153214",
+"label": "German occupation of Luxembourg during World War I",
+"lat": 49.77,
+"lon": 6.13,
+"date": "1914-08-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/German_occupation_of_Luxembourg_during_World_War_I",
+"sitelinks": 22
+},
+{
+"id": "Q677660",
+"label": "Battle of Heligoland Bight",
+"lat": 54.1825,
+"lon": 7.8852777777778,
+"date": "1914-08-28T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Heligoland_Bight_(1914)",
+"sitelinks": 22
+},
+{
+"id": "Q989093",
+"label": "First Battle of Champagne",
+"lat": 49.0,
+"lon": 4.5,
+"date": "1914-12-20T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/First_Battle_of_Champagne",
+"sitelinks": 21
+},
+{
+"id": "Q696300",
+"label": "Battle of Łódź",
+"lat": 51.776944444444,
+"lon": 19.454722222222,
+"date": "1914-11-11T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_%C5%81%C3%B3d%C5%BA_(1914)",
+"sitelinks": 21
+},
+{
+"id": "Q2337526",
+"label": "First Battle of the Aisne",
+"lat": 49.433333333333,
+"lon": 3.6666666666667,
+"date": "1914-09-13T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/First_Battle_of_the_Aisne",
+"sitelinks": 21
+},
+{
+"id": "Q705571",
+"label": "East African Campaign",
+"lat": -6.307,
+"lon": 34.854,
+"date": "1914-08-03T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/East_African_campaign_(World_War_I)",
+"sitelinks": 21
+},
+{
+"id": "Q548252",
+"label": "Battle of Lorraine",
+"lat": 48.8,
+"lon": 6.7166666666667,
+"date": "1914-08-14T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Lorraine",
+"sitelinks": 20
+},
+{
+"id": "Q762715",
+"label": "1914 conclave",
+"lat": 41.905833333333,
+"lon": 12.455833333333,
+"date": "1914-08-31T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1914_conclave",
+"sitelinks": 20
+},
+{
+"id": "Q792340",
+"label": "German invasion of Belgium (1914)",
+"lat": 50.8333333333,
+"lon": 4.33333333333,
+"date": "1914-08-04T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/German_invasion_of_Belgium_(1914)",
+"sitelinks": 20
+},
+{
+"id": "Q15285397",
+"label": "anti-Serb riots in Sarajevo",
+"lat": 43.856388888889,
+"lon": 18.413055555556,
+"date": "1914-06-29T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Anti-Serb_riots_in_Sarajevo",
+"sitelinks": 20
+},
+{
+"id": "Q541958",
+"label": "Battle of Mulhouse",
+"lat": 47.749444444444,
+"lon": 7.34,
+"date": "1914-08-07T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Mulhouse",
+"sitelinks": 19
+},
+{
+"id": "Q689972",
+"label": "Battle of Kraśnik",
+"lat": 50.9333,
+"lon": 22.2167,
+"date": "1914-08-23T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Kra%C5%9Bnik",
+"sitelinks": 19
+},
+{
+"id": "Q2906848",
+"label": "Blockade of Germany",
+"lat": 0.0,
+"lon": -30.0,
+"date": "1914-08-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Blockade_of_Germany_(1914%E2%80%931919)",
+"sitelinks": 19
+},
+{
+"id": "Q1539453",
+"label": "Battle of St. Quentin",
+"lat": 49.90083333,
+"lon": 3.62833333,
+"date": "1914-08-29T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_St._Quentin_(1914)",
+"sitelinks": 19
+},
+{
+"id": "Q2053006",
+"label": "pursuit of Goeben and Breslau",
+"lat": 43.0,
+"lon": 15.0,
+"date": "1914-08-04T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Pursuit_of_Goeben_and_Breslau",
+"sitelinks": 19
+},
+{
+"id": "Q28205",
+"label": "Battle of the Vistula River",
+"lat": 52.23,
+"lon": 21.011111111111,
+"date": "1914-09-29T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_the_Vistula_River",
+"sitelinks": 19
+},
+{
+"id": "Q1316711",
+"label": "Battle of Veracruz",
+"lat": 19.19,
+"lon": -96.153055555556,
+"date": "1914-04-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Veracruz_(1914)",
+"sitelinks": 19
+},
+{
+"id": "Q302625",
+"label": "Russian invasion of East Prussia",
+"lat": 54.71,
+"lon": 20.51,
+"date": "1914-08-17T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Russian_invasion_of_East_Prussia_(1914)",
+"sitelinks": 19
+},
+{
+"id": "Q695497",
+"label": "naval warfare of World War I",
+"lat": 90.0,
+"lon": 0.0,
+"date": "1914-07-28T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Naval_warfare_in_World_War_I",
+"sitelinks": 19
+},
+{
+"id": "Q1497933",
+"label": "Battle of Haelen",
+"lat": 50.949166666667,
+"lon": 5.1105555555556,
+"date": "1914-08-12T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Halen",
+"sitelinks": 19
+},
+{
+"id": "Q2657479",
+"label": "Raid on Scarborough, Hartlepool and Whitby",
+"lat": 54.683333333333,
+"lon": -1.2166666666667,
+"date": "1914-12-16T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Raid_on_Scarborough,_Hartlepool_and_Whitby",
+"sitelinks": 19
+},
+{
+"id": "Q261982",
+"label": "Ottoman-German Alliance",
+"lat": 41.0125,
+"lon": 28.98,
+"date": "1914-08-02T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/German%E2%80%93Ottoman_alliance",
+"sitelinks": 18
+},
+{
+"id": "Q2003949",
+"label": "Battle of Le Cateau",
+"lat": 50.1042,
+"lon": 3.54444,
+"date": "1914-08-26T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Le_Cateau",
+"sitelinks": 18
+},
+{
+"id": "Q692089",
+"label": "Battle of Drina",
+"lat": 44.3296,
+"lon": 19.29252,
+"date": "1914-09-06T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_the_Drina",
+"sitelinks": 17
+},
+{
+"id": "Q989075",
+"label": "Battle of Arras",
+"lat": 50.2897,
+"lon": 2.78083,
+"date": "1914-10-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Arras_(1914)",
+"sitelinks": 17
+},
+{
+"id": "Q512700",
+"label": "Togoland campaign",
+"lat": 6.13194,
+"lon": 1.22278,
+"date": "1914-08-09T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Togoland_campaign",
+"sitelinks": 17
+},
+{
+"id": "Q2707293",
+"label": "Great Retreat",
+"lat": 50.113611111111,
+"lon": 3.8016666666667,
+"date": "1914-08-24T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Great_Retreat",
+"sitelinks": 17
+},
+{
+"id": "Q5042244",
+"label": "Kamerun campaign",
+"lat": 4.0369,
+"lon": 9.6858,
+"date": "1914-08-06T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Kamerun_campaign",
+"sitelinks": 17
+},
+{
+"id": "Q1675098",
+"label": "1914–15 Italian Football Championship",
+"lat": 43.0,
+"lon": 12.0,
+"date": "1914-10-04T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1914%E2%80%9315_Prima_Categoria",
+"sitelinks": 17
+},
+{
+"id": "Q2661859",
+"label": "Battle of Penang",
+"lat": 5.43333333,
+"lon": 100.33333333,
+"date": "1914-10-28T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Penang",
+"sitelinks": 17
+},
+{
+"id": "Q2080106",
+"label": "history of the United Kingdom during World War I",
+"lat": 51.50722222222,
+"lon": -0.1275,
+"date": "1914-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/History_of_the_United_Kingdom_during_the_First_World_War",
+"sitelinks": 16
+},
+{
+"id": "Q4809533",
+"label": "Atlantic U-boat campaign of World War I",
+"lat": 0.0,
+"lon": -30.0,
+"date": "1914-08-08T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Atlantic_U-boat_campaign_of_World_War_I",
+"sitelinks": 16
+},
+{
+"id": "Q1327145",
+"label": "Battle of Basra",
+"lat": 30.4167,
+"lon": 48.0167,
+"date": "1914-11-11T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Basra_(1914)",
+"sitelinks": 15
+},
+{
+"id": "Q248712",
+"label": "Battle of Komarów",
+"lat": 50.45,
+"lon": 23.416666666667,
+"date": "1914-08-26T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Komar%C3%B3w_(1914)",
+"sitelinks": 15
+},
+{
+"id": "Q2410539",
+"label": "European Theater of World War I",
+"lat": 48.690959,
+"lon": 9.14062,
+"date": "1914-08-03T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/European_theatre_of_World_War_I",
+"sitelinks": 15
+},
+{
+"id": "Q2237589",
+"label": "Battle of Limanowa",
+"lat": 49.83,
+"lon": 24.01416666667,
+"date": "1914-12-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Limanowa",
+"sitelinks": 15
+},
+{
+"id": "Q2081983",
+"label": "Occupation of German Samoa",
+"lat": -13.8,
+"lon": -172.1,
+"date": "1914-08-30T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Occupation_of_German_Samoa",
+"sitelinks": 14
+},
+{
+"id": "Q2466604",
+"label": "1914 UCI Track Cycling World Championships",
+"lat": 55.7647,
+"lon": 12.5831,
+"date": "1914-08-02T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1914_UCI_Track_Cycling_World_Championships",
+"sitelinks": 14
+},
+{
+"id": "Q2636209",
+"label": "Action of 22 September 1914",
+"lat": 53.0,
+"lon": 3.75,
+"date": "1914-09-22T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Action_of_22_September_1914",
+"sitelinks": 14
+},
+{
+"id": "Q2981856",
+"label": "Battle of Cocos",
+"lat": -11.83333333,
+"lon": 96.81666667,
+"date": "1914-11-09T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Cocos",
+"sitelinks": 14
+},
+{
+"id": "Q706224",
+"label": "Ice Hockey European Championship 1914",
+"lat": 52.516666666667,
+"lon": 13.383333333333,
+"date": "1914-02-25T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1914_Ice_Hockey_European_Championship",
+"sitelinks": 13
+},
+{
+"id": "Q815179",
+"label": "Siege of Maubeuge",
+"lat": 50.2775,
+"lon": 3.97333,
+"date": "1914-08-24T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Siege_of_Maubeuge",
+"sitelinks": 13
+},
+{
+"id": "Q689490",
+"label": "Battle of Sandfontein",
+"lat": -23.0,
+"lon": 17.0,
+"date": "1914-09-26T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Sandfontein",
+"sitelinks": 13
+},
+{
+"id": "Q166210",
+"label": "Tampico Affair",
+"lat": 22.2372,
+"lon": -97.87,
+"date": "1914-04-09T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Tampico_Affair",
+"sitelinks": 13
+},
+{
+"id": "Q2634924",
+"label": "raid on Yarmouth",
+"lat": 52.57,
+"lon": 1.74,
+"date": "1914-11-03T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Raid_on_Yarmouth",
+"sitelinks": 13
+},
+{
+"id": "Q389932",
+"label": "Battle of Messines",
+"lat": 50.7644,
+"lon": 2.8981,
+"date": "1914-10-12T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Messines_(1914)",
+"sitelinks": 12
+},
+{
+"id": "Q786656",
+"label": "Battle of Albert",
+"lat": 50.01,
+"lon": 2.69,
+"date": "1914-09-25T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Albert_(1914)",
+"sitelinks": 12
+},
+{
+"id": "Q2890893",
+"label": "Battle of Rufiji Delta",
+"lat": -7.86833333,
+"lon": 39.24,
+"date": "1914-10-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_the_Rufiji_Delta",
+"sitelinks": 12
+},
+{
+"id": "Q523742",
+"label": "Bombardment of Papeete",
+"lat": -17.539722222222,
+"lon": -149.56888888889,
+"date": "1914-09-22T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Bombardment_of_Papeete",
+"sitelinks": 12
+},
+{
+"id": "Q2301900",
+"label": "solar eclipse of August 21, 1914",
+"lat": 54.46333333,
+"lon": 27.07166667,
+"date": "1914-08-21T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Solar_eclipse_of_August_21,_1914",
+"sitelinks": 12
+},
+{
+"id": "Q1286106",
+"label": "Fao Landing",
+"lat": 29.928,
+"lon": 48.4661,
+"date": "1914-11-06T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Fao_Landing",
+"sitelinks": 12
+},
+{
+"id": "Q25040984",
+"label": "Black Sea Raid",
+"lat": 43.41,
+"lon": 34.26,
+"date": "1914-10-29T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Black_Sea_raid",
+"sitelinks": 12
+},
+{
+"id": "Q1634857",
+"label": "Battle of Ardahan",
+"lat": 41.05,
+"lon": 42.7,
+"date": "1914-12-25T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Ardahan",
+"sitelinks": 11
+},
+{
+"id": "Q2221800",
+"label": "First Battle of Artois",
+"lat": 50.5,
+"lon": 2.5,
+"date": "1914-12-17T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/First_Battle_of_Artois",
+"sitelinks": 11
+},
+{
+"id": "Q1127035",
+"label": "Battle of La Bassée",
+"lat": 50.5342,
+"lon": 2.80806,
+"date": "1914-10-10T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_La_Bass%C3%A9e",
+"sitelinks": 11
+},
+{
+"id": "Q1302680",
+"label": "Battle of Qurna",
+"lat": 31.0167,
+"lon": 47.4333,
+"date": "1914-12-03T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Qurna",
+"sitelinks": 11
+},
+{
+"id": "Q1936524",
+"label": "Bergmann Offensive",
+"lat": 41.716667,
+"lon": 44.8,
+"date": "1914-11-02T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Bergmann_Offensive",
+"sitelinks": 11
+},
+{
+"id": "Q10751243",
+"label": "Siege of Namur",
+"lat": 50.466666666667,
+"lon": 4.8666666666667,
+"date": "1914-08-20T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Siege_of_Namur_(1914)",
+"sitelinks": 11
+},
+{
+"id": "Q695105",
+"label": "Battle of Rawa",
+"lat": 50.25,
+"lon": 23.616666666667,
+"date": "1914-09-02T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Rawa",
+"sitelinks": 11
+},
+{
+"id": "Q2887888",
+"label": "Battle of Armentières",
+"lat": 50.687222222222,
+"lon": 2.8802777777778,
+"date": "1914-10-13T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Armenti%C3%A8res",
+"sitelinks": 11
+},
+{
+"id": "Q667519",
+"label": "Battle of Gnila Lipa",
+"lat": 49.1206,
+"lon": 24.7546,
+"date": "1914-08-26T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Gnila_Lipa",
+"sitelinks": 11
+},
+{
+"id": "Q2119696",
+"label": "1914 Wimbledon Championships",
+"lat": 51.434494444444,
+"lon": -0.21444722222222,
+"date": "1914-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1914_Wimbledon_Championships",
+"sitelinks": 11
+},
+{
+"id": "Q2504699",
+"label": "1914 Uruguayan Primera División",
+"lat": -33.0,
+"lon": -56.0,
+"date": "1914-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1914_Campeonato_Uruguayo_Primera_Divisi%C3%B3n",
+"sitelinks": 11
+},
+{
+"id": "Q3313588",
+"label": "Protocol of Corfu",
+"lat": 39.6,
+"lon": 19.87,
+"date": "1914-05-17T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Protocol_of_Corfu",
+"sitelinks": 11
+},
+{
+"id": "Q163270",
+"label": "Second Thirty Years' War",
+"lat": 50.0,
+"lon": 80.0,
+"date": "1914-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Second_Thirty_Years%27_War",
+"sitelinks": 10
+},
+{
+"id": "Q820068",
+"label": "1914 Five Nations Championship",
+"lat": 52.35,
+"lon": -3.6333333333333,
+"date": "1914-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1914_Five_Nations_Championship",
+"sitelinks": 10
+},
+{
+"id": "Q1892489",
+"label": "Battle of Grand Couronné",
+"lat": 48.7425,
+"lon": 6.3477777777778,
+"date": "1914-09-04T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Grand_Couronn%C3%A9",
+"sitelinks": 10
+},
+{
+"id": "Q665694",
+"label": "1914 World Figure Skating Championships",
+"lat": 46.497222222222,
+"lon": 9.8377777777778,
+"date": "1914-01-24T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1914_World_Figure_Skating_Championships",
+"sitelinks": 10
+},
+{
+"id": "Q3884054",
+"label": "Adriatic Campaign of World War I",
+"lat": 42.775833,
+"lon": 15.426111,
+"date": "1914-08-11T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Adriatic_Campaign_of_World_War_I",
+"sitelinks": 10
+},
+{
+"id": "Q899191",
+"label": "naval warfare in the Mediterranean during World War I",
+"lat": 38.0,
+"lon": 18.0,
+"date": "1914-08-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Naval_warfare_in_the_Mediterranean_during_World_War_I",
+"sitelinks": 10
+},
+{
+"id": "Q701677",
+"label": "Carpathian Front",
+"lat": 49.83,
+"lon": 24.01416666667,
+"date": "1914-12-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Carpathian_Campaign",
+"sitelinks": 10
+},
+{
+"id": "Q1039500",
+"label": "Red Week",
+"lat": 42.5,
+"lon": 12.5,
+"date": "1914-06-07T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Red_Week_(Italy)",
+"sitelinks": 10
+},
+{
+"id": "Q2563169",
+"label": "St. Petersburg 1914 chess tournament",
+"lat": 59.95,
+"lon": 30.316666666667,
+"date": "1914-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/St._Petersburg_1914_chess_tournament",
+"sitelinks": 10
+},
+{
+"id": "Q3533274",
+"label": "Bombardment of Madras",
+"lat": 13.0825,
+"lon": 80.275,
+"date": "1914-09-22T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Bombardment_of_Madras",
+"sitelinks": 10
+},
+{
+"id": "Q4090326",
+"label": "Battle of Zanzibar",
+"lat": -6.14833333,
+"lon": 39.19333333,
+"date": "1914-09-20T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Zanzibar",
+"sitelinks": 10
+},
+{
+"id": "Q267139",
+"label": "1914 Indianapolis 500",
+"lat": 39.794853,
+"lon": -86.234822,
+"date": "1914-05-30T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1914_Indianapolis_500",
+"sitelinks": 10
+},
+{
+"id": "Q2477486",
+"label": "Battle off Texel",
+"lat": 53.28916667,
+"lon": 3.47416667,
+"date": "1914-10-17T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_off_Texel",
+"sitelinks": 10
+},
+{
+"id": "Q4871437",
+"label": "Battle of Kilimanjaro",
+"lat": -3.0758333333333,
+"lon": 37.353333333333,
+"date": "1914-11-03T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Kilimanjaro",
+"sitelinks": 10
+},
+{
+"id": "Q16824920",
+"label": "Bulgarian–Ottoman alliance",
+"lat": 42.697886,
+"lon": 23.321726,
+"date": "1914-08-19T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Ottoman%E2%80%93Bulgarian_alliance",
+"sitelinks": 10
+},
+{
+"id": "Q8064768",
+"label": "Zaian War",
+"lat": 32.0,
+"lon": -6.0,
+"date": "1914-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Zaian_War",
+"sitelinks": 9
+},
+{
+"id": "Q2450584",
+"label": "Battle of Flirey",
+"lat": 48.875555555556,
+"lon": 5.8475,
+"date": "1914-09-19T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Flirey",
+"sitelinks": 9
+},
+{
+"id": "Q1778176",
+"label": "Battle of Antivari",
+"lat": 42.1,
+"lon": 19.05,
+"date": "1914-08-16T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Antivari",
+"sitelinks": 9
+},
+{
+"id": "Q4741179",
+"label": "Battle of Bita Paka",
+"lat": -4.4069444444444,
+"lon": 152.29916666667,
+"date": "1914-09-11T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Bita_Paka",
+"sitelinks": 9
+},
+{
+"id": "Q5433986",
+"label": "Fanning Raid",
+"lat": 3.86,
+"lon": -159.36444444444,
+"date": "1914-09-07T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Fanning_Raid",
+"sitelinks": 9
+},
+{
+"id": "Q15076387",
+"label": "Skirmish at Joncherey",
+"lat": 47.528888888889,
+"lon": 7.0013888888889,
+"date": "1914-08-02T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Skirmish_at_Joncherey",
+"sitelinks": 9
+},
+{
+"id": "Q62090944",
+"label": "Battle of Dinant",
+"lat": 50.256388888889,
+"lon": 4.9136111111111,
+"date": "1914-08-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Dinant",
+"sitelinks": 9
+},
+{
+"id": "Q3373987",
+"label": "Cuxhaven Raid",
+"lat": 53.861111111111,
+"lon": 8.6944444444444,
+"date": "1914-12-25T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Raid_on_Cuxhaven",
+"sitelinks": 9
+},
+{
+"id": "Q1848264",
+"label": "Battle of Zacatecas",
+"lat": 22.771666666667,
+"lon": -102.57527777778,
+"date": "1914-06-23T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Zacatecas_(1914)",
+"sitelinks": 9
+},
+{
+"id": "Q258074",
+"label": "1914 FA Cup Final",
+"lat": 51.419167,
+"lon": -0.069167,
+"date": "1914-04-25T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1914_FA_Cup_final",
+"sitelinks": 9
+},
+{
+"id": "Q2887939",
+"label": "Battle of el-Hri",
+"lat": 32.8575,
+"lon": -5.6225,
+"date": "1914-11-13T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_El_Herri",
+"sitelinks": 9
+},
+{
+"id": "Q689381",
+"label": "1914 European Figure Skating Championships",
+"lat": 48.208333333333,
+"lon": 16.3725,
+"date": "1914-02-08T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1914_European_Figure_Skating_Championships",
+"sitelinks": 9
+},
+{
+"id": "Q12749179",
+"label": "Bombardment of Belgrade",
+"lat": 44.817777777778,
+"lon": 20.456944444444,
+"date": "1914-07-28T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Bombardment_of_Belgrade_(1914)",
+"sitelinks": 8
+},
+{
+"id": "Q19840411",
+"label": "Massacre of Phocaea",
+"lat": 38.666666666667,
+"lon": 26.766666666667,
+"date": "1914-06-12T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Massacre_of_Phocaea",
+"sitelinks": 8
+},
+{
+"id": "Q3689657",
+"label": "Convention of Aguascalientes",
+"lat": 21.880388888889,
+"lon": -102.29705555556,
+"date": "1914-10-10T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Convention_of_Aguascalientes",
+"sitelinks": 8
+},
+{
+"id": "Q17510672",
+"label": "First Battle of Picardy",
+"lat": 49.5,
+"lon": 2.8333333333333,
+"date": "1914-09-26T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/First_Battle_of_Picardy",
+"sitelinks": 8
+},
+{
+"id": "Q426975",
+"label": "Treaty of Serbian–Albanian Alliance",
+"lat": 43.319166666667,
+"lon": 21.896111111111,
+"date": "1914-09-17T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Treaty_of_Ni%C5%A1_(1914)",
+"sitelinks": 8
+},
+{
+"id": "Q2984839",
+"label": "Battle of Naulila",
+"lat": -17.2013,
+"lon": 14.6802,
+"date": "1914-12-18T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Naulila",
+"sitelinks": 8
+},
+{
+"id": "Q2180511",
+"label": "1914 World Allround Speed Skating Championships",
+"lat": 59.92701944,
+"lon": 10.709575,
+"date": "1914-02-14T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1914_World_Allround_Speed_Skating_Championships",
+"sitelinks": 7
+},
+{
+"id": "Q4872224",
+"label": "Battle of Río de Oro",
+"lat": 23.0,
+"lon": -13.0,
+"date": "1914-08-22T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Sinking_of_SS_Kaiser_Wilhelm_der_Grosse",
+"sitelinks": 7
+},
+{
+"id": "Q4745032",
+"label": "Siege of Toma",
+"lat": -4.38333333,
+"lon": 152.16666667,
+"date": "1914-09-14T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Siege_of_Toma",
+"sitelinks": 7
+},
+{
+"id": "Q698764",
+"label": "FIL European Luge Championships 1914",
+"lat": 50.766666666667,
+"lon": 15.05,
+"date": "1914-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/FIL_European_Luge_Championships_1914",
+"sitelinks": 7
+},
+{
+"id": "Q4793254",
+"label": "Armenian congress at Erzurum",
+"lat": 39.909722222222,
+"lon": 41.275555555556,
+"date": "1914-07-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1914_Dashnak_Congress_at_Erzurum",
+"sitelinks": 7
+},
+{
+"id": "Q7556312",
+"label": "solar eclipse of February 25, 1914",
+"lat": -62.1,
+"lon": -113.3,
+"date": "1914-02-25T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Solar_eclipse_of_February_25,_1914",
+"sitelinks": 7
+},
+{
+"id": "Q1796473",
+"label": "Courtyard Speech",
+"lat": 59.326666666667,
+"lon": 18.071666666667,
+"date": "1914-02-06T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Courtyard_Speech",
+"sitelinks": 7
+},
+{
+"id": "Q2081422",
+"label": "German campaign in Angola",
+"lat": -8.83833333333,
+"lon": 13.2344444444,
+"date": "1914-10-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/German_campaign_in_Angola",
+"sitelinks": 6
+},
+{
+"id": "Q118905636",
+"label": "Serbian campaign",
+"lat": 44.810833333333,
+"lon": 20.4625,
+"date": "1914-07-28T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Serbian_campaign_(1914)",
+"sitelinks": 6
+},
+{
+"id": "Q85775124",
+"label": "Kurdish rebellions during World War I",
+"lat": 37.910833333333,
+"lon": 40.236666666667,
+"date": "1914-08-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Kurdish_rebellions_during_World_War_I",
+"sitelinks": 6
+},
+{
+"id": "Q1669385",
+"label": "Massacre of Dinant",
+"lat": 50.25,
+"lon": 4.9,
+"date": "1914-08-21T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Sack_of_Dinant",
+"sitelinks": 6
+},
+{
+"id": "Q9173119",
+"label": "Battle of Kraków (1914)",
+"lat": 50.061389,
+"lon": 19.938333,
+"date": "1914-10-31T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_Krak%C3%B3w_(1914)",
+"sitelinks": 6
+},
+{
+"id": "Q196742",
+"label": "Burning of Louvain",
+"lat": 50.8775,
+"lon": 4.704444,
+"date": "1914-08-25T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Sack_of_Louvain",
+"sitelinks": 6
+},
+{
+"id": "Q7023695",
+"label": "Niagara Falls peace conference",
+"lat": 43.116666666667,
+"lon": -79.066666666667,
+"date": "1914-05-20T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Niagara_Falls_peace_conference",
+"sitelinks": 6
+},
+{
+"id": "Q250383",
+"label": "Action at Néry",
+"lat": 49.281388888889,
+"lon": 2.7783333333333,
+"date": "1914-09-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Affair_of_N%C3%A9ry",
+"sitelinks": 6
+},
+{
+"id": "Q2866969",
+"label": "Assassination of Jean Jaurès",
+"lat": 48.8692,
+"lon": 2.34328,
+"date": "1914-07-31T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Assassination_of_Jean_Jaur%C3%A8s",
+"sitelinks": 6
+},
+{
+"id": "Q30964096",
+"label": "Lwów pogrom (1914)",
+"lat": 49.841952,
+"lon": 24.0315921,
+"date": "1914-09-27T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Lw%C3%B3w_pogrom_(1914)",
+"sitelinks": 6
+},
+{
+"id": "Q4872595",
+"label": "Battle of Trindade",
+"lat": -20.48333333,
+"lon": -29.3,
+"date": "1914-09-14T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Sinking_of_SMS_Cap_Trafalgar",
+"sitelinks": 6
+},
+{
+"id": "Q2890623",
+"label": "Battle of the Trouée de Charmes",
+"lat": 48.375,
+"lon": 6.2977777777778,
+"date": "1914-08-26T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_the_Trou%C3%A9e_de_Charmes",
+"sitelinks": 6
+},
+{
+"id": "Q2053030",
+"label": "Battle of Givenchy",
+"lat": 50.583888888889,
+"lon": 2.7802777777778,
+"date": "1914-12-22T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Winter_operations_1914%E2%80%931915",
+"sitelinks": 6
+},
+{
+"id": "Q8068632",
+"label": "Zeitun Resistance",
+"lat": 37.8763689,
+"lon": 36.8325712,
+"date": "1914-12-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Zeitun_Resistance_(1914_and_1915)",
+"sitelinks": 6
+},
+{
+"id": "Q4873057",
+"label": "Battle of Łowczówek",
+"lat": 49.9167,
+"lon": 20.9833,
+"date": "1914-12-22T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Battle_of_%C5%81owcz%C3%B3wek",
+"sitelinks": 5
+},
+{
+"id": "Q4825066",
+"label": "Australian occupation of German New Guinea",
+"lat": -4.2,
+"lon": 152.17,
+"date": "1914-09-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Australian_occupation_of_German_New_Guinea",
+"sitelinks": 5
+},
+{
+"id": "Q16618681",
+"label": "1914 U.S. National Championships – women's singles",
+"lat": 40.064444444444,
+"lon": -75.208611111111,
+"date": "1914-06-08T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1914_U.S._National_Championships_%E2%80%93_Women%27s_singles",
+"sitelinks": 5
+},
+{
+"id": "Q1748412",
+"label": "Harrods Buenos Aires",
+"lat": -34.59833333,
+"lon": -58.37444444,
+"date": "1914-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Harrods_Buenos_Aires",
+"sitelinks": 5
+},
+{
+"id": "Q5494767",
+"label": "Second Battle of Torreón",
+"lat": 25.533333,
+"lon": -103.433333,
+"date": "1914-03-21T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Second_Battle_of_Torre%C3%B3n",
+"sitelinks": 5
+},
+{
+"id": "Q7240625",
+"label": "Preparatoria Jalisco",
+"lat": 20.679833333333,
+"lon": -103.35052777778,
+"date": "1914-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Preparatoria_Jalisco",
+"sitelinks": 5
+},
+{
+"id": "Q779602",
+"label": "Werkbund Exhibition of Cologne",
+"lat": 50.942222222222,
+"lon": 6.9577777777778,
+"date": "1914-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/Werkbund_Exhibition_(1914)",
+"sitelinks": 5
+},
+{
+"id": "Q2953463",
+"label": "1914 Paraguayan Primera División season",
+"lat": -23.5,
+"lon": -58.0,
+"date": "1914-01-01T00:00:00Z",
+"article": "https://en.wikipedia.org/wiki/1914_Paraguayan_Primera_Divisi%C3%B3n_season",
+"sitelinks": 5
+}
+]

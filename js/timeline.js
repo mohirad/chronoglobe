@@ -1,0 +1,88 @@
+// Pure year/snapshot helpers. No DOM, no Cesium -- unit-tested in tests/.
+//
+// Years are historical numbering: -44 means 44 BC, there is no year 0.
+// This matches historical-basemaps (world_bc1 = 1 BC = -1).
+
+export function formatYear(year) {
+  return year < 0 ? `${-year} BC` : `AD ${year}`;
+}
+
+// Border snapshots only exist for some years. Show the latest snapshot at or
+// before the requested year; before the first one, show the first.
+export function snapshotFor(year, snapshots) {
+  let best = snapshots[0];
+  for (const s of snapshots) {
+    if (s.year <= year) best = s;
+    else break;
+  }
+  return best;
+}
+
+export function neighbourSnapshot(year, snapshots, direction) {
+  if (direction > 0) return snapshots.find((s) => s.year > year) ?? null;
+  for (let i = snapshots.length - 1; i >= 0; i--) {
+    if (snapshots[i].year < year) return snapshots[i];
+  }
+  return null;
+}
+
+export function sortSnapshots(indexYears) {
+  return [...indexYears].sort((a, b) => a.year - b.year);
+}
+
+// Step the year slider, skipping the non-existent year 0.
+export function stepYear(year, delta) {
+  let next = year + delta;
+  if (year < 0 && next >= 0) next += 1; // 1 BC -> AD 1 is one step
+  if (year > 0 && next <= 0) next -= 1;
+  return next;
+}
+
+// Wikidata's query service stores dates in astronomical numbering
+// (year 0000 = 1 BC), so BC years shift by one.
+export function wikidataYearStart(year) {
+  const astro = year < 0 ? year + 1 : year;
+  const sign = astro < 0 ? '-' : '';
+  return `${sign}${String(Math.abs(astro)).padStart(4, '0')}-01-01T00:00:00Z`;
+}
+
+export function eventsQuery(template, year, minSitelinks = 5) {
+  return template
+    .replaceAll('{{START}}', wikidataYearStart(year))
+    .replaceAll('{{END}}', wikidataYearStart(stepYear(year, 1)))
+    .replaceAll('{{MIN_SITELINKS}}', String(minSitelinks));
+}
+
+// SPARQL returns one row per (event, coordinate, date) combination.
+export function dedupeEvents(bindings) {
+  const seen = new Map();
+  for (const b of bindings) {
+    const id = b.e.value.split('/').pop();
+    if (seen.has(id)) continue;
+    seen.set(id, {
+      id,
+      label: b.eLabel?.value ?? id,
+      lat: Number(b.lat.value),
+      lon: Number(b.lon.value),
+      date: b.date.value,
+      article: b.article?.value ?? null,
+      sitelinks: Number(b.links?.value ?? 0),
+    });
+  }
+  return [...seen.values()];
+}
+
+const HISTORICAL = /\b(empire|kingdom|dynasty|people|peoples|tribe|tribes|tribal|ethnic|indigenous|sultanate|caliphate|khanate|culture|tradition|civili[sz]ation|confederacy|confederation|republic|duchy|principality|polity|realm|chiefdom|emirate|shogunate|historical|ancient|medieval|former|precolonial)\b/i;
+const MODERN = /\b(city|town|village|county|township|municipality|census|borough|province|prefecture|autonomous community|school|university|park|footballer|album|film|song|band|novel|ship|surname|given name|disambiguation|same term)\b/i;
+
+// Score a Wikipedia short description for "is this the historical polity?"
+export function historicalScore(description = '') {
+  return (HISTORICAL.test(description) ? 2 : 0) - (MODERN.test(description) ? 2 : 0);
+}
+
+// Stable colour per ruling power, so an empire keeps its colour across years.
+export function hueFor(key) {
+  let h = 0;
+  for (const ch of key) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+  return h % 360;
+}
