@@ -1,6 +1,6 @@
 /* global Cesium */
 import {
-  formatYear, snapshotFor, neighbourSnapshot, sortSnapshots, stepYear, hueFor, sliderFraction, parseYear, featureLabel,
+  formatYear, snapshotFor, neighbourSnapshot, sortSnapshots, stepYear, hueFor, sliderFraction, parseYear, featureLabel, densifyRing, assignColors, ringAreaKm2,
 } from './timeline.js';
 import {
   loadSnapshotIndex, loadSnapshotGeoJson, loadEvents, articleTitle, wikiForTitle, wikiForName, searchEntities, entityPlace,
@@ -36,7 +36,11 @@ const blueMarble = new Cesium.UrlTemplateImageryProvider({
   maximumLevel: 8,
   credit: 'NASA Blue Marble (GIBS)',
 });
-viewer.imageryLayers.addImageryProvider(blueMarble);
+const blueMarbleLayer = viewer.imageryLayers.addImageryProvider(blueMarble);
+// Muted base: the political colours on top read clearly instead of being
+// tinted green or brown by vegetation and desert.
+blueMarbleLayer.saturation = 0.45;
+blueMarbleLayer.brightness = 0.9;
 // The NASA tiles stop at ±85° latitude. Rather than let the pale Natural
 // Earth layer show through as a disc over the Arctic, hide it and fill the
 // poles with an ocean blue. If the NASA tiles fail (offline), Natural Earth
@@ -77,15 +81,21 @@ function applyOverlapVisibility(ds) {
   for (const entity of ds.entities.values) {
     if (entity.properties?._overlap?.getValue()) entity.show = ui.overlaps.checked;
   }
-  for (const label of ds.overlapLabels ?? []) label.show = ui.overlaps.checked;
+  for (const item of [...(ds.overlapLabels ?? []), ...(ds.overlapBorders ?? [])]) item.show = ui.overlaps.checked;
   if (ds === state.shownLayer) updateLabelFacing();
 }
 
 // A border layer and its name labels are removed together.
 function removeLayer(ds) {
-  if (state.shownLayer === ds) state.shownLayer = null;
-  if (ds.labels) viewer.scene.primitives.remove(ds.labels); // also destroys it
+  if (state.shownLayer === ds) { state.shownLayer = null; clearHover(); }
+  removePrimitives(ds);
   viewer.dataSources.remove(ds, true);
+}
+
+// Labels and border lines live beside the data source as plain primitives.
+function removePrimitives(ds) {
+  for (const p of ds.primitives ?? []) viewer.scene.primitives.remove(p); // also destroys it
+  ds.primitives = [];
 }
 
 // ---- border layers: built hidden ahead of time, swapped in instantly ------
@@ -139,7 +149,7 @@ function whenGeometryReady(ds, isCancelled, timeoutMs = 20000) {
 async function prepare(entry, options) {
   const ds = await buildLayer(entry.snapshot, options);
   if (entry.cancelled) {
-    if (ds.labels) viewer.scene.primitives.remove(ds.labels);
+    removePrimitives(ds);
     return null;
   }
   ds.show = false;
@@ -271,8 +281,12 @@ function prefetchAround(snapshot) {
 
 async function buildLayer(snapshot, { draft = false } = {}) {
   const geojson = await loadSnapshotGeoJson(snapshot, draft ? DRAFT_DEGREES : undefined);
+  // Feature index, so an entity can find its border lines (hover highlight).
+  geojson.features.forEach((f, i) => { f.properties = { ...f.properties, _fid: i }; });
+  const colors = territoryColors(snapshot, geojson);
   const ds = await Cesium.GeoJsonDataSource.load(geojson);
   ds.name = snapshot.filename + (draft ? ' (draft)' : '');
+  ds.primitives = [];
   for (const entity of ds.entities.values) {
     const p = entity.properties;
     const name = p.NAME?.getValue()?.trim();
@@ -280,9 +294,13 @@ async function buildLayer(snapshot, { draft = false } = {}) {
     if (!entity.polygon) continue;
     entity.name = name || owner || 'Unclaimed';
     // Unclaimed land gets a faint neutral wash instead of a colour of its own.
-    entity.polygon.material = owner
-      ? Cesium.Color.fromHsl(hueFor(owner) / 360, 0.65, 0.5, 0.42)
-      : Cesium.Color.WHITE.withAlpha(0.06);
+    const color = colors.get(p._fid?.getValue());
+    entity.polygon.material = owner && color
+      ? Cesium.Color.fromCssColorString(color).withAlpha(FILL_ALPHA)
+      : Cesium.Color.WHITE.withAlpha(0.05);
+    // The GeoJSON loader turns on (yellow) outlines by default; borders are
+    // drawn as polylines instead, and outlines are the slowest part to build.
+    entity.polygon.outline = false;
     // GeoJSON defaults to rhumb lines, which are infinitely long at the poles
     // (Antarctica) and crash Cesium's renderer.
     entity.polygon.arcType = Cesium.ArcType.GEODESIC;
@@ -293,14 +311,124 @@ async function buildLayer(snapshot, { draft = false } = {}) {
       entity.polygon.granularity = Cesium.Math.toRadians(3);
     } else {
       entity.polygon.height = 0;
-      entity.polygon.outline = true;
-      entity.polygon.outlineColor = Cesium.Color.WHITE.withAlpha(owner ? 0.7 : 0.15);
     }
   }
-  if (!draft) addLabels(ds, geojson);
+  if (!draft) {
+    addBorders(ds, geojson);
+    addLabels(ds, geojson);
+  }
   applyOverlapVisibility(ds);
   return ds;
 }
+
+// Neighbour-aware colours, computed once per snapshot so its draft and full
+// layer always match.
+const colorCache = new Map();
+function territoryColors(snapshot, geojson) {
+  if (!colorCache.has(snapshot.filename)) {
+    const items = [];
+    for (const f of geojson.features) {
+      const g = f.geometry;
+      const name = String(f.properties?.NAME ?? '').trim();
+      if (!g || !name) continue;
+      const polygons = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+      const rings = polygons.map((poly) => poly[0]);
+      items.push({
+        key: f.properties._fid,
+        owner: String(f.properties.SUBJECTO ?? '').trim() || name,
+        areaKm2: rings.reduce((sum, r) => sum + ringAreaKm2(r), 0),
+        rings,
+      });
+    }
+    colorCache.set(snapshot.filename, assignColors(items));
+  }
+  return colorCache.get(snapshot.filename);
+}
+
+// ---- borders -------------------------------------------------------------
+//
+// Cesium's polygon outlines are 1 px, aliased, and the slowest part of a
+// build. Borders are instead drawn as screen-space polylines: a soft dark
+// casing under a crisp light line, the way modern web maps draw them.
+// Long edges are densified so the straight 3D segments hug the globe.
+
+const FILL_ALPHA = 0.46;
+const BORDER_HEIGHT = 250; // metres above the fills, so lines draw on top
+const CASING_HEIGHT = 120;
+const borderLine = Cesium.Material.fromType('Color', { color: Cesium.Color.fromCssColorString('#f4f1ea') });
+const borderCasing = Cesium.Material.fromType('Color', { color: Cesium.Color.fromBytes(10, 14, 24, 140) });
+
+function ringPositions(ring, height) {
+  const flat = [];
+  for (const [lon, lat] of densifyRing(ring, 0.5)) flat.push(lon, lat, height);
+  return Cesium.Cartesian3.fromDegreesArrayHeights(flat);
+}
+
+function addBorders(ds, geojson) {
+  const casing = new Cesium.PolylineCollection();
+  const lines = new Cesium.PolylineCollection();
+  casing.show = false; lines.show = false;
+  ds.borderRings = new Map(); // feature index → [[lon, lat], …] rings
+  ds.overlapBorders = [];
+  for (const f of geojson.features) {
+    const g = f.geometry;
+    if (!g || !String(f.properties?.NAME ?? '').trim()) continue; // no lines around unclaimed land
+    const polygons = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+    const rings = [];
+    for (const polygon of polygons) {
+      for (const ring of polygon) {
+        if (ring.length < 4) continue;
+        rings.push(ring);
+        const made = [
+          casing.add({ positions: ringPositions(ring, CASING_HEIGHT), width: 3.5, material: borderCasing }),
+          lines.add({ positions: ringPositions(ring, BORDER_HEIGHT), width: 1.25, material: borderLine }),
+        ];
+        if (f.properties._overlap) ds.overlapBorders.push(...made);
+      }
+    }
+    ds.borderRings.set(f.properties._fid, rings);
+  }
+  viewer.scene.primitives.add(casing);
+  viewer.scene.primitives.add(lines);
+  ds.primitives.push(casing, lines);
+}
+
+// ---- hover highlight -------------------------------------------------------
+
+const hoverLines = viewer.scene.primitives.add(new Cesium.PolylineCollection());
+const hoverMaterial = Cesium.Material.fromType('Color', { color: Cesium.Color.fromCssColorString('#f2c14e') });
+let hovered = null;
+
+function clearHover() {
+  hoverLines.removeAll();
+  hovered = null;
+  viewer.canvas.style.cursor = '';
+}
+
+function setHover(entity) {
+  const fid = entity?.properties?._fid?.getValue();
+  const key = entity ? `${state.shownLayer?.name}:${fid}` : null;
+  if (key === hovered) return;
+  hoverLines.removeAll();
+  hovered = key;
+  viewer.canvas.style.cursor = entity ? 'pointer' : '';
+  const rings = entity && state.shownLayer?.borderRings?.get(fid);
+  for (const ring of rings ?? []) {
+    hoverLines.add({ positions: ringPositions(ring, BORDER_HEIGHT + 150), width: 3, material: hoverMaterial });
+  }
+}
+
+let hoverPending = null;
+viewer.screenSpaceEventHandler.setInputAction((move) => {
+  if (hoverPending) return; // at most one pick per frame-ish
+  hoverPending = setTimeout(() => {
+    hoverPending = null;
+    const picked = viewer.scene.pick(move.endPosition);
+    const entity = picked?.id instanceof Cesium.Entity ? picked.id : null;
+    if (entity?.properties?.event) { setHover(null); viewer.canvas.style.cursor = 'pointer'; return; }
+    setHover(entity?.polygon && entity.properties?.NAME?.getValue() ? entity : null);
+  }, 60);
+}, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
 
 // ---- territory name labels --------------------------------------------------
 //
@@ -322,6 +450,7 @@ function addLabels(ds, geojson) {
   const labels = new Cesium.LabelCollection({ scene: viewer.scene });
   labels.show = false;
   ds.labels = labels;
+  ds.primitives.push(labels);
   ds.overlapLabels = [];
   ds.labelItems = []; // { label, position, normal, overlap } for horizon culling
   const scale = new Cesium.NearFarScalar(1.5e6, 1.0, 2.0e7, 0.75);
@@ -333,6 +462,9 @@ function addLabels(ds, geojson) {
     const range = new Cesium.DistanceDisplayCondition(0, labelRange(info.totalKm2));
     const common = {
       position, distanceDisplayCondition: range, scaleByDistance: scale,
+      // Always draw over fills and borders; far-side labels are hidden by
+      // updateLabelFacing instead of the depth test.
+      disableDepthTestDistance: Number.POSITIVE_INFINITY,
       style: Cesium.LabelStyle.FILL_AND_OUTLINE, outlineColor: LABEL_OUTLINE, outlineWidth: 3,
       horizontalOrigin: Cesium.HorizontalOrigin.CENTER, verticalOrigin: Cesium.VerticalOrigin.CENTER,
     };
@@ -389,7 +521,7 @@ function displayLayer(ds) {
     for (const layer of [entry.ds, entry.draft]) {
       if (!layer) continue;
       layer.show = layer === ds;
-      if (layer.labels) layer.labels.show = layer === ds;
+      for (const p of layer.primitives ?? []) p.show = layer === ds;
     }
   }
   state.shownLayer = ds;
@@ -619,7 +751,7 @@ function finishEdit(apply) {
 }
 ui.label.addEventListener('click', editYear);
 ui.year.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') { e.preventDefault(); finishEdit(true); ui.label.focus(); }
+  if (e.key === 'Enter') { e.preventDefault(); finishEdit(true); }
   if (e.key === 'Escape') { finishEdit(false); ui.label.focus(); }
 });
 ui.year.addEventListener('blur', () => finishEdit(true));

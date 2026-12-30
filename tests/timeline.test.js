@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  formatYear, historicalScore, parseWikidataYear, firstClaim, sliderFraction, snapshotFor, neighbourSnapshot, stepYear, wikidataYearStart, eventsQuery, dedupeEvents, hueFor, simplifyRing, simplifyGeoJson, parseYear, ringAreaKm2, pointInPolygon, labelPoint, featureLabel,
+  formatYear, historicalScore, parseWikidataYear, firstClaim, sliderFraction, snapshotFor, neighbourSnapshot, stepYear, wikidataYearStart, eventsQuery, dedupeEvents, hueFor, simplifyRing, simplifyGeoJson, parseYear, ringAreaKm2, pointInPolygon, labelPoint, featureLabel, densifyRing, PALETTE, paletteColor, assignColors,
 } from '../js/timeline.js';
 
 const snaps = [{ year: -500 }, { year: 1 }, { year: 1492 }, { year: 1500 }];
@@ -163,4 +163,62 @@ test('featureLabel names the ruler only when it is a different polity', () => {
   assert.equal(featureLabel({ properties: { NAME: 'France', SUBJECTO: 'France' }, geometry: geom }).ruler, null);
   assert.equal(featureLabel({ properties: { NAME: 'Mapuche', SUBJECTO: 'Andean hunter-gatherers' }, geometry: geom }).ruler, null);
   assert.equal(featureLabel({ properties: { NAME: null }, geometry: geom }), null);
+});
+
+test('densifyRing splits long edges and keeps every original point', () => {
+  const ring = [[0, 0], [10, 0], [10, 1], [0, 0]];
+  const out = densifyRing(ring, 2);
+  assert.deepEqual(out[0], [0, 0]);
+  assert.deepEqual(out[out.length - 1], [0, 0]);
+  for (const p of ring) assert.ok(out.some((q) => q[0] === p[0] && q[1] === p[1]));
+  for (let i = 1; i < out.length; i++) {
+    assert.ok(Math.abs(out[i][0] - out[i - 1][0]) <= 2 + 1e-9 && Math.abs(out[i][1] - out[i - 1][1]) <= 2 + 1e-9);
+  }
+});
+
+test('paletteColor is stable and picks from the palette', () => {
+  assert.equal(paletteColor('Ottoman Empire'), paletteColor('Ottoman Empire'));
+  assert.ok(PALETTE.includes(paletteColor('France')));
+});
+
+test('assignColors gives touching territories different colours', () => {
+  const sq = (x) => [[[x, 0], [x + 1, 0], [x + 1, 1], [x, 1], [x, 0]]];
+  // Find two owners that hash to the same palette colour, then make them touch.
+  const names = Array.from({ length: 200 }, (_, i) => `State ${i}`);
+  const [a, b] = (() => {
+    for (const x of names) for (const y of names) if (x !== y && paletteColor(x) === paletteColor(y)) return [x, y];
+    return [];
+  })();
+  const colors = assignColors([
+    { key: 1, owner: a, areaKm2: 200, rings: sq(0) },
+    { key: 2, owner: b, areaKm2: 100, rings: sq(1) }, // shares the x=1 edge
+    { key: 3, owner: b, areaKm2: 50, rings: sq(10) }, // far-away piece of the same power
+  ]);
+  assert.equal(colors.get(1), paletteColor(a), 'biggest keeps its usual colour');
+  assert.notEqual(colors.get(2), colors.get(1), 'neighbour changes colour');
+  assert.equal(colors.get(3), colors.get(2), 'all pieces of a power share its colour');
+});
+
+test('assignColors: a power touching another through any piece never matches it', () => {
+  const sq = (x) => [[[x, 0], [x + 1, 0], [x + 1, 1], [x, 1], [x, 0]]];
+  const names = Array.from({ length: 200 }, (_, i) => `Power ${i}`);
+  const [a, b] = (() => {
+    for (const x of names) for (const y of names) if (x !== y && paletteColor(x) === paletteColor(y)) return [x, y];
+    return [];
+  })();
+  const colors = assignColors([
+    { key: 1, owner: a, areaKm2: 500, rings: sq(0) }, // main body of A, not touching B
+    { key: 2, owner: b, areaKm2: 300, rings: sq(20) },
+    { key: 3, owner: a, areaKm2: 10, rings: sq(19) }, // A's exclave touches B
+  ]);
+  assert.notEqual(colors.get(2), colors.get(1));
+  assert.equal(colors.get(3), colors.get(1));
+});
+
+test('assignColors lets pieces of the same power share a colour', () => {
+  const colors = assignColors([
+    { key: 1, owner: 'Spain', areaKm2: 2, rings: [[[0, 0], [1, 0], [1, 1], [0, 0]]] },
+    { key: 2, owner: 'Spain', areaKm2: 1, rings: [[[1, 0], [2, 0], [2, 1], [1, 0]]] },
+  ]);
+  assert.equal(colors.get(1), colors.get(2));
 });

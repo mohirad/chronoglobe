@@ -258,3 +258,65 @@ export function featureLabel(feature) {
     areaKm2: biggestArea, totalKm2: total,
   };
 }
+
+// Add points along long edges so a ring drawn as straight 3D segments still
+// hugs the globe: no edge longer than `maxDeg` degrees (in lon/lat).
+export function densifyRing(ring, maxDeg) {
+  const out = [];
+  for (let i = 0; i < ring.length - 1; i++) {
+    const [x0, y0] = ring[i]; const [x1, y1] = ring[i + 1];
+    const steps = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) / maxDeg));
+    for (let s = 0; s < steps; s++) out.push([x0 + ((x1 - x0) * s) / steps, y0 + ((y1 - y0) * s) / steps]);
+  }
+  if (ring.length) out.push(ring[ring.length - 1]);
+  return out;
+}
+
+// Modern categorical palette: 12 hues spread evenly round the colour wheel
+// at the same lightness and saturation, so neighbours stay distinct over both
+// sea and earth-toned satellite land (HSL lightness 58, saturation 62).
+export const PALETTE = [
+  '#d65151', '#d68f51', '#d6b751', '#9fd651', '#51d689', '#51d6c5', '#51bcd6', '#518fd6', '#515fd6', '#8951d6', '#cb51d6', '#d65198',
+];
+
+export function paletteColor(key) {
+  return PALETTE[hueFor(key) % PALETTE.length];
+}
+
+// Colour each power so that neighbours differ. All pieces of one power share
+// a colour (Prussia's Rhineland matches the rest of Prussia), and a power
+// counts as touching everything any of its pieces touches. Every power
+// prefers its usual palette colour (stable across years); the biggest are
+// coloured first so empires keep theirs, and a smaller neighbour that would
+// clash takes the next free colour. Pieces touch when they have border
+// vertices in the same ~5 km grid cell.
+// `items`: [{ key, owner, areaKm2, rings: [[[lon, lat], …], …] }]
+// Returns Map key → palette colour.
+export function assignColors(items, cell = 0.05) {
+  const cellOwners = new Map(); // grid cell → Set of owners
+  const area = new Map(); // owner → total area
+  for (const it of items) {
+    area.set(it.owner, (area.get(it.owner) ?? 0) + it.areaKm2);
+    for (const ring of it.rings) {
+      for (const [lon, lat] of ring) {
+        const c = `${Math.round(lon / cell)},${Math.round(lat / cell)}`;
+        if (!cellOwners.has(c)) cellOwners.set(c, new Set());
+        cellOwners.get(c).add(it.owner);
+      }
+    }
+  }
+  const neighbours = new Map([...area.keys()].map((o) => [o, new Set()]));
+  for (const owners of cellOwners.values()) {
+    if (owners.size < 2) continue;
+    for (const a of owners) for (const b of owners) if (a !== b) neighbours.get(a).add(b);
+  }
+  const ownerColor = new Map();
+  for (const owner of [...area.keys()].sort((a, b) => area.get(b) - area.get(a))) {
+    const taken = new Set([...neighbours.get(owner)].map((n) => ownerColor.get(n)).filter(Boolean));
+    const start = PALETTE.indexOf(paletteColor(owner));
+    let color = PALETTE[start];
+    for (let k = 0; k < PALETTE.length && taken.has(color); k++) color = PALETTE[(start + k) % PALETTE.length];
+    ownerColor.set(owner, color);
+  }
+  return new Map(items.map((it) => [it.key, ownerColor.get(it.owner)]));
+}
