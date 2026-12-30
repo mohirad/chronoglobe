@@ -1,5 +1,6 @@
 // Network access: border snapshots, Wikidata events, Wikipedia summaries.
 
+import { EDITION } from './config.js';
 import {
   eventsQuery, dedupeEvents, historicalScore, parseWikidataYear, firstClaim, simplifyGeoJson,
 } from './timeline.js';
@@ -11,7 +12,8 @@ const SIMPLIFY_DEGREES = 0.01;
 const REMOTE_BASEMAPS = 'https://raw.githubusercontent.com/aourednik/historical-basemaps/master/';
 const WDQS = 'https://query.wikidata.org/sparql';
 const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
-const WIKI_REST ='https://en.wikipedia.org/w/rest.php/v1';
+const WIKI_REST = 'https://en.wikipedia.org/w/rest.php/v1';
+const WIKIPEDIA_API = 'https://en.wikipedia.org/w/api.php';
 const WIKI_SUMMARY = 'https://en.wikipedia.org/api/rest_v1/page/summary/';
 
 // Two border sources:
@@ -30,7 +32,8 @@ let queryTemplate = null;
 // Index of the chosen source, falling back to the other one if it hasn't
 // been downloaded. Returns which source was actually used.
 export async function loadSnapshotIndex(preferred = 'yearly') {
-  const order = preferred === 'snapshots' ? ['snapshots', 'yearly'] : ['yearly', 'snapshots'];
+  let order = preferred === 'snapshots' ? ['snapshots', 'yearly'] : ['yearly', 'snapshots'];
+  if (!EDITION.gplSnapshots) order = ['yearly'];
   for (const source of order) {
     for (const root of BORDER_SOURCES[source].roots) {
       try {
@@ -129,16 +132,48 @@ export function articleTitle(articleUrl) {
   return decodeURIComponent(articleUrl.split('/wiki/').pop());
 }
 
-async function summary(title) {
-  const res = await fetch(WIKI_SUMMARY + encodeURIComponent(title.replaceAll(' ', '_')));
+// Summaries are cached for the session so Wikipedia sees each article once.
+const summaries = new Map();
+
+function summary(title) {
+  const key = title.replaceAll(' ', '_');
+  if (!summaries.has(key)) {
+    const p = loadSummary(key);
+    p.catch(() => summaries.delete(key));
+    summaries.set(key, p);
+  }
+  return summaries.get(key);
+}
+
+async function loadSummary(key) {
+  const [res, image] = await Promise.all([fetch(WIKI_SUMMARY + encodeURIComponent(key)), freeImage(key)]);
   if (!res.ok) return null;
   const s = await res.json();
   return {
     title: s.title,
     extract: s.extract,
-    thumbnail: s.thumbnail?.source ?? null,
-    url: s.content_urls?.desktop?.page ?? `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`,
+    image,
+    url: s.content_urls?.desktop?.page ?? `https://en.wikipedia.org/wiki/${encodeURIComponent(key)}`,
   };
+}
+
+// The summary's own thumbnail can be a non-free (fair use) image, which is
+// only allowed on Wikipedia itself. Ask for the article's free image instead.
+async function freeImage(key) {
+  const qs = new URLSearchParams({
+    action: 'query', prop: 'pageimages', piprop: 'thumbnail|name', pithumbsize: '320', pilicense: 'free',
+    redirects: '1', titles: key.replaceAll('_', ' '), format: 'json', formatversion: '2', origin: '*',
+  });
+  try {
+    const res = await fetch(`${WIKIPEDIA_API}?${qs}`);
+    if (!res.ok) return null;
+    const page = (await res.json()).query?.pages?.[0];
+    if (!page?.thumbnail) return null;
+    // The file page names the author and licence, which the image needs.
+    return { src: page.thumbnail.source, page: `https://en.wikipedia.org/wiki/File:${encodeURIComponent(page.pageimage)}` };
+  } catch {
+    return null;
+  }
 }
 
 export async function wikiForTitle(title) {

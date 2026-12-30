@@ -94,6 +94,10 @@ python3 scripts/fetch_events.py -- -44                 # BC years: put -- before
 
 Fetching is resumable, because years already fetched are skipped. When rate-limited, the script waits and retries.
 
+## Publishing
+
+`npm run build:free` and `npm run build:paid` make a static copy of the site in `dist/`. The paid edition leaves out the GPL-3.0 snapshot data so it can be sold. Credits, licence notices, the disclaimer and the privacy note are on [about.html](about.html). See [PUBLISHING.md](PUBLISHING.md) for the pre-launch checklist, hosting and ways to charge.
+
 ## Google Earth
 
 Google retired the Google Earth browser plugin and its API in 2015, so this project can't run inside Google Earth. Instead it exports KML layers that Google Earth imports.

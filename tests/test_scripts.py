@@ -188,3 +188,41 @@ class CliopatriaTests(unittest.TestCase):
         # A big shape with only a small enclave inside stays.
         kept, dropped = clio.drop_containers([(0, {"NAME": "France", "PARTOF": ""}), (3, {"NAME": "Monaco", "PARTOF": ""})], cells)
         self.assertEqual(dropped, {})
+
+
+import build_site  # noqa: E402
+
+
+class BuildSiteTests(unittest.TestCase):
+    def make_tree(self, root):
+        for name in build_site.APP_FILES:
+            (root / name).write_text(name)
+        for d in build_site.APP_DIRS + [build_site.GPL_DIR]:
+            (root / d).mkdir(parents=True, exist_ok=True)
+            (root / d / "index.json").write_text("{}")
+        (root / "js" / "config.js").write_text("dev")
+
+    def test_paid_edition_leaves_out_gpl_data(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root, out = Path(tmp) / "src", Path(tmp) / "out"
+            root.mkdir()
+            self.make_tree(root)
+            build_site.build(root, out, "paid", "mailto:x@example.com")
+            self.assertFalse((out / build_site.GPL_DIR).exists())
+            config = (out / "js" / "config.js").read_text()
+            self.assertIn('"gplSnapshots": false', config)
+            self.assertIn("mailto:x@example.com", config)
+            self.assertTrue((out / "data" / "cliopatria" / "index.json").exists())
+            self.assertIn("no-cache", (out / "_headers").read_text())
+            self.assertEqual((root / "js" / "config.js").read_text(), "dev")  # source untouched
+
+    def test_free_edition_ships_gpl_data_with_its_license(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root, out = Path(tmp) / "src", Path(tmp) / "out"
+            root.mkdir()
+            self.make_tree(root)
+            build_site.build(root, out, "free", gpl_license=lambda: b"GPL TEXT")
+            self.assertEqual((out / build_site.GPL_DIR / "LICENSE").read_bytes(), b"GPL TEXT")
+            self.assertIn('"gplSnapshots": true', (out / "js" / "config.js").read_text())

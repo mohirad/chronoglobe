@@ -2,6 +2,7 @@
 import {
   formatYear, snapshotFor, neighbourSnapshot, sortSnapshots, stepYear, hueFor, sliderFraction, parseYear, featureLabel, assignColors, ringAreaKm2,
 } from './timeline.js';
+import { EDITION } from './config.js';
 import {
   BORDER_SOURCES, loadSnapshotIndex, loadSnapshotGeoJson, loadEvents, articleTitle, wikiForTitle, wikiForName, searchEntities, entityPlace,
 } from './sources.js';
@@ -598,9 +599,11 @@ function wikiHtml(w, fallbackQuery) {
     return `<p class="muted">No Wikipedia match found. <a target="_blank" rel="noopener"
       href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(fallbackQuery)}">Search Wikipedia ↗</a></p>`;
   }
-  return `${w.thumbnail ? `<img class="thumb" src="${escapeHtml(w.thumbnail)}" alt="">` : ''}
+  return `${w.image ? `<a href="${escapeHtml(w.image.page)}" target="_blank" rel="noopener" title="Image author and licence"><img class="thumb" src="${escapeHtml(w.image.src)}" alt=""></a>` : ''}
     <p>${escapeHtml(w.extract)}</p>
-    <a target="_blank" rel="noopener" href="${escapeHtml(w.url)}">Read “${escapeHtml(w.title)}” on Wikipedia ↗</a>`;
+    <a target="_blank" rel="noopener" href="${escapeHtml(w.url)}">Read “${escapeHtml(w.title)}” on Wikipedia ↗</a>
+    <p class="license">Text from <a target="_blank" rel="noopener" href="${escapeHtml(w.url)}">Wikipedia</a>,
+      <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>${w.image ? `; <a target="_blank" rel="noopener" href="${escapeHtml(w.image.page)}">image credit</a>` : ''}.</p>`;
 }
 
 function eventsInside(entity) {
@@ -635,6 +638,7 @@ async function showCountry(entity) {
       ${precision ? `<dt>Border precision</dt><dd>${precision}</dd>` : ''}
     </dl>
     ${overlapNote}
+    <p class="license">Historical borders are approximate and some are disputed. <a href="about.html#disclaimer" target="_blank">About the data</a></p>
     <div id="wiki" class="muted">Loading Wikipedia…</div>
     <h3>Events in this area, ${escapeHtml(formatYear(state.year))}</h3>
     ${nearby.length ? `<ul class="events">${nearby.map((ev) => `<li><a href="#" data-event="${ev.id}">${escapeHtml(ev.label)}</a></li>`).join('')}</ul>`
@@ -919,6 +923,7 @@ async function start() {
     const { years, local, source } = await loadSnapshotIndex(wanted);
     state.snapshots = sortSnapshots(years);
     ui.borderSource.value = source;
+    ui.borderSource.closest('label').hidden = !EDITION.gplSnapshots; // paid edition: yearly only
     $('overlaps-option').hidden = source !== 'snapshots'; // Cliopatria shapes don't overlap
     $('border-credit').textContent = `Borders: ${BORDER_SOURCES[source].label}`;
     drawTicks();

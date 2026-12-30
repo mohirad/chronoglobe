@@ -12,6 +12,8 @@
     "fetch-events": "python3 scripts/fetch_events.py --snapshots",
     "export-kml": "python3 scripts/export_kml.py --all",
     "export-timeline": "python3 scripts/export_kml.py --timeline",
+    "build:free": "python3 scripts/build_site.py free",
+    "build:paid": "python3 scripts/build_site.py paid",
     "backup": "./scripts/backup.sh"
   }
 }

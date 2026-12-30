@@ -6,3 +6,5 @@ data/basemaps/
 data/cliopatria/
 # generated with `npm run export-kml` / `npm run export-timeline`
 exports/
+# publishable builds: `npm run build:free` / `npm run build:paid`
+dist/

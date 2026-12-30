@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About ChronoGlobe</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0e121c">
+  <style>
+    body { margin: 0; background: #0e121c; color: #eef1f6; font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 span { color: #f2c14e; }
+    h2 { font-size: 18px; margin: 32px 0 8px; color: #f2c14e; }
+    a { color: #9cc3ff; } .muted { color: #9aa4b5; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+    th { color: #9aa4b5; font-weight: 600; }
+    .back { display: inline-block; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Back to the globe</a>
+  <h1>Chrono<span>Globe</span></h1>
+  <p class="muted">A 3D globe of who ruled where, year by year, with Wikipedia summaries and dated events.</p>
+
+  <h2 id="credits">Data and credits</h2>
+  <table>
+    <tr><th>What</th><th>Source</th><th>License</th></tr>
+    <tr><td>Year-by-year borders</td>
+      <td><a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Cliopatria</a>, Seshat Global History Databank
+        (<a href="https://doi.org/10.1038/s41597-025-04516-9">paper in <i>Scientific Data</i>, 2025</a>)</td>
+      <td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td></tr>
+    <tr data-gpl><td>Detailed border snapshots</td>
+      <td><a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> by André Ourednik and contributors</td>
+      <td><a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a> (see below)</td></tr>
+    <tr><td>Events by year and place</td><td><a href="https://www.wikidata.org">Wikidata</a></td>
+      <td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td></tr>
+    <tr><td>Territory and event summaries</td><td><a href="https://en.wikipedia.org">Wikipedia</a> contributors</td>
+      <td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; each summary links to its article</td></tr>
+    <tr><td>Pictures</td><td>Wikimedia Commons / Wikipedia; only freely licensed images are shown</td>
+      <td>Each picture's license and author are on its file page (click the picture)</td></tr>
+    <tr><td>Satellite imagery</td><td>NASA Blue Marble, via <a href="https://www.earthdata.nasa.gov/gibs">NASA GIBS</a>; Natural Earth II offline</td>
+      <td>Public domain. NASA does not endorse this app.</td></tr>
+    <tr><td>3D globe engine</td><td><a href="https://cesium.com/platform/cesiumjs/">CesiumJS</a></td>
+      <td><a href="https://github.com/CesiumGS/cesium/blob/main/LICENSE.md">Apache 2.0</a></td></tr>
+  </table>
+
+  <p><b>Changes made to Cliopatria:</b> umbrella entities such as "(British Empire)" are not drawn but become the ruler
+    shown under their member territories; "X subject to Y" relations set Y as X's ruler; alliances and personal unions are
+    left out; a shape that is mostly covered by other shapes is dropped and becomes their "part of"; coordinates are rounded
+    to 0.001°; shapes are simplified to about 1 km for display.</p>
+  <p data-gpl><b>historical-basemaps (GPL-3.0):</b> the snapshot files are served as downloaded, then simplified to about
+    1 km in your browser for display; the overlap list (<code>data/basemaps/overlaps.json</code>) is derived from them.
+    These files are free software: you can redistribute and modify them under the GNU General Public License version 3.
+    The originals are at <a href="https://github.com/aourednik/historical-basemaps">github.com/aourednik/historical-basemaps</a>,
+    and the exact files this site uses are listed in <a href="data/basemaps/index.json">data/basemaps/index.json</a>
+    and served from the same folder.</p>
+
+  <h2 id="disclaimer">Disclaimer</h2>
+  <p>Historical borders are approximations. Datasets disagree, many borders were never precisely defined, and some
+    territories, names and rulers are disputed to this day. The maps show one interpretation and are not authoritative;
+    they are not legal, political or survey boundaries. Summaries and events come from Wikipedia and Wikidata, which anyone
+    can edit, and may contain errors. Check anything important against other sources.</p>
+  <p>Inspired by historical atlases such as GeaCron; no GeaCron data is used.</p>
+
+  <h2 id="privacy">Privacy</h2>
+  <p>ChronoGlobe has no accounts, cookies, ads or analytics. Your settings and recently viewed events are stored in your
+    own browser (local storage) and never sent to us.</p>
+  <p>To draw the globe and show details, your browser loads data directly from: jsDelivr (the globe engine), NASA GIBS
+    (imagery), Wikipedia and Wikimedia Commons (summaries and pictures) and Wikidata (events and search). Like any website,
+    those services see your IP address and what was requested, under their own privacy policies. Turning off
+    <i>Live Wikidata events</i> in the ⚙ menu stops the Wikidata event requests.</p>
+
+  <h2 id="contact" hidden>Contact</h2>
+  <p id="contact-text" hidden></p>
+</main>
+<script type="module">
+  import { EDITION } from './js/config.js';
+  if (!EDITION.gplSnapshots) for (const el of document.querySelectorAll('[data-gpl]')) el.remove();
+  if (EDITION.contact) {
+    const p = document.getElementById('contact-text');
+    p.innerHTML = '';
+    const a = Object.assign(document.createElement('a'), { href: EDITION.contact, textContent: EDITION.contact.replace(/^mailto:/, '') });
+    p.append('Questions, corrections or licensing: ', a);
+    p.hidden = document.getElementById('contact').hidden = false;
+  }
+</script>
+</body>
+</html>
