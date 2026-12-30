@@ -25,9 +25,11 @@ Opening `index.html` directly with `file://` won't work, because browsers block 
 ## Using it
 
 - **Search:** type a place, empire, person or event, for example "Battle of Hastings" or "Ottoman Empire". The globe flies to it, jumps to its year (point in time, start date or founding date from Wikidata) and shows its Wikipedia summary. Without its own coordinates, a result uses its location or capital.
-- **Year controls:** use the slider, the ±1 / ±10 buttons, or type a year (negative means BC). The ticks under the slider mark border snapshots, and you can click one to jump to it. ⏮ and ⏭ also jump to the previous or next snapshot.
-- **Play:** ▶ animates through time at 1, 10, 25 or 100 years per step. While playing, only saved events are shown; live Wikidata lookups resume when you pause.
-- **Borders:** the data has about 50 border snapshots (1492, 1815, 1914, …), not one per year. For in-between years the globe shows the latest earlier snapshot, and the header says which one.
+- **Timeline (bottom):** drag the slider, or click the year to type one ("1492", "500 BC", "-44"). The ticks under the slider mark border snapshots; click one to jump to it. ‹ and › jump to the previous or next snapshot.
+- **Keyboard:** ← / → step one year (hold Shift for ten), [ / ] jump between snapshots, Space plays or pauses. The ⚙ menu lists these too.
+- **Play:** ▶ animates through time; the chip next to it cycles through 1, 10, 25 or 100 years per step. While playing, only saved events are shown; live Wikidata lookups resume when you pause.
+- **Settings (⚙):** turn live Wikidata event lookups on or off, and show the overlapping shapes that are normally hidden.
+- **Borders:** the data has about 50 border snapshots (1492, 1815, 1914, …), not one per year. For in-between years the globe shows the latest earlier snapshot, and the label under the year says which one.
 - **Territories:** click one to see its ruler or overlord, the precision of its border, and the best-matching Wikipedia article. Matching favours historical polities and peoples over modern towns with the same name. The panel also lists that year's events inside the territory's bounding area.
 - **Events:** gold dots are Wikidata items with a date in that year, a location, an English Wikipedia article and at least 5 language editions. Click one for its summary.
 
@@ -53,7 +55,7 @@ Some snapshots mix eras or stack shapes. The 1920 file already has the USSR (fou
 2. **Start or end date only:** a shape ruled out by just one date is hidden when the shape it overlaps did exist, like Israel in 1938. This is a weaker signal because the date often belongs to a modern state with the same name.
 3. **Otherwise:** the larger shape wins and the covered one is hidden.
 
-Unclaimed land under a visible territory is hidden too. The **Overlaps** toggle in the header shows the hidden shapes again, and Google Earth exports use the same rules.
+Unclaimed land under a visible territory is hidden too. The **Show overlapping shapes** option in the ⚙ menu shows the hidden shapes again, and Google Earth exports use the same rules.
 
 The dates are in `data/entity_dates.json`, written by `scripts/entity_dates.py` from Wikidata and committed so they can be reviewed. To fix a wrong match, edit the entry, set `"source": "manual"` so later runs keep your version, then re-run `python3 scripts/overlaps.py`. `fetch_basemaps.py` and `run.sh` run the overlap step automatically.
 

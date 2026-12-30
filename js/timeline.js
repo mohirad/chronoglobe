@@ -153,3 +153,16 @@ export function simplifyGeoJson(geojson, tolerance) {
   }
   return geojson;
 }
+
+// Read a typed year: "1492", "AD 1492", "500 BC", "500 BCE", "-500", "44bc".
+// Returns historical numbering (no year 0) or null if it isn't a year.
+export function parseYear(text) {
+  const m = String(text).trim().toUpperCase().replace(/\./g, '')
+    .match(/^(AD|CE)?\s*(-)?\s*(\d{1,6})\s*(BC|BCE|AD|CE)?$/);
+  if (!m) return null;
+  const n = Number(m[3]);
+  if (n === 0) return null;
+  const bc = m[2] === '-' || m[4] === 'BC' || m[4] === 'BCE';
+  if (bc && (m[1] || m[4] === 'AD' || m[4] === 'CE')) return null;
+  return bc ? -n : n;
+}

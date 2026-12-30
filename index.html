@@ -12,46 +12,54 @@
 <body>
   <div id="globe"></div>
 
-  <header class="bar">
+  <header class="topbar">
     <div class="brand">Chrono<b>Globe</b></div>
     <form id="search" class="search" autocomplete="off" role="search">
       <input id="search-input" type="search" placeholder="Search a place, empire or event…" aria-label="Search">
       <ul id="search-results" hidden></ul>
     </form>
-    <div class="year">
-      <span id="year-label">AD 1492</span>
-      <small id="snapshot-label"></small>
-    </div>
-    <div class="controls">
-      <button id="play" title="Play through time" aria-label="Play">▶</button>
-      <select id="play-step" title="Years per step" aria-label="Years per step">
-        <option value="1">1 yr</option>
-        <option value="10" selected>10 yrs</option>
-        <option value="25">25 yrs</option>
-        <option value="100">100 yrs</option>
-      </select>
-      <button data-snap="-1" title="Previous border snapshot">⏮</button>
-      <button data-step="-10" title="10 years back">−10</button>
-      <button data-step="-1" title="1 year back">−1</button>
-      <div class="slider-wrap">
-        <input id="slider" type="range" min="-3000" max="2025" step="1" value="1492" aria-label="Year">
-        <div id="ticks" aria-hidden="true"></div>
+    <div class="settings">
+      <button id="settings-btn" class="icon" aria-label="Settings" aria-expanded="false" title="Settings">⚙</button>
+      <div id="settings-menu" class="menu" hidden>
+        <label><input id="live" type="checkbox" checked> Live Wikidata events</label>
+        <label title="Show shapes that are hidden because another shape in the same year already covers that place"><input id="show-overlaps" type="checkbox"> Show overlapping shapes</label>
+        <dl class="keys">
+          <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>one year back / forward</dd>
+          <dt><kbd>⇧</kbd> + <kbd>←</kbd><kbd>→</kbd></dt><dd>ten years</dd>
+          <dt><kbd>[</kbd><kbd>]</kbd></dt><dd>previous / next border snapshot</dd>
+          <dt><kbd>Space</kbd></dt><dd>play / pause</dd>
+        </dl>
       </div>
-      <button data-step="1" title="1 year forward">+1</button>
-      <button data-step="10" title="10 years forward">+10</button>
-      <button data-snap="1" title="Next border snapshot">⏭</button>
-      <input id="year" type="number" value="1492" aria-label="Year (negative = BC)" title="Year (negative = BC)">
-      <label class="toggle"><input id="live" type="checkbox" checked> Live Wikidata events</label>
-      <label class="toggle" title="Show shapes that are hidden because another shape in the same year already covers that place"><input id="show-overlaps" type="checkbox"> Overlaps</label>
     </div>
   </header>
+  <div id="status" role="status">Loading…</div>
+
+  <section class="timeline" aria-label="Timeline">
+    <div class="timeline-head">
+      <button id="play" class="icon" title="Play through time (Space)" aria-label="Play">▶</button>
+      <button id="play-step" class="chip" value="10" title="Years per step while playing (click to change)" aria-label="Years per step">10 yrs</button>
+      <div class="year-nav">
+        <button data-snap="-1" class="icon" title="Previous border snapshot ([)" aria-label="Previous border snapshot">‹</button>
+        <div class="year">
+          <button id="year-label" title="Click to type a year, e.g. 500 BC">AD 1492</button>
+          <input id="year" type="text" inputmode="text" aria-label="Year, e.g. 1492 or 500 BC" hidden>
+          <small id="snapshot-label"></small>
+        </div>
+        <button data-snap="1" class="icon" title="Next border snapshot (])" aria-label="Next border snapshot">›</button>
+      </div>
+      <span class="spacer"></span>
+    </div>
+    <div class="slider-wrap">
+      <input id="slider" type="range" min="-3000" max="2025" step="1" value="1492" aria-label="Year">
+      <div id="ticks" aria-hidden="true"></div>
+      <div class="scale" aria-hidden="true"><span id="scale-min">3000 BC</span><span>AD 2025</span></div>
+    </div>
+  </section>
 
   <aside id="panel" hidden>
     <button id="close" aria-label="Close">×</button>
     <div id="panel-body"></div>
   </aside>
-
-  <footer id="status">Loading…</footer>
 
   <script type="module" src="js/app.js"></script>
 </body>

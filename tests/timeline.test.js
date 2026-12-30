@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  formatYear, historicalScore, parseWikidataYear, firstClaim, sliderFraction, snapshotFor, neighbourSnapshot, stepYear, wikidataYearStart, eventsQuery, dedupeEvents, hueFor, simplifyRing, simplifyGeoJson,
+  formatYear, historicalScore, parseWikidataYear, firstClaim, sliderFraction, snapshotFor, neighbourSnapshot, stepYear, wikidataYearStart, eventsQuery, dedupeEvents, hueFor, simplifyRing, simplifyGeoJson, parseYear,
 } from '../js/timeline.js';
 
 const snaps = [{ year: -500 }, { year: 1 }, { year: 1492 }, { year: 1500 }];
@@ -118,4 +118,16 @@ test('simplifyGeoJson keeps every feature so overlap indexes stay valid', () => 
   assert.equal(gj.features.length, 3);
   assert.equal(gj.features[0].geometry.coordinates[0].length, 5);
   assert.equal(gj.features[2].geometry.coordinates[1][0].length, 5);
+});
+
+test('parseYear reads typed BC/AD years', () => {
+  assert.equal(parseYear('1492'), 1492);
+  assert.equal(parseYear(' AD 1492 '), 1492);
+  assert.equal(parseYear('500 BC'), -500);
+  assert.equal(parseYear('44bc'), -44);
+  assert.equal(parseYear('3000 B.C.E.'), -3000);
+  assert.equal(parseYear('-500'), -500);
+  assert.equal(parseYear('0'), null);
+  assert.equal(parseYear('AD 500 BC'), null);
+  assert.equal(parseYear('soon'), null);
 });

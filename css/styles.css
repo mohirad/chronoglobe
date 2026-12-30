@@ -1,65 +1,137 @@
 :root {
-  --bg: rgba(14, 18, 28, 0.86);
+  --bg: rgba(14, 18, 28, 0.78);
+  --bg-solid: rgba(14, 18, 28, 0.97);
   --fg: #eef1f6;
   --muted: #9aa4b5;
   --accent: #f2c14e;
-  --line: rgba(255, 255, 255, 0.14);
+  --line: rgba(255, 255, 255, 0.12);
+  --hover: rgba(255, 255, 255, 0.08);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: var(--fg); }
 #globe { position: absolute; inset: 0; }
+button { font: inherit; color: inherit; }
 
-.bar {
-  position: absolute; top: 12px; left: 12px; right: 12px;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
-  padding: 10px 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
-  backdrop-filter: blur(6px);
+/* ---- top bar: brand, search, settings ---------------------------------- */
+
+.topbar {
+  position: absolute; top: 12px; left: 12px; z-index: 10;
+  display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
-.brand { font-size: 18px; letter-spacing: 0.04em; }
+.brand { font-size: 16px; letter-spacing: 0.04em; white-space: nowrap; }
 .brand b { color: var(--accent); }
-.year { display: flex; flex-direction: column; min-width: 150px; }
-.year span { font-size: 22px; font-weight: 700; }
-.year small { color: var(--muted); font-size: 12px; }
-.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1; }
-.controls button {
-  background: transparent; color: var(--fg); border: 1px solid var(--line);
-  border-radius: 6px; padding: 4px 8px; cursor: pointer;
+
+.icon {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0;
+  background: transparent; border: 0; border-radius: 8px; cursor: pointer; font-size: 16px; line-height: 1;
 }
-.controls button:hover { border-color: var(--accent); }
-#slider { width: 100%; margin: 0; accent-color: var(--accent); }
-.slider-wrap { position: relative; flex: 1; min-width: 160px; padding-bottom: 8px; }
-#ticks { position: absolute; left: 8px; right: 8px; bottom: 0; height: 7px; }
-#ticks button {
-  position: absolute; top: 0; width: 3px; height: 7px; padding: 0; margin-left: -1px;
-  border: 0; border-radius: 1px; background: var(--muted); opacity: 0.7; cursor: pointer;
-}
-#ticks button:hover, #ticks button.current { background: var(--accent); opacity: 1; }
-#play { min-width: 34px; }
-#play.playing { border-color: var(--accent); color: var(--accent); }
-#play-step { background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 3px; }
+.icon:hover { background: var(--hover); }
+.icon:focus-visible, .chip:focus-visible, #year-label:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .search { position: relative; }
 #search-input {
-  width: 230px; background: rgba(255, 255, 255, 0.06); color: var(--fg);
-  border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
+  width: 240px; box-sizing: border-box; background: rgba(255, 255, 255, 0.06); color: var(--fg);
+  border: 1px solid transparent; border-radius: 8px; padding: 6px 10px;
 }
 #search-input:focus { outline: none; border-color: var(--accent); }
 #search-results {
-  position: absolute; top: calc(100% + 6px); left: 0; width: 340px; max-width: 80vw; z-index: 5;
-  margin: 0; padding: 4px; list-style: none; background: rgba(14, 18, 28, 0.97);
+  position: absolute; top: calc(100% + 8px); left: 0; width: 340px; max-width: 80vw; z-index: 5;
+  margin: 0; padding: 4px; list-style: none; background: var(--bg-solid);
   border: 1px solid var(--line); border-radius: 10px;
 }
 #search-results li { padding: 7px 9px; border-radius: 6px; cursor: pointer; }
 #search-results li:hover, #search-results li.active { background: rgba(242, 193, 78, 0.15); }
 #search-results li small { display: block; color: var(--muted); font-size: 12px; }
 #search-results li.note { color: var(--muted); cursor: default; background: none; }
-#year { width: 80px; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 4px; }
-.toggle { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+.settings { position: relative; }
+.menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 5; width: 250px;
+  display: grid; gap: 10px; padding: 12px 14px; font-size: 13px;
+  background: var(--bg-solid); border: 1px solid var(--line); border-radius: 10px;
+}
+.menu[hidden] { display: none; }
+.menu label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.menu input { accent-color: var(--accent); }
+.keys {
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center;
+  margin: 2px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px;
+}
+.keys dt { white-space: nowrap; }
+.keys dd { margin: 0; }
+kbd {
+  display: inline-block; min-width: 16px; padding: 0 4px; margin-right: 2px; text-align: center;
+  font: 11px/16px inherit; border: 1px solid var(--line); border-radius: 4px; background: var(--hover); color: var(--fg);
+}
+
+#status {
+  position: absolute; top: 64px; left: 12px; max-width: min(520px, calc(100% - 24px));
+  padding: 4px 10px; font-size: 12px; color: var(--muted);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+}
+#status:empty { display: none; }
+
+/* ---- bottom timeline ---------------------------------------------------- */
+
+.timeline {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  width: min(720px, calc(100% - 24px)); box-sizing: border-box; padding: 8px 14px 6px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.timeline-head { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 6px; }
+.spacer { width: 72px; } /* balances play + speed so the year stays centred */
+
+#play { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #1a1a1a; font-size: 13px; }
+#play:hover { filter: brightness(1.08); background: var(--accent); }
+#play.playing { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+
+.chip {
+  padding: 3px 9px; font-size: 12px; color: var(--muted); cursor: pointer; white-space: nowrap;
+  background: transparent; border: 1px solid var(--line); border-radius: 999px;
+}
+.chip:hover { color: var(--fg); border-color: var(--muted); }
+
+.year-nav { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.year-nav .icon { font-size: 22px; color: var(--muted); }
+.year-nav .icon:hover { color: var(--fg); }
+.year { display: flex; flex-direction: column; align-items: center; min-width: 190px; }
+#year-label {
+  padding: 0 8px; background: none; border: 0; border-radius: 6px; cursor: text;
+  font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
+}
+#year-label:hover { background: var(--hover); }
+#year {
+  width: 140px; box-sizing: border-box; text-align: center; font: 700 20px inherit; color: var(--fg);
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--accent); border-radius: 6px; padding: 1px 6px;
+}
+#year:focus { outline: none; }
+#year-label[hidden], #year[hidden] { display: none; }
+.year small { color: var(--muted); font-size: 11px; white-space: nowrap; }
+
+.slider-wrap { position: relative; margin-top: 4px; padding-bottom: 24px; }
+#slider { display: block; width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; }
+#ticks { position: absolute; left: 8px; right: 8px; top: 19px; height: 6px; }
+#ticks button {
+  position: absolute; top: 0; width: 2px; height: 6px; padding: 0; margin-left: -1px;
+  border: 0; border-radius: 1px; background: var(--muted); opacity: 0.45; cursor: pointer;
+}
+#ticks button::before { content: ''; position: absolute; inset: -6px -3px; } /* bigger hit area */
+#ticks button:hover { opacity: 1; background: var(--fg); }
+#ticks button.current { opacity: 1; background: var(--accent); height: 8px; top: -1px; width: 3px; }
+.scale {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between;
+  font-size: 10px; line-height: 12px; color: var(--muted); letter-spacing: 0.04em; pointer-events: none;
+}
+
+/* ---- side panel ---------------------------------------------------------- */
 
 #panel {
-  position: absolute; top: 140px; right: 12px; bottom: 48px; width: min(380px, calc(100% - 24px));
-  overflow-y: auto; padding: 16px 18px; background: var(--bg);
+  position: absolute; top: 64px; right: 12px; bottom: 150px; width: min(380px, calc(100% - 24px));
+  overflow-y: auto; padding: 16px 18px; background: var(--bg-solid);
   border: 1px solid var(--line); border-radius: 12px; box-sizing: border-box;
 }
 #panel small { color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; }
@@ -74,16 +146,19 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color:
 .events { padding-left: 18px; font-size: 14px; }
 .muted { color: var(--muted); }
 
-#status {
-  position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px);
-  padding: 6px 12px; font-size: 13px; background: var(--bg); border-radius: 8px; border: 1px solid var(--line);
-}
-
-/* keep Cesium's own widgets clear of our bar */
-.cesium-viewer-toolbar { top: 96px; }
+/* keep Cesium's own widgets clear of our bars */
+.cesium-viewer-toolbar { top: 12px; right: 12px; }
 .cesium-viewer-bottom, .cesium-widget-credits { left: auto !important; right: 12px; }
+
+/* narrow windows: the panel becomes a sheet above the timeline */
+@media (max-width: 760px) {
+  #search-input { width: 150px; }
+  .spacer { display: none; }
+  .timeline-head { grid-template-columns: auto auto 1fr; }
+  #panel { top: auto; height: 45%; bottom: 130px; }
+}
 
 /* While a year's borders build: the chosen tick pulses and the label says so. */
 @keyframes pulse { 50% { opacity: 0.25; } }
 .loading-borders #ticks button.current { animation: pulse 0.8s ease-in-out infinite; }
-.loading-borders #snapshot-label::after { content: ' · loading borders…'; color: var(--accent); }
+.loading-borders #snapshot-label::after { content: ' · loading…'; color: var(--accent); }

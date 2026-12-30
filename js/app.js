@@ -1,6 +1,6 @@
 /* global Cesium */
 import {
-  formatYear, snapshotFor, neighbourSnapshot, sortSnapshots, stepYear, hueFor, sliderFraction,
+  formatYear, snapshotFor, neighbourSnapshot, sortSnapshots, stepYear, hueFor, sliderFraction, parseYear,
 } from './timeline.js';
 import {
   loadSnapshotIndex, loadSnapshotGeoJson, loadEvents, articleTitle, wikiForTitle, wikiForName, searchEntities, entityPlace,
@@ -12,6 +12,7 @@ const ui = {
   status: $('status'), live: $('live'), panel: $('panel'), panelBody: $('panel-body'), overlaps: $('show-overlaps'),
   ticks: $('ticks'), play: $('play'), playStep: $('play-step'),
   search: $('search'), searchInput: $('search-input'), searchResults: $('search-results'),
+  settingsBtn: $('settings-btn'), settingsMenu: $('settings-menu'), scaleMin: $('scale-min'),
 };
 const MAX_YEAR = 2025;
 
@@ -36,13 +37,14 @@ const blueMarble = new Cesium.UrlTemplateImageryProvider({
   credit: 'NASA Blue Marble (GIBS)',
 });
 viewer.imageryLayers.addImageryProvider(blueMarble);
-// The NASA tiles stop at ±85° latitude, where the pale Natural Earth layer
-// would show as a light disc over the Arctic Ocean; dim it to match the deep
-// ocean. If the NASA tiles fail (offline), Natural Earth is all there is, so
-// restore its normal brightness.
+// The NASA tiles stop at ±85° latitude. Rather than let the pale Natural
+// Earth layer show through as a disc over the Arctic, hide it and fill the
+// poles with an ocean blue. If the NASA tiles fail (offline), Natural Earth
+// is all there is, so bring it back.
 const naturalEarth = viewer.imageryLayers.get(0);
-naturalEarth.brightness = 0.35;
-blueMarble.errorEvent.addEventListener(() => { naturalEarth.brightness = 1; });
+naturalEarth.alpha = 0;
+viewer.scene.globe.baseColor = Cesium.Color.fromBytes(18, 52, 104);
+blueMarble.errorEvent.addEventListener(() => { naturalEarth.alpha = 1; });
 
 const { scene } = viewer;
 scene.highDynamicRange = false;
@@ -361,7 +363,6 @@ let eventsTimer = null;
 async function setYear(year) {
   const clamped = Math.max(state.snapshots[0].year, Math.min(year, MAX_YEAR));
   state.year = clamped === 0 ? 1 : clamped;
-  ui.year.value = state.year;
   ui.slider.value = Math.max(Number(ui.slider.min), state.year);
   ui.label.textContent = formatYear(state.year);
   const snap = snapshotFor(state.year, state.snapshots);
@@ -468,7 +469,6 @@ ui.panelBody.addEventListener('click', (e) => {
 
 $('close').addEventListener('click', () => { ui.panel.hidden = true; });
 ui.slider.addEventListener('input', () => { stopPlaying(); setYear(Number(ui.slider.value)); });
-ui.year.addEventListener('change', () => { stopPlaying(); setYear(Number(ui.year.value)); });
 ui.live.addEventListener('change', () => refreshEvents(state.year));
 ui.overlaps.addEventListener('change', async () => {
   // Built layers update now; ones still queued pick the setting up when built.
@@ -476,19 +476,80 @@ ui.overlaps.addEventListener('change', async () => {
     for (const ds of [entry.ds, entry.draft]) if (ds) applyOverlapVisibility(ds);
   }
 });
-document.querySelectorAll('[data-step]').forEach((b) =>
-  b.addEventListener('click', () => { stopPlaying(); setYear(stepYear(state.year, Number(b.dataset.step))); }));
+
+function jumpSnapshot(direction) {
+  stopPlaying();
+  const s = neighbourSnapshot(state.year, state.snapshots, direction);
+  if (s) setYear(s.year);
+}
 document.querySelectorAll('[data-snap]').forEach((b) =>
-  b.addEventListener('click', () => {
+  b.addEventListener('click', () => jumpSnapshot(Number(b.dataset.snap))));
+
+// Years per step while playing: the chip cycles through the choices.
+const PLAY_STEPS = [1, 10, 25, 100];
+ui.playStep.addEventListener('click', () => {
+  const next = PLAY_STEPS[(PLAY_STEPS.indexOf(Number(ui.playStep.value)) + 1) % PLAY_STEPS.length];
+  ui.playStep.value = String(next);
+  ui.playStep.textContent = `${next} yr${next === 1 ? '' : 's'}`;
+});
+
+// Settings menu
+function setMenu(open) {
+  ui.settingsMenu.hidden = !open;
+  ui.settingsBtn.setAttribute('aria-expanded', String(open));
+}
+ui.settingsBtn.addEventListener('click', () => setMenu(ui.settingsMenu.hidden));
+document.addEventListener('pointerdown', (e) => {
+  if (!ui.settingsMenu.hidden && !(e.target instanceof Element && e.target.closest('.settings'))) setMenu(false);
+});
+
+// Click the year to type one ("1492", "500 BC"); Enter applies, Esc cancels.
+function editYear() {
+  ui.year.value = formatYear(state.year);
+  ui.label.hidden = true;
+  ui.year.hidden = false;
+  ui.year.focus();
+  ui.year.select();
+}
+function finishEdit(apply) {
+  if (ui.year.hidden) return;
+  const typed = parseYear(ui.year.value);
+  ui.year.hidden = true;
+  ui.label.hidden = false;
+  if (apply && typed != null) { stopPlaying(); setYear(typed); }
+  else if (apply) setStatus(`“${ui.year.value}” isn't a year — try 1492 or 500 BC.`);
+}
+ui.label.addEventListener('click', editYear);
+ui.year.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); finishEdit(true); ui.label.focus(); }
+  if (e.key === 'Escape') { finishEdit(false); ui.label.focus(); }
+});
+ui.year.addEventListener('blur', () => finishEdit(true));
+
+// Keyboard: ←/→ one year (Shift: ten), [ ] snapshots, Space play/pause.
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const target = e.target instanceof Element ? e.target : document.body;
+  if (target.closest('input, select, textarea, [contenteditable]') && target !== ui.slider) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
     stopPlaying();
-    const s = neighbourSnapshot(state.year, state.snapshots, Number(b.dataset.snap));
-    if (s) setYear(s.year);
-  }));
+    setYear(stepYear(state.year, (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 10 : 1)));
+  } else if (e.key === '[' || e.key === ']') {
+    jumpSnapshot(e.key === ']' ? 1 : -1);
+  } else if (e.key === ' ' && !target.closest('button')) {
+    e.preventDefault();
+    ui.play.click();
+  } else if (e.key === 'Escape') {
+    setMenu(false);
+  }
+});
 
 // ---- snapshot ticks under the slider --------------------------------------
 
 function drawTicks() {
   const min = Number(ui.slider.min);
+  ui.scaleMin.textContent = formatYear(min);
   ui.ticks.replaceChildren(...state.snapshots.filter((s) => s.year >= min).map((s) => {
     const tick = document.createElement('button');
     tick.type = 'button';
