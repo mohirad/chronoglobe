@@ -166,3 +166,95 @@ export function parseYear(text) {
   if (bc && (m[1] || m[4] === 'AD' || m[4] === 'CE')) return null;
   return bc ? -n : n;
 }
+
+// ---- territory labels -------------------------------------------------------
+
+const KM_PER_DEG = 111.32;
+
+// Approximate area of a [lon, lat] ring in km² (equirectangular, scaled by
+// the cosine of its mean latitude: plenty for ranking labels by size).
+export function ringAreaKm2(ring) {
+  let twice = 0; let lat = 0;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    twice += (ring[j][0] * ring[i][1]) - (ring[i][0] * ring[j][1]);
+    lat += ring[i][1];
+  }
+  const cos = Math.cos((lat / ring.length) * Math.PI / 180);
+  return Math.abs(twice / 2) * KM_PER_DEG * KM_PER_DEG * cos;
+}
+
+function inRing([x, y], ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i]; const [xj, yj] = ring[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+// Inside the outer ring and outside every hole.
+export function pointInPolygon(pt, polygon) {
+  return inRing(pt, polygon[0]) && !polygon.slice(1).some((hole) => inRing(pt, hole));
+}
+
+// A point inside a polygon to hang its label on. The centroid when it falls
+// inside; otherwise (C-shapes, rings around a lake) the middle of the widest
+// stretch of land along a few horizontal lines through the shape.
+export function labelPoint(polygon) {
+  const outer = polygon[0];
+  let a = 0; let cx = 0; let cy = 0;
+  for (let i = 0, j = outer.length - 1; i < outer.length; j = i++) {
+    const f = outer[j][0] * outer[i][1] - outer[i][0] * outer[j][1];
+    a += f; cx += (outer[j][0] + outer[i][0]) * f; cy += (outer[j][1] + outer[i][1]) * f;
+  }
+  const centroid = a ? [cx / (3 * a), cy / (3 * a)] : outer[0];
+  if (pointInPolygon(centroid, polygon)) return centroid;
+
+  let minY = Infinity; let maxY = -Infinity;
+  for (const [, y] of outer) { minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
+  let best = null; let bestWidth = -1;
+  for (const y of [centroid[1], ...[0.2, 0.35, 0.5, 0.65, 0.8].map((t) => minY + t * (maxY - minY))]) {
+    const xs = [];
+    for (const ring of polygon) {
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i]; const [xj, yj] = ring[j];
+        if ((yi > y) !== (yj > y)) xs.push(xi + ((y - yi) * (xj - xi)) / (yj - yi));
+      }
+    }
+    xs.sort((p, q) => p - q);
+    for (let k = 0; k + 1 < xs.length; k += 2) {
+      const width = xs[k + 1] - xs[k];
+      if (width > bestWidth) { bestWidth = width; best = [(xs[k] + xs[k + 1]) / 2, y]; }
+    }
+  }
+  return best ?? outer[0];
+}
+
+// SUBJECTO sometimes names a cultural group rather than a ruler.
+const NOT_A_RULER = /hunter|gatherer|culture|peoples|tribes|nomad|pastoral|farmers|chiefdoms/i;
+
+// Label for one GeoJSON feature: its name for that year, the power that
+// controlled it when that's someone else, and where/how big to draw it.
+// Unnamed (unclaimed) land gets no label.
+export function featureLabel(feature) {
+  const p = feature.properties ?? {};
+  const g = feature.geometry;
+  const name = String(p.NAME ?? '').trim();
+  if (!name || !g) return null;
+  const polygons = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+  let biggest = null; let biggestArea = 0; let total = 0;
+  for (const poly of polygons) {
+    const area = ringAreaKm2(poly[0]);
+    total += area;
+    if (area > biggestArea) { biggestArea = area; biggest = poly; }
+  }
+  if (!biggest) return null;
+  const owner = String(p.SUBJECTO ?? '').trim();
+  const [lon, lat] = labelPoint(biggest);
+  return {
+    name,
+    ruler: owner && owner !== name && !NOT_A_RULER.test(owner) ? owner : null,
+    lon, lat,
+    areaKm2: biggestArea, totalKm2: total,
+  };
+}

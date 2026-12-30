@@ -1,6 +1,6 @@
 /* global Cesium */
 import {
-  formatYear, snapshotFor, neighbourSnapshot, sortSnapshots, stepYear, hueFor, sliderFraction, parseYear,
+  formatYear, snapshotFor, neighbourSnapshot, sortSnapshots, stepYear, hueFor, sliderFraction, parseYear, featureLabel,
 } from './timeline.js';
 import {
   loadSnapshotIndex, loadSnapshotGeoJson, loadEvents, articleTitle, wikiForTitle, wikiForName, searchEntities, entityPlace,
@@ -72,11 +72,20 @@ function setStatus(text) {
 }
 
 // Shapes hidden because another shape in the same snapshot already covers
-// that place (scripts/overlaps.py); the header toggle shows them again.
+// that place (scripts/overlaps.py); the settings toggle shows them again.
 function applyOverlapVisibility(ds) {
   for (const entity of ds.entities.values) {
     if (entity.properties?._overlap?.getValue()) entity.show = ui.overlaps.checked;
   }
+  for (const label of ds.overlapLabels ?? []) label.show = ui.overlaps.checked;
+  if (ds === state.shownLayer) updateLabelFacing();
+}
+
+// A border layer and its name labels are removed together.
+function removeLayer(ds) {
+  if (state.shownLayer === ds) state.shownLayer = null;
+  if (ds.labels) viewer.scene.primitives.remove(ds.labels); // also destroys it
+  viewer.dataSources.remove(ds, true);
 }
 
 // ---- border layers: built hidden ahead of time, swapped in instantly ------
@@ -129,7 +138,10 @@ function whenGeometryReady(ds, isCancelled, timeoutMs = 20000) {
 // Add a layer hidden and wait until its geometry is built.
 async function prepare(entry, options) {
   const ds = await buildLayer(entry.snapshot, options);
-  if (entry.cancelled) return null;
+  if (entry.cancelled) {
+    if (ds.labels) viewer.scene.primitives.remove(ds.labels);
+    return null;
+  }
   ds.show = false;
   entry.pending.push(ds);
   await viewer.dataSources.add(ds);
@@ -193,8 +205,8 @@ function cancelBuild(entry) {
   for (const ds of [...entry.pending, entry.draft]) {
     if (!ds) continue;
     // Don't blank the globe: a draft on screen stays until the next year shows.
-    if (ds.show) { if (lingering && lingering !== ds) viewer.dataSources.remove(lingering, true); lingering = ds; }
-    else viewer.dataSources.remove(ds, true);
+    if (ds.show) { if (lingering && lingering !== ds) removeLayer(lingering); lingering = ds; }
+    else removeLayer(ds);
   }
   entry.pending = [];
   entry.draft = null;
@@ -218,7 +230,7 @@ async function runBuild(entry, { draft = false } = {}) {
     entry.resolveFirst(ds); // no-op if the draft already answered
     entry.resolve(ds);
     if (state.shown === entry.snapshot) displayLayer(ds); // upgrade the draft in place
-    if (entry.draft) { viewer.dataSources.remove(entry.draft, true); entry.draft = null; }
+    if (entry.draft) { removeLayer(entry.draft); entry.draft = null; }
     evictOldLayers();
   } catch (err) {
     entry.rejectFirst(err);
@@ -234,7 +246,7 @@ function evictOldLayers() {
   prepared.sort((a, b) => a.used - b.used);
   while (prepared.length > MAX_PREPARED - 1) {
     const old = prepared.shift();
-    viewer.dataSources.remove(old.ds, true);
+    removeLayer(old.ds);
     layerCache.delete(old.snapshot.filename);
   }
 }
@@ -285,17 +297,103 @@ async function buildLayer(snapshot, { draft = false } = {}) {
       entity.polygon.outlineColor = Cesium.Color.WHITE.withAlpha(owner ? 0.7 : 0.15);
     }
   }
+  if (!draft) addLabels(ds, geojson);
   applyOverlapVisibility(ds);
   return ds;
 }
 
+// ---- territory name labels --------------------------------------------------
+//
+// Each named territory gets its name for that year, plus the power that
+// controlled it when that's someone else ("Lombardy" / "Austrian Empire").
+// Labels only appear once the camera is close enough for the territory to be
+// a reasonable size on screen, so the overview shows empires and zooming in
+// reveals provinces and peoples.
+
+const LABEL_OUTLINE = Cesium.Color.BLACK.withAlpha(0.85);
+const RULER_COLOR = Cesium.Color.fromCssColorString('#f2d48a');
+
+function labelRange(areaKm2) {
+  // Visible up to ~15× the territory's width away, but never less than 500 km.
+  return Math.max(500_000, 15 * Math.sqrt(areaKm2) * 1000);
+}
+
+function addLabels(ds, geojson) {
+  const labels = new Cesium.LabelCollection({ scene: viewer.scene });
+  labels.show = false;
+  ds.labels = labels;
+  ds.overlapLabels = [];
+  ds.labelItems = []; // { label, position, normal, overlap } for horizon culling
+  const scale = new Cesium.NearFarScalar(1.5e6, 1.0, 2.0e7, 0.75);
+  for (const feature of geojson.features) {
+    const info = featureLabel(feature);
+    if (!info) continue;
+    const big = info.totalKm2 > 1_500_000;
+    const position = Cesium.Cartesian3.fromDegrees(info.lon, info.lat);
+    const range = new Cesium.DistanceDisplayCondition(0, labelRange(info.totalKm2));
+    const common = {
+      position, distanceDisplayCondition: range, scaleByDistance: scale,
+      style: Cesium.LabelStyle.FILL_AND_OUTLINE, outlineColor: LABEL_OUTLINE, outlineWidth: 3,
+      horizontalOrigin: Cesium.HorizontalOrigin.CENTER, verticalOrigin: Cesium.VerticalOrigin.CENTER,
+    };
+    const made = [labels.add({
+      ...common,
+      text: big ? info.name.toUpperCase() : info.name,
+      font: big ? '700 15px -apple-system, "Segoe UI", sans-serif' : '600 12px -apple-system, "Segoe UI", sans-serif',
+      fillColor: Cesium.Color.WHITE,
+      pixelOffset: new Cesium.Cartesian2(0, info.ruler ? -7 : 0),
+    })];
+    if (info.ruler) {
+      made.push(labels.add({
+        ...common,
+        text: `(${info.ruler})`,
+        font: 'italic 600 11.5px -apple-system, "Segoe UI", sans-serif',
+        fillColor: RULER_COLOR,
+        pixelOffset: new Cesium.Cartesian2(0, 8),
+      }));
+    }
+    const overlap = Boolean(feature.properties?._overlap);
+    if (overlap) ds.overlapLabels.push(...made);
+    const normal = Cesium.Ellipsoid.WGS84.geodeticSurfaceNormal(position, new Cesium.Cartesian3());
+    for (const label of made) ds.labelItems.push({ label, position, normal, overlap });
+  }
+  viewer.scene.primitives.add(labels);
+}
+
+// Hide labels on the far side of the globe and close to its edge, where they
+// would be squashed or cut off. Re-run whenever the camera moves.
+const scratchToCamera = new Cesium.Cartesian3();
+function updateLabelFacing() {
+  const ds = state.shownLayer;
+  if (!ds?.labelItems || viewer.scene.mode !== Cesium.SceneMode.SCENE3D) {
+    if (ds?.labelItems) for (const item of ds.labelItems) item.label.show = !item.overlap || ui.overlaps.checked;
+    return;
+  }
+  const cam = viewer.camera.positionWC;
+  for (const item of ds.labelItems) {
+    Cesium.Cartesian3.subtract(cam, item.position, scratchToCamera);
+    Cesium.Cartesian3.normalize(scratchToCamera, scratchToCamera);
+    const facing = Cesium.Cartesian3.dot(item.normal, scratchToCamera) > 0.2;
+    item.label.show = facing && (!item.overlap || ui.overlaps.checked);
+  }
+}
+viewer.camera.percentageChanged = 0.02;
+viewer.camera.changed.addEventListener(updateLabelFacing);
+viewer.camera.moveEnd.addEventListener(updateLabelFacing);
+viewer.scene.morphComplete.addEventListener(updateLabelFacing);
+
 // Make `ds` the only visible border layer, in one synchronous step.
 function displayLayer(ds) {
-  if (lingering && lingering !== ds) { viewer.dataSources.remove(lingering, true); lingering = null; }
+  if (lingering && lingering !== ds) { removeLayer(lingering); lingering = null; }
   for (const entry of layerCache.values()) {
-    if (entry.ds) entry.ds.show = entry.ds === ds;
-    if (entry.draft) entry.draft.show = entry.draft === ds;
+    for (const layer of [entry.ds, entry.draft]) {
+      if (!layer) continue;
+      layer.show = layer === ds;
+      if (layer.labels) layer.labels.show = layer === ds;
+    }
   }
+  state.shownLayer = ds;
+  updateLabelFacing();
   viewer.dataSources.raiseToTop(eventLayer);
 }
 

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  formatYear, historicalScore, parseWikidataYear, firstClaim, sliderFraction, snapshotFor, neighbourSnapshot, stepYear, wikidataYearStart, eventsQuery, dedupeEvents, hueFor, simplifyRing, simplifyGeoJson, parseYear,
+  formatYear, historicalScore, parseWikidataYear, firstClaim, sliderFraction, snapshotFor, neighbourSnapshot, stepYear, wikidataYearStart, eventsQuery, dedupeEvents, hueFor, simplifyRing, simplifyGeoJson, parseYear, ringAreaKm2, pointInPolygon, labelPoint, featureLabel,
 } from '../js/timeline.js';
 
 const snaps = [{ year: -500 }, { year: 1 }, { year: 1492 }, { year: 1500 }];
@@ -130,4 +130,37 @@ test('parseYear reads typed BC/AD years', () => {
   assert.equal(parseYear('0'), null);
   assert.equal(parseYear('AD 500 BC'), null);
   assert.equal(parseYear('soon'), null);
+});
+
+test('ringAreaKm2 is about right for a 1°×1° square at the equator', () => {
+  const area = ringAreaKm2([[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]);
+  assert.ok(area > 12000 && area < 12500, String(area));
+});
+
+test('labelPoint uses the centroid when it is inside the shape', () => {
+  const sq = [[[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]]];
+  assert.deepEqual(labelPoint(sq).map((v) => Math.round(v * 10) / 10), [2, 2]);
+});
+
+test('labelPoint stays inside a C-shaped territory', () => {
+  // A "C": the centroid falls in the empty bite on the right.
+  const c = [[[0, 0], [10, 0], [10, 2], [2, 2], [2, 8], [10, 8], [10, 10], [0, 10], [0, 0]]];
+  const pt = labelPoint(c);
+  assert.ok(pointInPolygon(pt, c), JSON.stringify(pt));
+});
+
+test('labelPoint avoids a hole (territory around a lake)', () => {
+  const donut = [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]], [[3, 3], [7, 3], [7, 7], [3, 7], [3, 3]]];
+  assert.ok(pointInPolygon(labelPoint(donut), donut));
+});
+
+test('featureLabel names the ruler only when it is a different polity', () => {
+  const geom = { type: 'MultiPolygon', coordinates: [[[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]], [[[5, 5], [9, 5], [9, 9], [5, 9], [5, 5]]]] };
+  const lombardy = featureLabel({ properties: { NAME: 'Lombardy', SUBJECTO: 'Austrian Empire' }, geometry: geom });
+  assert.equal(lombardy.name, 'Lombardy');
+  assert.equal(lombardy.ruler, 'Austrian Empire');
+  assert.ok(lombardy.lon > 5 && lombardy.lat > 5, 'placed on the biggest part');
+  assert.equal(featureLabel({ properties: { NAME: 'France', SUBJECTO: 'France' }, geometry: geom }).ruler, null);
+  assert.equal(featureLabel({ properties: { NAME: 'Mapuche', SUBJECTO: 'Andean hunter-gatherers' }, geometry: geom }).ruler, null);
+  assert.equal(featureLabel({ properties: { NAME: null }, geometry: geom }), null);
 });
