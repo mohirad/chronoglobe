@@ -1,6 +1,6 @@
 /* global Cesium */
 import {
-  formatYear, snapshotFor, neighbourSnapshot, sortSnapshots, stepYear, hueFor, sliderFraction, parseYear, featureLabel, densifyRing, assignColors, ringAreaKm2,
+  formatYear, snapshotFor, neighbourSnapshot, sortSnapshots, stepYear, hueFor, sliderFraction, parseYear, featureLabel, assignColors, ringAreaKm2,
 } from './timeline.js';
 import {
   loadSnapshotIndex, loadSnapshotGeoJson, loadEvents, articleTitle, wikiForTitle, wikiForName, searchEntities, entityPlace,
@@ -81,7 +81,7 @@ function applyOverlapVisibility(ds) {
   for (const entity of ds.entities.values) {
     if (entity.properties?._overlap?.getValue()) entity.show = ui.overlaps.checked;
   }
-  for (const item of [...(ds.overlapLabels ?? []), ...(ds.overlapBorders ?? [])]) item.show = ui.overlaps.checked;
+  for (const item of [...(ds.overlapLabels ?? [])]) item.show = ui.overlaps.checked;
   if (ds === state.shownLayer) updateLabelFacing();
 }
 
@@ -298,8 +298,8 @@ async function buildLayer(snapshot, { draft = false } = {}) {
     entity.polygon.material = owner && color
       ? Cesium.Color.fromCssColorString(color).withAlpha(FILL_ALPHA)
       : Cesium.Color.WHITE.withAlpha(0.05);
-    // The GeoJSON loader turns on (yellow) outlines by default; borders are
-    // drawn as polylines instead, and outlines are the slowest part to build.
+    // The GeoJSON loader turns on (yellow) outlines by default; they clutter
+    // the globe and are the slowest part to build.
     entity.polygon.outline = false;
     // GeoJSON defaults to rhumb lines, which are infinitely long at the poles
     // (Antarctica) and crash Cesium's renderer.
@@ -313,10 +313,7 @@ async function buildLayer(snapshot, { draft = false } = {}) {
       entity.polygon.height = 0;
     }
   }
-  if (!draft) {
-    addBorders(ds, geojson);
-    addLabels(ds, geojson);
-  }
+  if (!draft) addLabels(ds, geojson);
   applyOverlapVisibility(ds);
   return ds;
 }
@@ -347,75 +344,44 @@ function territoryColors(snapshot, geojson) {
 
 // ---- borders -------------------------------------------------------------
 //
-// Cesium's polygon outlines are 1 px, aliased, and the slowest part of a
-// build. Borders are instead drawn as screen-space polylines: a soft dark
-// casing under a crisp light line, the way modern web maps draw them.
-// Long edges are densified so the straight 3D segments hug the globe.
+// No border lines: from afar hundreds of outlines turn into noise. Territories
+// are told apart by their fill colours (neighbours never share one), and the
+// territory under the pointer lights up.
 
 const FILL_ALPHA = 0.46;
-const BORDER_HEIGHT = 250; // metres above the fills, so lines draw on top
-const CASING_HEIGHT = 120;
-const borderLine = Cesium.Material.fromType('Color', { color: Cesium.Color.fromCssColorString('#f4f1ea') });
-const borderCasing = Cesium.Material.fromType('Color', { color: Cesium.Color.fromBytes(10, 14, 24, 140) });
-
-function ringPositions(ring, height) {
-  const flat = [];
-  for (const [lon, lat] of densifyRing(ring, 0.5)) flat.push(lon, lat, height);
-  return Cesium.Cartesian3.fromDegreesArrayHeights(flat);
-}
-
-function addBorders(ds, geojson) {
-  const casing = new Cesium.PolylineCollection();
-  const lines = new Cesium.PolylineCollection();
-  casing.show = false; lines.show = false;
-  ds.borderRings = new Map(); // feature index → [[lon, lat], …] rings
-  ds.overlapBorders = [];
-  for (const f of geojson.features) {
-    const g = f.geometry;
-    if (!g || !String(f.properties?.NAME ?? '').trim()) continue; // no lines around unclaimed land
-    const polygons = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
-    const rings = [];
-    for (const polygon of polygons) {
-      for (const ring of polygon) {
-        if (ring.length < 4) continue;
-        rings.push(ring);
-        const made = [
-          casing.add({ positions: ringPositions(ring, CASING_HEIGHT), width: 3.5, material: borderCasing }),
-          lines.add({ positions: ringPositions(ring, BORDER_HEIGHT), width: 1.25, material: borderLine }),
-        ];
-        if (f.properties._overlap) ds.overlapBorders.push(...made);
-      }
-    }
-    ds.borderRings.set(f.properties._fid, rings);
-  }
-  viewer.scene.primitives.add(casing);
-  viewer.scene.primitives.add(lines);
-  ds.primitives.push(casing, lines);
-}
+const HOVER_ALPHA = 0.8;
 
 // ---- hover highlight -------------------------------------------------------
+//
+// The fills are batched into a few big primitives, so changing an entity's
+// material would rebuild the whole layer. Instead the hovered shape's
+// per-instance colour is changed directly on the primitive, which is instant.
 
-const hoverLines = viewer.scene.primitives.add(new Cesium.PolylineCollection());
-const hoverMaterial = Cesium.Material.fromType('Color', { color: Cesium.Color.fromCssColorString('#f2c14e') });
-let hovered = null;
+let hovered = null; // { key, primitive, attributes, color }
+
+function restoreHover() {
+  if (hovered && !hovered.primitive.isDestroyed()) hovered.attributes.color = hovered.color;
+  hovered = null;
+}
 
 function clearHover() {
-  hoverLines.removeAll();
-  hovered = null;
+  restoreHover();
   viewer.canvas.style.cursor = '';
 }
 
-function setHover(entity) {
-  const fid = entity?.properties?._fid?.getValue();
-  const key = entity ? `${state.shownLayer?.name}:${fid}` : null;
-  if (key === hovered) return;
-  hoverLines.removeAll();
-  hovered = key;
+function setHover(picked) {
+  const entity = picked?.id;
+  const key = entity ? `${state.shownLayer?.name}:${entity.id}` : null;
+  if (key === hovered?.key) return;
+  restoreHover();
   viewer.canvas.style.cursor = entity ? 'pointer' : '';
-  const rings = entity && state.shownLayer?.borderRings?.get(fid);
-  for (const ring of rings ?? []) {
-    hoverLines.add({ positions: ringPositions(ring, BORDER_HEIGHT + 150), width: 3, material: hoverMaterial });
-  }
+  const attributes = entity && picked.primitive?.getGeometryInstanceAttributes?.(entity);
+  if (!attributes?.color) return;
+  const color = attributes.color.slice(); // [r, g, b, a] bytes
+  const base = Cesium.Color.fromBytes(color[0], color[1], color[2]);
+  const lit = Cesium.Color.lerp(base, Cesium.Color.WHITE, 0.25, new Cesium.Color()).withAlpha(HOVER_ALPHA);
+  attributes.color = Cesium.ColorGeometryInstanceAttribute.toValue(lit);
+  hovered = { key, primitive: picked.primitive, attributes, color };
 }
 
 let hoverPending = null;
@@ -426,7 +392,7 @@ viewer.screenSpaceEventHandler.setInputAction((move) => {
     const picked = viewer.scene.pick(move.endPosition);
     const entity = picked?.id instanceof Cesium.Entity ? picked.id : null;
     if (entity?.properties?.event) { setHover(null); viewer.canvas.style.cursor = 'pointer'; return; }
-    setHover(entity?.polygon && entity.properties?.NAME?.getValue() ? entity : null);
+    setHover(entity?.polygon && entity.properties?.NAME?.getValue() ? picked : null);
   }, 60);
 }, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
 
