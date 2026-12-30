@@ -25,13 +25,20 @@
       <button id="settings-btn" class="icon" aria-label="Settings" aria-expanded="false" title="Settings">⚙</button>
       <div id="settings-menu" class="menu" hidden>
         <label><input id="live" type="checkbox" checked> Live Wikidata events</label>
-        <label title="Show shapes that are hidden because another shape in the same year already covers that place"><input id="show-overlaps" type="checkbox"> Show overlapping shapes</label>
+        <label class="select">Borders
+          <select id="border-source">
+            <option value="yearly">Year by year</option>
+            <option value="snapshots">Detailed snapshots</option>
+          </select>
+        </label>
+        <label id="overlaps-option" title="Show shapes that are hidden because another shape in the same year already covers that place"><input id="show-overlaps" type="checkbox"> Show overlapping shapes</label>
         <dl class="keys">
           <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>one year back / forward</dd>
           <dt><kbd>⇧</kbd> + <kbd>←</kbd><kbd>→</kbd></dt><dd>ten years</dd>
-          <dt><kbd>[</kbd><kbd>]</kbd></dt><dd>previous / next border snapshot</dd>
+          <dt><kbd>[</kbd><kbd>]</kbd></dt><dd>previous / next border change</dd>
           <dt><kbd>Space</kbd></dt><dd>play / pause</dd>
         </dl>
+        <p id="border-credit" class="credit"></p>
       </div>
     </div>
   </header>

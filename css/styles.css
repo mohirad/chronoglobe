@@ -56,6 +56,13 @@ button { font: inherit; color: inherit; }
 .menu[hidden] { display: none; }
 .menu label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
 .menu input { accent-color: var(--accent); }
+.menu label[hidden] { display: none; }
+.menu label.select { justify-content: space-between; }
+.menu select {
+  font: inherit; color: inherit; background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; cursor: pointer;
+}
+.menu .credit { margin: 0; color: var(--muted); font-size: 11px; }
 .keys {
   display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center;
   margin: 2px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px;

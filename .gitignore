@@ -2,5 +2,7 @@
 __pycache__/
 # re-downloadable with `npm run fetch-data` (~80 MB)
 data/basemaps/
+# re-creatable with `npm run fetch-yearly` (~100 MB)
+data/cliopatria/
 # generated with `npm run export-kml` / `npm run export-timeline`
 exports/

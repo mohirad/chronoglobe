@@ -133,3 +133,58 @@ class Overlaps(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+import fetch_cliopatria as clio  # noqa: E402
+
+
+def clio_row(i, name, start, end, kind="POLITY", member_of=""):
+    return {"_i": i, "Name": name, "FromYear": start, "ToYear": end, "Type": kind,
+            "MemberOf": member_of, "Wikipedia": name, "Wikidata": ""}
+
+
+class CliopatriaTests(unittest.TestCase):
+    def test_periods_cover_starts_and_day_after_ends_without_year_zero(self):
+        rows = [clio_row(0, "A", -10, -1), clio_row(1, "B", 1, 5)]
+        self.assertEqual(clio.period_starts(rows), [-10, 1, 6])
+
+    def test_umbrella_becomes_ruler_and_is_not_drawn(self):
+        rows = [
+            clio_row(0, "(British Empire)", 1800, 1900),
+            clio_row(1, "United Kingdom", 1800, 1900, member_of="(British Empire)"),
+            clio_row(2, "British Empire", 1800, 1900, member_of="(British Empire)"),
+        ]
+        out = {p["NAME"]: p for _, p in clio.territories(rows, 1815)}
+        self.assertEqual(set(out), {"United Kingdom", "British Empire"})
+        self.assertEqual(out["United Kingdom"]["SUBJECTO"], "British Empire")
+        self.assertEqual(out["British Empire"]["SUBJECTO"], "")  # not its own ruler
+
+    def test_groupings_are_part_of_not_rulers(self):
+        rows = [
+            clio_row(0, "(Warring States China)", -400, -300),
+            clio_row(1, "Qin", -400, -300, member_of="(Warring States China)"),
+        ]
+        [(_, qin)] = clio.territories(rows, -350)
+        self.assertEqual((qin["SUBJECTO"], qin["PARTOF"]), ("", "Warring States China"))
+
+    def test_subject_relation_sets_ruler(self):
+        rows = [
+            clio_row(0, "Joseon", 1400, 1500),
+            clio_row(1, "(Joseon nominally subject to Ming Dynasty)", 1400, 1500, kind="RELATION"),
+        ]
+        [(_, joseon)] = clio.territories(rows, 1450)
+        self.assertEqual(joseon["SUBJECTO"], "Ming Dynasty")
+
+    def test_container_mostly_covered_by_others_is_dropped(self):
+        big = {"type": "MultiPolygon", "coordinates": [[SQUARE]]}
+        left = {"type": "MultiPolygon", "coordinates": [[[[0, 0], [6, 0], [6, 10], [0, 10], [0, 0]]]]}
+        right = {"type": "MultiPolygon", "coordinates": [[[[6, 0], [10, 0], [10, 10], [6, 10], [6, 0]]]]}
+        tiny = {"type": "MultiPolygon", "coordinates": [[[[1, 1], [2, 1], [2, 2], [1, 2], [1, 1]]]]}
+        cells = {i: clio.raster_cells(g) for i, g in enumerate([big, left, right, tiny])}
+        shapes = [(0, {"NAME": "League", "PARTOF": ""}), (1, {"NAME": "L", "PARTOF": ""}), (2, {"NAME": "R", "PARTOF": ""})]
+        kept, dropped = clio.drop_containers(shapes, cells)
+        self.assertEqual(dropped, {0: "League"})
+        self.assertEqual([p["PARTOF"] for _, p in kept], ["League", "League"])
+        # A big shape with only a small enclave inside stays.
+        kept, dropped = clio.drop_containers([(0, {"NAME": "France", "PARTOF": ""}), (3, {"NAME": "Monaco", "PARTOF": ""})], cells)
+        self.assertEqual(dropped, {})

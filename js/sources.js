@@ -14,23 +14,36 @@ const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
 const WIKI_REST ='https://en.wikipedia.org/w/rest.php/v1';
 const WIKI_SUMMARY = 'https://en.wikipedia.org/api/rest_v1/page/summary/';
 
+// Two border sources:
+//  - "yearly": Cliopatria (Seshat, CC BY 4.0), ~500 periods so borders change
+//    from year to year; made by scripts/fetch_cliopatria.py.
+//  - "snapshots": historical-basemaps (GPL-3.0), ~55 detailed snapshots that
+//    also map peoples and cultural areas; GitHub is the fallback copy.
+export const BORDER_SOURCES = {
+  yearly: { roots: ['data/cliopatria/'], label: 'Cliopatria (Seshat), CC BY 4.0' },
+  snapshots: { roots: [LOCAL_BASEMAPS, REMOTE_BASEMAPS], label: 'historical-basemaps, GPL-3.0' },
+};
+
 let basemapRoot = LOCAL_BASEMAPS;
 let queryTemplate = null;
 
-// Prefer the copy downloaded by scripts/fetch_basemaps.py; fall back to
-// GitHub so the app still works before the data has been fetched.
-export async function loadSnapshotIndex() {
-  for (const root of [LOCAL_BASEMAPS, REMOTE_BASEMAPS]) {
-    try {
-      const res = await fetch(`${root}index.json`);
-      if (!res.ok) continue;
-      basemapRoot = root;
-      return { years: (await res.json()).years, local: root === LOCAL_BASEMAPS };
-    } catch {
-      // try next root
+// Index of the chosen source, falling back to the other one if it hasn't
+// been downloaded. Returns which source was actually used.
+export async function loadSnapshotIndex(preferred = 'yearly') {
+  const order = preferred === 'snapshots' ? ['snapshots', 'yearly'] : ['yearly', 'snapshots'];
+  for (const source of order) {
+    for (const root of BORDER_SOURCES[source].roots) {
+      try {
+        const res = await fetch(`${root}index.json`);
+        if (!res.ok) continue;
+        basemapRoot = root;
+        return { years: (await res.json()).years, local: root !== REMOTE_BASEMAPS, source };
+      } catch {
+        // try next root
+      }
     }
   }
-  throw new Error('Could not load the historical-basemaps index (offline?)');
+  throw new Error('Could not load any border data (offline?)');
 }
 
 // Feature indexes to hide per snapshot (scripts/overlaps.py). Missing when

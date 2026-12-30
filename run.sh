@@ -14,6 +14,11 @@ if [ ! -f data/basemaps/overlaps.json ]; then
   python3 scripts/overlaps.py > /dev/null
 fi
 
+if [ ! -f data/cliopatria/index.json ]; then
+  echo "==> downloading year-by-year border data (first run only, ~50 MB)"
+  python3 scripts/fetch_cliopatria.py
+fi
+
 PORT="${PORT:-8090}"
 echo "==> ChronoGlobe at http://localhost:$PORT  (Ctrl+C to stop)"
 (sleep 1 && open "http://localhost:$PORT") &

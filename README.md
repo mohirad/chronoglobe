@@ -9,13 +9,14 @@ It's a static web app with no build step. The globe is [CesiumJS](https://cesium
 Requires Python 3.9+. Node 18+ is only needed for `npm` shortcuts and the JS tests.
 
 ```bash
-./run.sh          # first run downloads the border data (~70 MB), then opens http://localhost:8090
+./run.sh          # first run downloads the border data (~120 MB), then opens http://localhost:8090
 ```
 
 Or step by step:
 
 ```bash
-npm run fetch-data     # download border snapshots into data/basemaps/ (git-ignored)
+npm run fetch-yearly   # download year-by-year borders into data/cliopatria/ (git-ignored, ~1 min)
+npm run fetch-data     # download detailed border snapshots into data/basemaps/ (git-ignored)
 npm start              # serve on http://localhost:8090
 npm test               # JS + Python unit tests
 ```
@@ -29,7 +30,7 @@ Opening `index.html` directly with `file://` won't work, because browsers block 
 - **Keyboard:** ← / → step one year (hold Shift for ten), [ / ] jump between snapshots, Space plays or pauses. The ⚙ menu lists these too.
 - **Play:** ▶ animates through time; the chip next to it cycles through 1, 10, 25 or 100 years per step. While playing, only saved events are shown; live Wikidata lookups resume when you pause.
 - **Settings (⚙):** turn live Wikidata event lookups on or off, and show the overlapping shapes that are normally hidden.
-- **Borders:** the data has about 50 border snapshots (1492, 1815, 1914, …), not one per year. For in-between years the globe shows the latest earlier snapshot, and the label under the year says which one.
+- **Borders:** by default borders change year by year: there are about 500 border periods from 3400 BC to AD 2024, changing every year or two in modern times. The label under the year says how long the current borders last ("borders unchanged AD 1815 – AD 1819"), and [ ] jump to the previous or next change. In ⚙ → Borders you can switch to **Detailed snapshots** instead: about 55 years only (1492, 1815, 1914, …), but those also map peoples and cultural areas that the yearly data leaves blank.
 - **Names:** each territory is labelled with its name in that year. When another power controlled it, that power is shown underneath in gold, for example "Lombardy (Austrian Empire)" in 1815. Large states are labelled from far away and smaller ones appear as you zoom in. Labels on the far side of the globe are hidden. Labels are always drawn above the coloured shapes.
 - **Colours:** there are no border lines, so the globe stays clean from far away. Each power gets one colour for all of its land, including pieces cut off from the rest, and neighbouring powers always get different colours. Pointing at a territory lights it up.
 - **Territories:** click one to see its ruler or overlord, the precision of its border, and the best-matching Wikipedia article. Matching favours historical polities and peoples over modern towns with the same name. The panel also lists that year's events inside the territory's bounding area.
@@ -39,7 +40,8 @@ Opening `index.html` directly with `file://` won't work, because browsers block 
 
 | What | Source | License |
 | --- | --- | --- |
-| Historical borders | [aourednik/historical-basemaps](https://github.com/aourednik/historical-basemaps) | GPL-3.0 |
+| Year-by-year borders (default) | [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria), Seshat Global History Databank ([paper](https://doi.org/10.1038/s41597-025-04516-9)) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Detailed border snapshots | [aourednik/historical-basemaps](https://github.com/aourednik/historical-basemaps) | GPL-3.0 |
 | Events by year and place | [Wikidata](https://www.wikidata.org) query service | CC0 |
 | Country and event summaries | [Wikipedia REST API](https://en.wikipedia.org/api/rest_v1/) | CC BY-SA |
 | Base imagery | [NASA Blue Marble shaded relief and bathymetry](https://nasa-gibs.github.io/gibs-api-docs/) via GIBS, no modern roads or cities | public domain |
@@ -47,7 +49,9 @@ Opening `index.html` directly with `file://` won't work, because browsers block 
 
 **GeaCron:** [GeaCron](https://geacron.com/home-en/) was the original inspiration. Its maps are "All Rights Reserved", it has no public API, and it sells its vector database commercially, so this project doesn't scrape it. If you license that database, it can be added as another snapshot source in `js/sources.js` and `scripts/`.
 
-Historical borders are approximate, and each feature's `BORDERPRECISION` says how approximate. Check important claims against other sources.
+**Changes made to Cliopatria** (`scripts/fetch_cliopatria.py`): umbrella entities such as "(British Empire)" aren't drawn but become the ruler shown under their members; "X subject to Y" relations set Y as X's ruler; alliances and personal unions are left out; a shape that is mostly covered by other shapes is dropped and becomes their "part of"; coordinates are rounded to 0.001°.
+
+Historical borders are approximate; in the snapshot data each feature's `BORDERPRECISION` says how approximate. Check important claims against other sources.
 
 ### One layer per place
 

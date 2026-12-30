@@ -8,6 +8,7 @@
     "start": "python3 -m http.server 8090",
     "test": "node --test tests/*.test.js && python3 -m unittest discover -s tests",
     "fetch-data": "python3 scripts/fetch_basemaps.py",
+    "fetch-yearly": "python3 scripts/fetch_cliopatria.py",
     "fetch-events": "python3 scripts/fetch_events.py --snapshots",
     "export-kml": "python3 scripts/export_kml.py --all",
     "export-timeline": "python3 scripts/export_kml.py --timeline",

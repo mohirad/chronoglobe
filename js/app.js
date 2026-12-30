@@ -3,13 +3,13 @@ import {
   formatYear, snapshotFor, neighbourSnapshot, sortSnapshots, stepYear, hueFor, sliderFraction, parseYear, featureLabel, assignColors, ringAreaKm2,
 } from './timeline.js';
 import {
-  loadSnapshotIndex, loadSnapshotGeoJson, loadEvents, articleTitle, wikiForTitle, wikiForName, searchEntities, entityPlace,
+  BORDER_SOURCES, loadSnapshotIndex, loadSnapshotGeoJson, loadEvents, articleTitle, wikiForTitle, wikiForName, searchEntities, entityPlace,
 } from './sources.js';
 
 const $ = (id) => document.getElementById(id);
 const ui = {
   year: $('year'), slider: $('slider'), label: $('year-label'), snapshot: $('snapshot-label'),
-  status: $('status'), live: $('live'), panel: $('panel'), panelBody: $('panel-body'), overlaps: $('show-overlaps'),
+  status: $('status'), live: $('live'), panel: $('panel'), panelBody: $('panel-body'), overlaps: $('show-overlaps'), borderSource: $('border-source'),
   ticks: $('ticks'), play: $('play'), playStep: $('play-step'),
   search: $('search'), searchInput: $('search-input'), searchResults: $('search-results'),
   settingsBtn: $('settings-btn'), settingsMenu: $('settings-menu'), scaleMin: $('scale-min'),
@@ -555,6 +555,15 @@ async function refreshEvents(year) {
   }
 }
 
+function snapshotNote(snap) {
+  if (snap.end === undefined) {
+    return snap.year === state.year ? 'exact border snapshot' : `borders as of ${formatYear(snap.year)} (nearest earlier snapshot)`;
+  }
+  if (state.year > snap.end) return `borders as of ${formatYear(snap.end)} (latest data)`;
+  if (snap.year === snap.end) return 'borders for this year';
+  return `borders unchanged ${formatYear(snap.year)} – ${formatYear(snap.end)}`;
+}
+
 let eventsTimer = null;
 async function setYear(year) {
   const clamped = Math.max(state.snapshots[0].year, Math.min(year, MAX_YEAR));
@@ -562,10 +571,11 @@ async function setYear(year) {
   ui.slider.value = Math.max(Number(ui.slider.min), state.year);
   ui.label.textContent = formatYear(state.year);
   const snap = snapshotFor(state.year, state.snapshots);
-  for (const tick of ui.ticks.children) tick.classList.toggle('current', Number(tick.dataset.year) === snap.year);
-  ui.snapshot.textContent = snap.year === state.year
-    ? 'exact border snapshot'
-    : `borders as of ${formatYear(snap.year)} (nearest earlier snapshot)`;
+  // With thinned ticks, light the nearest tick at or before this snapshot.
+  let current = null;
+  for (const tick of ui.ticks.children) if (Number(tick.dataset.year) <= snap.year) current = tick;
+  for (const tick of ui.ticks.children) tick.classList.toggle('current', tick === current);
+  ui.snapshot.textContent = snapshotNote(snap);
   try {
     await showSnapshot(snap);
   } catch (err) {
@@ -611,22 +621,26 @@ async function showCountry(entity) {
   const overlapNote = get('_overlap')
     ? '<p class="muted">This shape overlaps another one in the same snapshot and is normally hidden (see “Overlaps”).</p>'
     : '';
-  const precision = { 1: 'approximate', 2: 'moderately precise', 3: 'set by international law' }[get('BORDERPRECISION')] || 'unknown';
+  const precision = { 1: 'approximate', 2: 'moderately precise', 3: 'set by international law' }[get('BORDERPRECISION')];
+  const from = get('FROM') && Number(get('FROM'));
+  const to = get('TO') && Number(get('TO'));
   const nearby = eventsInside(entity);
   openPanel(`
     <small>${escapeHtml(formatYear(state.year))} · territory</small>
     <h2>${escapeHtml(name)}</h2>
     <dl>
       ${get('SUBJECTO') && get('SUBJECTO') !== name ? `<dt>Ruled by / part of</dt><dd>${escapeHtml(get('SUBJECTO'))}</dd>` : ''}
-      ${get('PARTOF') && get('PARTOF') !== name ? `<dt>Cultural area</dt><dd>${escapeHtml(get('PARTOF'))}</dd>` : ''}
-      <dt>Border precision</dt><dd>${precision}</dd>
+      ${get('PARTOF') && get('PARTOF') !== name ? `<dt>${from ? 'Part of' : 'Cultural area'}</dt><dd>${escapeHtml(get('PARTOF'))}</dd>` : ''}
+      ${from ? `<dt>This border</dt><dd>${escapeHtml(from === to ? formatYear(from) : `${formatYear(from)} – ${formatYear(to)}`)}</dd>` : ''}
+      ${precision ? `<dt>Border precision</dt><dd>${precision}</dd>` : ''}
     </dl>
     ${overlapNote}
     <div id="wiki" class="muted">Loading Wikipedia…</div>
     <h3>Events in this area, ${escapeHtml(formatYear(state.year))}</h3>
     ${nearby.length ? `<ul class="events">${nearby.map((ev) => `<li><a href="#" data-event="${ev.id}">${escapeHtml(ev.label)}</a></li>`).join('')}</ul>`
       : '<p class="muted">None found for this year (events are matched by the territory’s bounding area).</p>'}`);
-  const w = await wikiForName(name).catch(() => null);
+  // Cliopatria names the exact article; historical-basemaps needs a search.
+  const w = await (get('WIKIPEDIA') ? wikiForTitle(get('WIKIPEDIA')) : wikiForName(name)).catch(() => null);
   const box = $('wiki');
   if (box) { box.classList.remove('muted'); box.innerHTML = wikiHtml(w, name); }
 }
@@ -746,11 +760,19 @@ document.addEventListener('keydown', (e) => {
 function drawTicks() {
   const min = Number(ui.slider.min);
   ui.scaleMin.textContent = formatYear(min);
-  ui.ticks.replaceChildren(...state.snapshots.filter((s) => s.year >= min).map((s) => {
+  // Year-by-year data has hundreds of border changes: keep ticks ≥ 0.6% apart.
+  let last = -Infinity;
+  const shown = state.snapshots.filter((s) => {
+    const f = sliderFraction(s.year, min, MAX_YEAR);
+    if (s.year < min || f - last < 0.006) return false;
+    last = f;
+    return true;
+  });
+  ui.ticks.replaceChildren(...shown.map((s) => {
     const tick = document.createElement('button');
     tick.type = 'button';
     tick.dataset.year = s.year;
-    tick.title = `Border snapshot: ${formatYear(s.year)}`;
+    tick.title = `Borders: ${formatYear(s.year)}`;
     tick.style.left = `${sliderFraction(s.year, min, MAX_YEAR) * 100}%`;
     tick.addEventListener('click', () => { stopPlaying(); setYear(s.year); });
     return tick;
@@ -883,12 +905,25 @@ ui.searchResults.addEventListener('mousedown', (e) => {
 
 ui.searchInput.addEventListener('blur', () => setTimeout(hideResults, 150));
 
+const BORDER_SOURCE_KEY = 'chronoglobe:borders';
+ui.borderSource.addEventListener('change', () => {
+  // Switching sources swaps every cached layer and the year index; a reload
+  // is the simplest way to do that cleanly.
+  localStorage.setItem(BORDER_SOURCE_KEY, ui.borderSource.value);
+  location.reload();
+});
+
 async function start() {
   try {
-    const { years, local } = await loadSnapshotIndex();
+    const wanted = localStorage.getItem(BORDER_SOURCE_KEY) || 'yearly';
+    const { years, local, source } = await loadSnapshotIndex(wanted);
     state.snapshots = sortSnapshots(years);
+    ui.borderSource.value = source;
+    $('overlaps-option').hidden = source !== 'snapshots'; // Cliopatria shapes don't overlap
+    $('border-credit').textContent = `Borders: ${BORDER_SOURCES[source].label}`;
     drawTicks();
-    if (!local) setStatus('Using borders from GitHub — run `npm run fetch-data` for an offline copy.');
+    if (source !== wanted) setStatus('Year-by-year borders not downloaded yet — run `npm run fetch-yearly`. Showing snapshots.');
+    else if (!local) setStatus('Using borders from GitHub — run `npm run fetch-data` for an offline copy.');
     await setYear(state.year);
   } catch (err) {
     setStatus(err.message);
