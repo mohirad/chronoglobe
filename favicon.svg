@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="sea" cx="38%" cy="34%" r="70%">
+      <stop offset="0" stop-color="#3f7fd0"/>
+      <stop offset="1" stop-color="#123468"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="38%" cy="34%" r="68%">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.45"/>
+    </radialGradient>
+    <clipPath id="globe"><circle cx="32" cy="32" r="21"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0e121c"/>
+  <circle cx="32" cy="32" r="21" fill="url(#sea)"/>
+  <g clip-path="url(#globe)" stroke="#f4f1ea" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M14 22 L24 18 L30 23 L27 31 L18 33 L12 28 Z" fill="#d65151"/>
+    <path d="M30 23 L40 17 L50 22 L46 31 L36 32 L27 31 Z" fill="#51d6c5"/>
+    <path d="M18 33 L27 31 L36 32 L34 42 L24 47 L16 41 Z" fill="#d6b751"/>
+    <path d="M36 32 L46 31 L54 36 L48 46 L34 42 Z" fill="#8951d6"/>
+  </g>
+  <circle cx="32" cy="32" r="21" fill="url(#shade)"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#f4f1ea" stroke-opacity="0.35" stroke-width="1"/>
+  <path d="M8.5 40 A26 26 0 0 1 49 11.5" fill="none" stroke="#f2c14e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M44.5 6.5 L54 9 L49 17.5 Z" fill="#f2c14e"/>
+</svg>
