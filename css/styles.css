@@ -82,3 +82,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color:
 /* keep Cesium's own widgets clear of our bar */
 .cesium-viewer-toolbar { top: 96px; }
 .cesium-viewer-bottom, .cesium-widget-credits { left: auto !important; right: 12px; }
+
+/* While a year's borders build: the chosen tick pulses and the label says so. */
+@keyframes pulse { 50% { opacity: 0.25; } }
+.loading-borders #ticks button.current { animation: pulse 0.8s ease-in-out infinite; }
+.loading-borders #snapshot-label::after { content: ' · loading borders…'; color: var(--accent); }

@@ -45,7 +45,6 @@ naturalEarth.brightness = 0.35;
 blueMarble.errorEvent.addEventListener(() => { naturalEarth.brightness = 1; });
 
 const { scene } = viewer;
-viewer.useBrowserRecommendedResolution = false; // render at full Retina resolution
 scene.highDynamicRange = false;
 scene.globe.showGroundAtmosphere = true;
 scene.skyAtmosphere.show = true;
@@ -80,18 +79,22 @@ function applyOverlapVisibility(ds) {
 
 // ---- border layers: built hidden ahead of time, swapped in instantly ------
 //
-// Turning GeoJSON into 3D geometry is the slow part of a year change (one to
-// a few seconds for a big snapshot). Cesium builds the geometry for a hidden
-// data source too, so layers are prepared in the background while the
-// current year stays on screen; showing a prepared layer takes one frame.
-// The neighbouring snapshots are prepared right after each change, so
-// stepping through time normally never waits.
+// Turning GeoJSON into 3D geometry is the slow part of a year change (about
+// 0.5–2 s for a big snapshot, mostly in Cesium's web workers). To hide it:
+//  - Cesium builds geometry for a hidden data source too, so the snapshots
+//    next to the current one are prepared in the background; showing a
+//    prepared layer takes one frame.
+//  - A year that isn't prepared first gets a rough draft (coarser shapes, no
+//    outlines) that builds 3–5x faster, and the full layer replaces it.
+//  - The previous year stays on screen until something new is ready.
 
 const MAX_PREPARED = 8; // ~15–35 MB each; older ones are dropped first
+const DRAFT_DEGREES = 0.1; // ~10 km shapes for the quick first draft
 const buildQueue = []; // background (prefetch) builds waiting their turn
 let backgroundBuilds = 0;
 let urgentEntry = null; // the year most recently asked for, while it builds
 let lastUsed = 0;
+let lingering = null; // a cancelled year's draft kept on screen until replaced
 
 // Cesium's own dataSourceDisplay.ready turns true before a hidden layer's
 // geometry exists, so check the layer's own primitives instead: built once
@@ -121,15 +124,36 @@ function whenGeometryReady(ds, isCancelled, timeoutMs = 20000) {
   });
 }
 
+// Add a layer hidden and wait until its geometry is built.
+async function prepare(entry, options) {
+  const ds = await buildLayer(entry.snapshot, options);
+  if (entry.cancelled) return null;
+  ds.show = false;
+  entry.pending.push(ds);
+  await viewer.dataSources.add(ds);
+  await whenGeometryReady(ds, () => entry.cancelled);
+  entry.pending = entry.pending.filter((x) => x !== ds);
+  return entry.cancelled ? null : ds;
+}
+
+function newEntry(snapshot) {
+  const entry = { snapshot, ds: null, draft: null, pending: [], used: 0 };
+  // `first` settles with whichever is ready first, the draft or the full
+  // layer; `ready` only with the full layer.
+  entry.first = new Promise((res, rej) => { entry.resolveFirst = res; entry.rejectFirst = rej; });
+  entry.ready = new Promise((res, rej) => { entry.resolve = res; entry.reject = rej; });
+  entry.first.catch(() => {});
+  entry.ready.catch(() => layerCache.delete(snapshot.filename)); // allow a retry
+  return entry;
+}
+
 // One entry per snapshot, so overlapping requests share a single build and
-// can never add two copies of a layer.
+// can never add two copies of a layer. Resolves with the first thing that
+// can be shown: the full layer if prepared, otherwise the draft.
 function loadLayer(snapshot, { urgent = false } = {}) {
   let entry = layerCache.get(snapshot.filename);
   if (!entry) {
-    let resolve; let reject;
-    const ready = new Promise((res, rej) => { resolve = res; reject = rej; });
-    entry = { snapshot, ready, resolve, reject, ds: null, used: 0 };
-    ready.catch(() => layerCache.delete(snapshot.filename)); // allow a retry
+    entry = newEntry(snapshot);
     layerCache.set(snapshot.filename, entry);
     if (!urgent) buildQueue.push(entry);
   }
@@ -139,26 +163,23 @@ function loadLayer(snapshot, { urgent = false } = {}) {
     // years a fast slider drag passed over); prefetchAround re-queues the
     // useful neighbours once this year is on screen.
     for (const other of buildQueue.splice(0)) {
-      if (other === entry) continue;
-      layerCache.delete(other.snapshot.filename);
-      other.reject(new DOMException('Superseded by a newer year', 'AbortError'));
+      if (other !== entry) cancelBuild(other);
     }
-    // A previous urgent request that is still building is no longer wanted
-    // either: stop it before it adds (or while it builds) its geometry.
+    // A previous urgent request that is still building is no longer wanted.
     if (urgentEntry && urgentEntry !== entry && !urgentEntry.ds) cancelBuild(urgentEntry);
     urgentEntry = entry.ds ? null : entry;
-    // Start at once rather than wait behind a background build.
-    if (!entry.ds && !entry.building) runBuild(entry);
+    if (!entry.ds && !entry.building) runBuild(entry, { draft: true });
   }
   pumpBuilds();
-  return entry.ready;
+  // `first` may have settled with a draft that has since been replaced and
+  // destroyed, so hand back the full layer whenever there is one.
+  return entry.ds ? Promise.resolve(entry.ds) : entry.first;
 }
 
-// Background builds run one at a time so they never compete much with
-// rotating the globe; an urgent build (the year the user asked for) starts
-// immediately alongside whatever is in progress.
+// Background builds run one at a time, and wait while the year the user
+// asked for is building, so they never slow that one down.
 function pumpBuilds() {
-  while (backgroundBuilds < 1 && buildQueue.length) {
+  while (backgroundBuilds < 1 && !urgentEntry && buildQueue.length) {
     backgroundBuilds++;
     runBuild(buildQueue.shift()).finally(() => { backgroundBuilds--; pumpBuilds(); });
   }
@@ -167,29 +188,42 @@ function pumpBuilds() {
 function cancelBuild(entry) {
   entry.cancelled = true;
   layerCache.delete(entry.snapshot.filename);
-  if (entry.pendingDs) viewer.dataSources.remove(entry.pendingDs, true);
-  entry.reject(new DOMException('Superseded by a newer year', 'AbortError'));
+  for (const ds of [...entry.pending, entry.draft]) {
+    if (!ds) continue;
+    // Don't blank the globe: a draft on screen stays until the next year shows.
+    if (ds.show) { if (lingering && lingering !== ds) viewer.dataSources.remove(lingering, true); lingering = ds; }
+    else viewer.dataSources.remove(ds, true);
+  }
+  entry.pending = [];
+  entry.draft = null;
+  const abort = new DOMException('Superseded by a newer year', 'AbortError');
+  entry.rejectFirst(abort);
+  entry.reject(abort);
 }
 
-async function runBuild(entry) {
+async function runBuild(entry, { draft = false } = {}) {
   entry.building = true;
   try {
-    const ds = await buildLayer(entry.snapshot);
-    if (entry.cancelled) return;
-    ds.show = false;
-    entry.pendingDs = ds;
-    await viewer.dataSources.add(ds);
-    await whenGeometryReady(ds, () => entry.cancelled);
-    if (entry.cancelled) return;
-    entry.pendingDs = null;
+    if (draft) {
+      const d = await prepare(entry, { draft: true });
+      if (!d) return;
+      entry.draft = d;
+      entry.resolveFirst(d);
+    }
+    const ds = await prepare(entry, {});
+    if (!ds) return;
     entry.ds = ds;
-    if (urgentEntry === entry) urgentEntry = null;
+    entry.resolveFirst(ds); // no-op if the draft already answered
     entry.resolve(ds);
+    if (state.shown === entry.snapshot) displayLayer(ds); // upgrade the draft in place
+    if (entry.draft) { viewer.dataSources.remove(entry.draft, true); entry.draft = null; }
     evictOldLayers();
   } catch (err) {
+    entry.rejectFirst(err);
     entry.reject(err);
   } finally {
     entry.building = false;
+    if (urgentEntry === entry) { urgentEntry = null; pumpBuilds(); }
   }
 }
 
@@ -221,9 +255,10 @@ function prefetchAround(snapshot) {
   });
 }
 
-async function buildLayer(snapshot) {
-  const ds = await Cesium.GeoJsonDataSource.load(await loadSnapshotGeoJson(snapshot));
-  ds.name = snapshot.filename;
+async function buildLayer(snapshot, { draft = false } = {}) {
+  const geojson = await loadSnapshotGeoJson(snapshot, draft ? DRAFT_DEGREES : undefined);
+  const ds = await Cesium.GeoJsonDataSource.load(geojson);
+  ds.name = snapshot.filename + (draft ? ' (draft)' : '');
   for (const entity of ds.entities.values) {
     const p = entity.properties;
     const name = p.NAME?.getValue()?.trim();
@@ -234,32 +269,52 @@ async function buildLayer(snapshot) {
     entity.polygon.material = owner
       ? Cesium.Color.fromHsl(hueFor(owner) / 360, 0.65, 0.5, 0.42)
       : Cesium.Color.WHITE.withAlpha(0.06);
-    entity.polygon.outline = true;
-    entity.polygon.outlineColor = Cesium.Color.WHITE.withAlpha(owner ? 0.7 : 0.15);
-    entity.polygon.height = 0;
     // GeoJSON defaults to rhumb lines, which are infinitely long at the poles
     // (Antarctica) and crash Cesium's renderer.
     entity.polygon.arcType = Cesium.ArcType.GEODESIC;
+    if (draft) {
+      // Coarser triangles are much quicker to build; lifting the shapes 6 km
+      // keeps their flat triangles from dipping below the curved surface.
+      entity.polygon.height = 6000;
+      entity.polygon.granularity = Cesium.Math.toRadians(3);
+    } else {
+      entity.polygon.height = 0;
+      entity.polygon.outline = true;
+      entity.polygon.outlineColor = Cesium.Color.WHITE.withAlpha(owner ? 0.7 : 0.15);
+    }
   }
   applyOverlapVisibility(ds);
   return ds;
 }
 
-// Exactly one border layer is visible at a time. The previous year stays on
-// screen until the new one's geometry is ready, then the two swap in the same
-// synchronous step, so the globe is never blank and out-of-order loads cannot
-// leave an older year showing.
-async function showSnapshot(snapshot) {
-  if (state.shown === snapshot) return;
-  const prepared = layerCache.get(snapshot.filename)?.ds;
-  if (!prepared) setStatus(`Loading borders for ${formatYear(snapshot.year)}…`);
-  const ds = await loadLayer(snapshot, { urgent: true });
-  if (snapshotFor(state.year, state.snapshots) !== snapshot) return; // year moved on meanwhile
+// Make `ds` the only visible border layer, in one synchronous step.
+function displayLayer(ds) {
+  if (lingering && lingering !== ds) { viewer.dataSources.remove(lingering, true); lingering = null; }
   for (const entry of layerCache.values()) {
     if (entry.ds) entry.ds.show = entry.ds === ds;
+    if (entry.draft) entry.draft.show = entry.draft === ds;
   }
   viewer.dataSources.raiseToTop(eventLayer);
+}
+
+// Exactly one border layer is visible at a time. The previous year stays on
+// screen until the new one (or its draft) is ready, then the two swap in the
+// same synchronous step, so the globe is never blank and out-of-order loads
+// cannot leave an older year showing.
+async function showSnapshot(snapshot) {
+  if (state.shown === snapshot) return;
+  const ready = layerCache.get(snapshot.filename)?.ds;
+  if (!ready) {
+    setStatus(`Loading borders for ${formatYear(snapshot.year)}…`);
+    document.body.classList.add('loading-borders');
+  }
+  const first = await loadLayer(snapshot, { urgent: true });
+  if (snapshotFor(state.year, state.snapshots) !== snapshot) return; // year moved on meanwhile
+  // The full layer may have finished while we waited for the draft.
+  const ds = layerCache.get(snapshot.filename)?.ds || first;
+  displayLayer(ds);
   state.shown = snapshot;
+  document.body.classList.remove('loading-borders');
   prefetchAround(snapshot);
 }
 
@@ -318,6 +373,7 @@ async function setYear(year) {
     await showSnapshot(snap);
   } catch (err) {
     if (err.name === 'AbortError') return; // a newer year took over
+    document.body.classList.remove('loading-borders');
     setStatus(`Could not load borders: ${err.message}`);
   }
   clearTimeout(eventsTimer);
@@ -416,7 +472,9 @@ ui.year.addEventListener('change', () => { stopPlaying(); setYear(Number(ui.year
 ui.live.addEventListener('change', () => refreshEvents(state.year));
 ui.overlaps.addEventListener('change', async () => {
   // Built layers update now; ones still queued pick the setting up when built.
-  for (const entry of layerCache.values()) if (entry.ds) applyOverlapVisibility(entry.ds);
+  for (const entry of layerCache.values()) {
+    for (const ds of [entry.ds, entry.draft]) if (ds) applyOverlapVisibility(ds);
+  }
 });
 document.querySelectorAll('[data-step]').forEach((b) =>
   b.addEventListener('click', () => { stopPlaying(); setYear(stepYear(state.year, Number(b.dataset.step))); }));

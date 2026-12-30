@@ -51,10 +51,10 @@ export async function loadOverlaps() {
 
 // GeoJSON for one snapshot, with features that overlap a better shape
 // marked `_overlap: true` (see scripts/overlaps.py).
-export async function loadSnapshotGeoJson(snapshot) {
+export async function loadSnapshotGeoJson(snapshot, tolerance = SIMPLIFY_DEGREES) {
   const [res, hide] = await Promise.all([fetch(snapshotUrl(snapshot)), loadOverlaps()]);
   if (!res.ok) throw new Error(`${snapshot.filename}: HTTP ${res.status}`);
-  const geojson = simplifyGeoJson(await res.json(), SIMPLIFY_DEGREES);
+  const geojson = simplifyGeoJson(await res.json(), tolerance);
   for (const i of hide[snapshot.filename] ?? []) {
     const f = geojson.features[i];
     if (f) f.properties = { ...f.properties, _overlap: true };

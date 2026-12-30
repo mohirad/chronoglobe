@@ -62,7 +62,9 @@ The dates are in `data/entity_dates.json`, written by `scripts/entity_dates.py` 
 Turning a snapshot into 3D geometry takes about 0.5–1 s, longer for a big snapshot. To hide that:
 
 - **Built ahead:** the snapshots either side of the current one (and further ahead while playing) are built hidden in the background. Stepping to one of them takes one frame, about 20 ms.
-- **No blank globe:** when you jump to a year that isn't ready yet, the previous year stays on screen until the new one is built, then they swap.
+- **Draft first:** a year that isn't prepared yet first appears as a rough draft (about 10 km detail, no outlines), which builds 3–5 times faster, usually within half a second. The full-detail layer replaces it a moment later.
+- **No blank globe:** the previous year stays on screen until the new one (or its draft) is ready, then they swap. While waiting, the year's tick pulses and the label says "loading borders".
+- **Fast clicking:** picking another year cancels builds that are no longer wanted, and background preparation pauses while the year you asked for builds.
 - **Lighter shapes:** shapes are simplified to about 1 km when loaded, roughly halving the vertices without any visible change at globe scale.
 - **Memory cap:** up to 8 built snapshots are kept, at about 15–35 MB each; the least recently used are dropped first.
 
